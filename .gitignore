@@ -227,3 +227,5 @@ venv/
 
 
 secrets.txt
+
+code/secrets_local.py
