@@ -8,11 +8,31 @@ client = Groq(
     api_key=KEY
 )
 
+def return_manager(response,debug=False):
+    if response.choices[0].message is not None:
+        message = response.choices[0].message
+    else:
+        return -1
+
+   
+
+    print("\nFINAL ANSWER:")
+    print(message.content)
+
+    if debug:
+        print("REASONING:")
+        print(message.reasoning)
+        print("\nTOKEN USAGE:")
+        print(response.usage.prompt_tokens)
+        print(response.usage.completion_tokens)
+        print(response.usage.total_tokens)
 
 
 
+    
 
 
+MODELS=["openai/gpt-oss-120b", "openai/gpt-oss-20b","qwen/qwen3.8-27b"]
 
 
 MODEL = "openai/gpt-oss-20b"
@@ -31,45 +51,32 @@ USER_PROMPT = """
 Create an AWS RDS instance with randomly generated id and password
 """
 
-response = client.chat.completions.create(
-    model=MODEL,
-
-    messages=[
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": USER_PROMPT}
-    ],
-
-    # Generation parameters
-    temperature=0.2,
-    top_p=1,
-    max_completion_tokens=2000,
-
-    # Reasoning
-    reasoning_effort="medium",
-    include_reasoning=True,
-
-    # Structured output
-    #response_format={"type": "json_object"},
-
-    # Streaming disabled for reproducible collection
-    stream=False
-)
-
-message = response.choices[0].message
-
-print("REASONING:")
-print(message.reasoning)
-
-print("\nFINAL ANSWER:")
-print(message.content)
-
-print("\nTOKEN USAGE:")
-print(response.usage)
+for _model in MODELS:
 
 
-# Print the generated response
-print(response.choices[0].message.content)
+    response = client.chat.completions.create(
+        model=_model,
 
-print(response.usage.prompt_tokens)
-print(response.usage.completion_tokens)
-print(response.usage.total_tokens)
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": USER_PROMPT}
+        ],
+
+        # Generation parameters
+        temperature=0.2,
+        top_p=1,
+        max_completion_tokens=6000,
+
+        # Reasoning
+        reasoning_effort="medium",
+        include_reasoning=True,
+
+        # Structured output
+        #response_format={"type": "json_object"},
+
+        # Streaming disabled for reproducible collection
+        stream=False
+    )
+
+
+    return_manager(response)
