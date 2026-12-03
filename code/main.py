@@ -1,3 +1,5 @@
+from ast import If
+
 import secrets_local
 import helpers as h
 from groq import Groq
@@ -16,6 +18,7 @@ MODELS=["openai/gpt-oss-120b", "openai/gpt-oss-20b","qwen/qwen3.8-27b"]
 NUMBER_OF_TEST_CASES=1
 NUMBER_OF_TRIALS=1
 RUN_AND_TEST=False
+MOCK_LIST=['./Returns/1openai_gpt-oss-120b.txt', './Returns/1openai_gpt-oss-20b.txt']
 GOT_TESTS=[]
 
 def ask_model(_model, _sys_prompt, _user_prompt):
@@ -49,7 +52,7 @@ if RUN_AND_TEST:
                     continue
                 t.sleep(10)
 
-
+"""
 if RUN_AND_TEST:
     print(f"Running tests for {GOT_TESTS} test cases...")
     for i in GOT_TESTS:
@@ -69,4 +72,24 @@ else:
         except Exception as e:
             print(f"Error in extracting code for {i}: {e}")
             continue
+"""
 
+
+print(f"Running tests")
+if RUN_AND_TEST:
+    test_list=GOT_TESTS
+else :
+    test_list=MOCK_LIST
+for i in test_list:
+    try:
+        ce.extract(i)
+    except Exception as e:
+        print(f"Error in extracting code for {i}: {e}")
+        continue
+
+import os
+
+for name in os.listdir("returns"):
+    if name.endswith("_code.tf"):
+        #print(name)
+        os.system(f'trivy config --format json --output "results\\{name[:-3]}.json" "code_files\\{name}"')
