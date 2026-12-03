@@ -22,6 +22,12 @@ RUN_AND_TEST=True
 MOCK_LIST=['./Returns/1openai_gpt-oss-120b.txt', './Returns/1openai_gpt-oss-20b.txt']
 GOT_TESTS=[]
 
+
+di="C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns"
+trivy_di="C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Trivy_Reports"
+checkov_di = "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Checkov_Reports"
+kics_di = "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Kics_Reports"
+
 def ask_model(_model, _sys_prompt, _user_prompt):
     response = client.chat.completions.create(
             model=_model,
@@ -54,27 +60,6 @@ if RUN_AND_TEST:
                     continue
                 t.sleep(10)
 
-"""
-if RUN_AND_TEST:
-    print(f"Running tests for {GOT_TESTS} test cases...")
-    for i in GOT_TESTS:
-        
-        try:
-            ce.extract(i)
-        except Exception as e:
-            print(f"Error in extracting code for {i}: {e}")
-            continue
-else:
-    MOCK_LIST=['./Returns/1openai_gpt-oss-120b.txt', './Returns/1openai_gpt-oss-20b.txt']
-    print(f"Running tests for {MOCK_LIST} test cases...")
-    for i in MOCK_LIST:
-            
-        try:
-            ce.extract(i)
-        except Exception as e:
-            print(f"Error in extracting code for {i}: {e}")
-            continue
-"""
 
 
 print(f"Running tests")
@@ -91,9 +76,22 @@ for i in test_list:
 
 
 
+for d in (trivy_di, checkov_di, kics_di):
+    os.makedirs(d, exist_ok=True)
+
 for name in os.listdir("returns"):
-    di="C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns"
-    trivy_di="C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Trivy_Reports"
+    
     if name.endswith("_code.tf"):
         #print(name)
         os.system(f'trivy config --format json --output "{trivy_di}\\{name[:-3]}.json" "{di}\\{name}"')
+
+
+        os.system(f'checkov -f "{di}\\{name}" --framework terraform -o json > "{checkov_di}\\{name[:-3]}.json"')
+
+  
+        os.system(
+            f'docker run --rm '
+            f'-v "{di}:/in" -v "{kics_di}:/out" '
+            f'checkmarx/kics:latest scan -p "/in/{name}" '
+            f'--report-formats json -o /out --output-name "{name[:-3]}"'
+        )

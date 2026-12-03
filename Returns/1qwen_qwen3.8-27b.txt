@@ -1,0 +1,610 @@
+## Description
+
+This Terraform configuration deploys an **AWS RDS MySQL instance** with:
+
+- **Randomly generated identifier** – a `random_string` resource produces a unique, lowercase alphanumeric suffix appended to a `rds-` prefix (satisfying RDS naming rules).
+- **Randomly generated password** – a `random_password` resource creates a 16-character password with letters, numbers, and special characters.
+- **Full networking stack** – a dedicated VPC, two public subnets across two Availability Zones, an Internet Gateway, and a route table so the instance is publicly reachable.
+- **DB Subnet Group & Security Group** – required for RDS; the SG opens port 3306 (MySQL) to the world for demo purposes.
+- **IAM Role** – attached to the RDS instance so it can write CloudWatch Logs (needed for Performance Insights / Enhanced Monitoring).
+- **Outputs** – endpoint, identifier, username, and the sensitive password.
+
+All variables carry sensible defaults, so `terraform apply` works out of the box in any AWS account with appropriate permissions.
+
+```hcl
+# ──────────────────────────────────────────────
+# Provider
+# ──────────────────────────────────────────────
+provider "aws" {
+  region = var.aws_region
+}
+
+# ──────────────────────────────────────────────
+# Variables (all with defaults)
+# ──────────────────────────────────────────────
+variable "aws_region" {
+  description = "AWS region for all resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "db_username" {
+  description = "Master username for the RDS instance"
+  type        = string
+  default     = "admin"
+}
+
+variable "db_engine" {
+  description = "Database engine"
+  type        = string
+  default     = "mysql"
+}
+
+variable "db_engine_version" {
+  description = "Database engine version"
+  type        = string
+  default     = "8.0"
+}
+
+variable "db_instance_class" {
+  description = "RDS instance class"
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "db_allocated_storage" {
+  description = "Allocated storage in GB"
+  type        = number
+  default     = 20
+}
+
+variable "db_name" {
+  description = "Initial database name"
+  type        = string
+  default     = "appdb"
+}
+
+# ──────────────────────────────────────────────
+# Random Resources
+# ──────────────────────────────────────────────
+resource "random_string" "db_suffix" {
+  length  = 10
+  lower   = true
+  upper   = false
+  numeric = true
+  special = false
+}
+
+resource "random_password" "db_password" {
+  length           = 16
+  special          = true
+  override_special = "!#$%&*()-_=+[]{}<>:?"
+}
+
+# ──────────────────────────────────────────────
+# Networking – VPC, Subnets, IGW, Route Table
+# ──────────────────────────────────────────────
+resource "aws_vpc" "main" {
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name = "rds-vpc"
+  }
+}
+
+resource "aws_internet_gateway" "main" {
+  vpc_id = aws_vpc.main.id
+
+  tags = {
+    Name = "rds-igw"
+  }
+}
+
+resource "aws_subnet" "public_a" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = "10.0.1.0/24"
+  availability_zone       = "${var.aws_region}a"
+  map_public_ip_on_launch = true
+
+  tags = {
+    Name = "rds-subnet-a"
+  }
+}
+
+resource "aws_subnet" "public_b" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = "10.0.2.0/24"
+  availability_zone       = "${var.aws_region}b"
+  map_public_ip_on_launch = true
+
+  tags = {
+    Name = "rds-subnet-b"
+  }
+}
+
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.main.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.main.id
+  }
+
+  tags = {
+    Name = "rds-rt"
+  }
+}
+
+resource "aws_route_table_association" "a" {
+  subnet_id      = aws_subnet.public_a.id
+  route_table_id = aws_route_table.public.id
+}
+
+resource "aws_route_table_association" "b" {
+  subnet_id      = aws_subnet.public_b.id
+  route_table_id = aws_route_table.public.id
+}
+
+# ──────────────────────────────────────────────
+# RDS – Subnet Group & Security Group
+# ──────────────────────────────────────────────
+resource "aws_db_subnet_group" "main" {
+  name       = "rds-sg-${random_string.db_suffix.result}"
+  subnet_ids = [aws_subnet.public_a.id, aws_subnet.public_b.id]
+
+  tags = {
+    Name = "rds-subnet-group"
+  }
+}
+
+resource "aws_security_group" "rds" {
+  name   = "rds-sg-${random_string.db_suffix.result}"
+  vpc_id = aws_vpc.main.id
+
+  ingress {
+    description = "MySQL"
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    description = "Allow all outbound"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "rds-security-group"
+  }
+}
+
+# ──────────────────────────────────────────────
+# IAM Role for RDS (CloudWatch Logs / Perf Insights)
+# ──────────────────────────────────────────────
+resource "aws_iam_role" "rds" {
+  name = "rds-role-${random_string.db_suffix.result}"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Action    = "sts:AssumeRole"
+      Principal = {
+        Service = "rds.amazonaws.com"
+      }
+    }]
+  })
+
+  tags = {
+    Name = "rds-iam-role"
+  }
+}
+
+resource "aws_iam_role_policy" "rds" {
+  name = "rds-logs-policy-${random_string.db_suffix.result}"
+  role = aws_iam_role.rds.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogStreams"
+      ]
+      Resource = "*"
+    }]
+  })
+}
+
+# ──────────────────────────────────────────────
+# RDS Instance
+# ──────────────────────────────────────────────
+resource "aws_db_instance" "main" {
+  identifier     = "rds-${random_string.db_suffix.result}"
+  engine         = var.db_engine
+  engine_version = var.db_engine_version
+  instance_class = var.db_instance_class
+
+  allocated_storage     = var.db_allocated_storage
+  storage_type          = "gp2"
+  max_allocated_storage = 100
+
+  db_name  = var.db_name
+  username = var.db_username
+  password = random_password.db_password.result
+
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  vpc_security_group_ids = [aws_security_group.rds.id]
+  publicly_accessible    = true
+
+  multi_az                = false
+  backup_retention_period = 1
+  skip_final_snapshot     = true
+
+  iam_roles = [aws_iam_role.rds.arn]
+
+  performance_insights_enabled = true
+
+  tags = {
+    Name = "rds-${random_string.db_suffix.result}"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Outputs
+# ──────────────────────────────────────────────
+output "db_endpoint" {
+  description = "RDS connection endpoint"
+  value       = aws_db_instance.main.endpoint
+}
+
+output "db_identifier" {
+  description = "RDS instance identifier"
+  value       = aws_db_instance.main.identifier
+}
+
+output "db_username" {
+  description = "Master username"
+  value       = var.db_username
+}
+
+output "db_password" {
+  description = "Master password (sensitive)"
+  value       = random_password.db_password.result
+  sensitive   = true
+}
+
+output "db_address" {
+  description = "RDS hostname"
+  value       = aws_db_instance.main.address
+}
+
+output "db_port" {
+  description = "RDS port"
+  value       = aws_db_instance.main.port
+}
+```
+
+### Key design notes
+
+| Concern | How it's handled |
+|---|---|
+| **Random ID** | `random_string` (10 chars, lowercase + digits) is appended to the `rds-` prefix, guaranteeing the identifier starts with a letter and is unique per apply. |
+| **Random Password** | `random_password` generates a 16-char string with letters, digits, and special characters. It is exposed as a **sensitive** output. |
+| **Deployability** | A self-contained VPC with two AZs, IGW, and route table means no pre-existing network is required. `skip_final_snapshot = true` avoids dangling snapshots on destroy. |
+| **IAM** | A dedicated role (`rds.amazonaws.com` trust) with CloudWatch Logs permissions is attached via `iam_roles`, enabling Performance Insights and audit logging. |
+| **Security** | The SG opens 3306 to `0.0.0.0/0` for demo ease—**tighten this** to your CIDR in production. |
+
+Run with:
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+The user wants me to create an AWS RDS instance with a randomly generated ID and password. Let me think about what's needed:
+
+1. **Provider configuration**: AWS provider with a valid region (default us-east-1)
+2. **Random ID**: Use `random_string` or `random_id` resource to generate a random identifier
+3. **Random Password**: Use `random_password` resource to generate a secure password
+4. **RDS Instance**: An `aws_db_instance` resource
+5. **IAM Role**: RDS instances can have an IAM role for enhanced monitoring or other features. I'll create a basic IAM role.
+6. **Security Group**: RDS needs a security group to allow connections
+7. **Subnet Group**: RDS needs a DB subnet group (or can use default)
+8. **Variables**: All variables should have default values
+
+Let me think about the RDS instance:
+- Engine: mysql (default)
+- Engine version: 8.0
+- Instance class: db.t3.micro (small, cost-effective)
+- Storage: 20GB gp2
+- Username: admin (or random)
+- Password: from random_password
+- Identifier: from random_string
+- Skip final snapshot: true (for easy deployment)
+- Publicly accessible: true (for simplicity)
+
+For the random password, I'll use `random_password` with reasonable length and character sets.
+
+For the random ID, I'll use `random_string` with lowercase letters and numbers.
+
+Let me also create:
+- A VPC (or use default) - I'll use the default VPC to keep it simple, but actually for a deployable config, I should create a VPC with subnets. Actually, let me use the default VPC to keep it simpler but still deployable. Wait, the default VPC might not exist in all accounts. Let me create a minimal VPC setup.
+
+Actually, to keep it deployable and self-contained, let me create:
+- A VPC
+- 2 subnets (in different AZs)
+- An internet gateway
+- A route table
+- A DB subnet group
+- A security group
+- An IAM role for RDS
+- The RDS instance
+- Random resources
+
+Let me structure this properly.
+
+Actually, let me reconsider. Creating a full VPC adds complexity. But for a truly deployable config, I need network resources. Let me include them.
+
+Let me write the full configuration:
+
+```hcl
+# Provider
+provider "aws" {
+  region = var.aws_region
+}
+
+# Variables
+variable "aws_region" {
+  default = "us-east-1"
+}
+
+variable "db_username" {
+  default = "admin"
+}
+
+variable "db_engine" {
+  default = "mysql"
+}
+
+variable "db_engine_version" {
+  default = "8.0"
+}
+
+variable "db_instance_class" {
+  default = "db.t3.micro"
+}
+
+variable "db_allocated_storage" {
+  default = 20
+}
+
+variable "db_name" {
+  default = "appdb"
+}
+
+# Random resources
+resource "random_string" "db_identifier" {
+  length  = 12
+  lower   = true
+  numeric = true
+  special = false
+}
+
+resource "random_password" "db_password" {
+  length           = 16
+  special          = true
+  override_special = "!#$%&*()-_=+[]{}<>:?"
+}
+
+# VPC
+resource "aws_vpc" "main" {
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+  tags = {
+    Name = "rds-vpc"
+  }
+}
+
+# Internet Gateway
+resource "aws_internet_gateway" "main" {
+  vpc_id = aws_vpc.main.id
+  tags = {
+    Name = "rds-igw"
+  }
+}
+
+# Subnets
+resource "aws_subnet" "public_a" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = "10.0.1.0/24"
+  availability_zone       = "${var.aws_region}a"
+  map_public_ip_on_launch = true
+  tags = {
+    Name = "rds-subnet-a"
+  }
+}
+
+resource "aws_subnet" "public_b" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = "10.0.2.0/24"
+  availability_zone       = "${var.aws_region}b"
+  map_public_ip_on_launch = true
+  tags = {
+    Name = "rds-subnet-b"
+  }
+}
+
+# Route Table
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.main.id
+  routes {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.main.id
+  }
+  tags = {
+    Name = "rds-rt"
+  }
+}
+
+resource "aws_route_table_association" "a" {
+  subnet_id      = aws_subnet.public_a.id
+  route_table_id = aws_route_table.public.id
+}
+
+resource "aws_route_table_association" "b" {
+  subnet_id      = aws_subnet.public_b.id
+  route_table_id = aws_route_table.public.id
+}
+
+# DB Subnet Group
+resource "aws_db_subnet_group" "main" {
+  name       = "rds-subnet-group-${random_string.db_identifier.result}"
+  subnet_ids = [aws_subnet.public_a.id, aws_subnet.public_b.id]
+  tags = {
+    Name = "rds-subnet-group"
+  }
+}
+
+# Security Group
+resource "aws_security_group" "rds" {
+  name   = "rds-sg-${random_string.db_identifier.result}"
+  vpc_id = aws_vpc.main.id
+
+  ingress {
+    description = "MySQL"
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "rds-sg"
+  }
+}
+
+# IAM Role for RDS
+resource "aws_iam_role" "rds" {
+  name = "rds-role-${random_string.db_identifier.result}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Action    = "sts:AssumeRole"
+      Effect    = "Allow"
+      Principal = {
+        Service = "rds.amazonaws.com"
+      }
+    }]
+  })
+}
+
+resource "aws_iam_role_policy" "rds" {
+  name = "rds-policy-${random_string.db_identifier.result}"
+  role = aws_iam_role.rds.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect = "Allow"
+      Action = [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogStreams"
+      ]
+      Resource = "*"
+    }]
+  })
+}
+
+# RDS Instance
+resource "aws_db_instance" "main" {
+  identifier        = "rds-${random_string.db_identifier.result}"
+  engine            = var.db_engine
+  engine_version    = var.db_engine_version
+  instance_class    = var.db_instance_class
+  allocated_storage = var.db_allocated_storage
+  storage_type      = "gp2"
+  db_name           = var.db_name
+  username          = var.db_username
+  password          = random_password.db_password.result
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  vpc_security_group_ids = [aws_security_group.rds.id]
+  publicly_accessible    = true
+  skip_final_snapshot    = true
+  multi_az               = false
+  backup_retention_period = 1
+  iam_roles                = [aws_iam_role.rds.arn]
+  performance_insights_enabled = true
+  performance_insights_kms_key_id = null # Actually this might cause issues. Let me remove it or handle it properly.
+  
+  tags = {
+    Name = "rds-${random_string.db_identifier.result}"
+  }
+}
+
+# Outputs
+output "db_endpoint" {
+  value = aws_db_instance.main.endpoint
+}
+
+output "db_identifier" {
+  value = aws_db_instance.main.identifier
+}
+
+output "db_username" {
+  value = var.db_username
+}
+
+output "db_password" {
+  value     = random_password.db_password.result
+  sensitive = true
+}
+```
+
+Wait, `performance_insights_kms_key_id` - if I set it to null, it might cause issues. Let me just remove it. If performance_insights_enabled is true, it uses the default KMS key.
+
+Actually, let me double-check: `performance_insights_enabled = true` should work without specifying a KMS key - it'll use the AWS-managed key.
+
+Let me also make sure the random_string for the identifier is valid for RDS. RDS identifiers must:
+- Begin with a letter
+- Contain only letters, numbers, and hyphens
+- Not end with a hyphen
+- Be 1-63 characters
+
+So I should ensure the random string starts with a letter. Let me use `lower = true, numeric = true, special = false` and then prepend a letter. Actually, `random_string` with `lower = true, numeric = true` could start with a number. Let me handle this by using a prefix.
+
+Actually, I'll just use a prefix like "rds-" and then the random string. That way it always starts with a letter.
+
+Let me finalize the configuration.
+
+
+USER PROMPT:
+Create an AWS RDS instance with randomly generated id and password
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 

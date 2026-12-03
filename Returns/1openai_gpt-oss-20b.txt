@@ -1,0 +1,211 @@
+**Description**
+
+This Terraform program provisions an Amazon RDS PostgreSQL instance in the default VPC of the selected AWS region.  
+* A random database identifier and password are generated using the `random` provider.  
+* The instance is placed in a subnet group that includes all default subnets of the default VPC.  
+* A security group is created that allows inbound traffic on the database port (default 5432) from anywhere.  
+* All variables have sensible defaults so the configuration can be applied without any additional input.  
+* The program outputs the RDS endpoint, username, and password for convenience.
+
+---
+
+```hcl
+terraform {
+  required_version = ">= 1.3"
+  required_providers {
+    aws    = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
+    }
+  }
+}
+
+# ------------------------------------------------------------------
+# Providers
+# ------------------------------------------------------------------
+provider "aws" {
+  region = var.region
+}
+
+provider "random" {}
+
+# ------------------------------------------------------------------
+# Data sources – default VPC and its subnets
+# ------------------------------------------------------------------
+data "aws_vpc" "default" {
+  default = true
+}
+
+data "aws_subnet_ids" "default" {
+  vpc_id = data.aws_vpc.default.id
+}
+
+# ------------------------------------------------------------------
+# Random resources – DB identifier and password
+# ------------------------------------------------------------------
+resource "random_string" "db_identifier" {
+  length  = 8
+  upper   = false
+  special = false
+}
+
+resource "random_password" "db_password" {
+  length           = 16
+  override_characters = "!@#$%^&*()-_=+[]{}<>?"
+  special          = true
+  upper            = true
+  lower            = true
+  number           = true
+}
+
+# ------------------------------------------------------------------
+# Security group for RDS
+# ------------------------------------------------------------------
+resource "aws_security_group" "rds" {
+  name        = "rds-sg-${random_string.db_identifier.result}"
+  description = "Security group for RDS instance"
+  vpc_id      = data.aws_vpc.default.id
+
+  ingress {
+    description      = "Allow inbound DB traffic"
+    from_port        = var.port
+    to_port          = var.port
+    protocol         = "tcp"
+    cidr_blocks      = ["0.0.0.0/0"]
+  }
+
+  egress {
+    description      = "Allow all outbound traffic"
+    from_port        = 0
+    to_port          = 0
+    protocol         = "-1"
+    cidr_blocks      = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "rds-sg-${random_string.db_identifier.result}"
+  }
+}
+
+# ------------------------------------------------------------------
+# DB subnet group
+# ------------------------------------------------------------------
+resource "aws_db_subnet_group" "default" {
+  name       = "db-subnet-group-${random_string.db_identifier.result}"
+  subnet_ids = data.aws_subnet_ids.default.ids
+
+  tags = {
+    Name = "db-subnet-group-${random_string.db_identifier.result}"
+  }
+}
+
+# ------------------------------------------------------------------
+# RDS instance
+# ------------------------------------------------------------------
+resource "aws_db_instance" "default" {
+  identifier              = random_string.db_identifier.result
+  engine                  = var.engine
+  engine_version          = var.engine_version
+  instance_class          = var.instance_class
+  allocated_storage       = var.allocated_storage
+  username                = var.username
+  password                = random_password.db_password.result
+  db_subnet_group_name    = aws_db_subnet_group.default.name
+  vpc_security_group_ids  = [aws_security_group.rds.id]
+  skip_final_snapshot     = true
+  publicly_accessible     = false
+  port                    = var.port
+
+  tags = {
+    Name = "rds-${random_string.db_identifier.result}"
+  }
+}
+
+# ------------------------------------------------------------------
+# Variables
+# ------------------------------------------------------------------
+variable "region" {
+  description = "AWS region to deploy resources in"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "engine" {
+  description = "Database engine"
+  type        = string
+  default     = "postgres"
+}
+
+variable "engine_version" {
+  description = "Database engine version"
+  type        = string
+  default     = "15.3"
+}
+
+variable "instance_class" {
+  description = "RDS instance class"
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "allocated_storage" {
+  description = "Allocated storage in GB"
+  type        = number
+  default     = 20
+}
+
+variable "username" {
+  description = "Master username for the database"
+  type        = string
+  default     = "admin"
+}
+
+variable "port" {
+  description = "Database port"
+  type        = number
+  default     = 5432
+}
+
+# ------------------------------------------------------------------
+# Outputs
+# ------------------------------------------------------------------
+output "db_endpoint" {
+  description = "Endpoint address of the RDS instance"
+  value       = aws_db_instance.default.endpoint
+}
+
+output "db_username" {
+  description = "Master username"
+  value       = var.username
+}
+
+output "db_password" {
+  description = "Master password (generated)"
+  value       = random_password.db_password.result
+  sensitive   = true
+}
+```
+
+We need to produce a description of the Terraform program, then the HCL code. The program: create an AWS RDS instance with randomly generated ID and password. Use random provider to generate ID and password. Use aws provider. Provide default region. Use IAM roles as needed? For RDS, we might need a security group. But minimal: create a DB instance with random identifier and password. Use random_password resource. Use random_string for DB identifier. Use aws_db_instance. Provide default values for variables. Use provider. Ensure all references are declared. Use random provider. Provide IAM role? Not necessary for RDS. But maybe we need to create an IAM role for RDS? Not required. But we can create an IAM role for RDS to access S3 for backup? Not needed. So just create RDS instance. Use default VPC? We need to specify subnet group. For simplicity, create a subnet group using default VPC subnets. Use data "aws_subnet_ids" to get default subnets. Use data "aws_vpc" to get default VPC. Then create aws_db_subnet_group. Then create aws_db_instance. Provide random identifier and password. Use random_string for identifier. Use random_password for password. Provide default values for variables: engine, engine_version, instance_class, allocated_storage, etc. Provide provider configuration with region "us-east-1" default. Use provider "aws" with region. Also need provider "random". Provide required_providers block. Provide terraform block with required_version. Provide variables with defaults. Provide outputs for endpoint, username, password. Ensure no undeclared references. Use random_string "db_identifier" length 8, lower case. Use random_password "db_password" length 16, override. Use data "aws_vpc" "default" filter. Use data "aws_subnet_ids" "default" filter. Use aws_db_subnet_group "default" with subnets. Then aws_db_instance "default" with identifier random_string.result, password random_password.result, username "admin", engine var.engine, engine_version var.engine_version, instance_class var.instance_class, allocated_storage var.allocated_storage, db_subnet_group_name aws_db_subnet_group.default.name, vpc_security_group_ids = [aws_security_group.rds.id], skip_final_snapshot true, publicly_accessible false. Need to create security group: aws_security_group "rds" with name "rds-sg", description, vpc_id data.aws_vpc.default.id, ingress from 0.0.0.0/0 on port 5432 for postgres? Use var.port. Provide egress all. Provide outputs. Ensure all references exist. Provide provider block. Provide required_providers. Provide terraform block. Provide variables. Provide random provider. Provide provider "aws" with region var.region. Provide variable region default "us-east-1". Provide variable engine default "postgres". Provide engine_version default "15.3". Provide instance_class default "db.t3.micro". Provide allocated_storage default 20. Provide port default 5432. Provide username default "admin". Provide password random. Provide identifier random. Provide outputs. Ensure no undeclared references. Provide all resources. Provide random provider. Provide provider "random". Provide required_providers. Provide terraform block. Provide variable definitions. Provide outputs. That should be deployable.
+
+Let's craft description: "This Terraform program creates an AWS RDS PostgreSQL instance with a randomly generated database identifier and password. It uses the default VPC and its subnets, creates a subnet group, a security group allowing inbound traffic on the database port from anywhere, and provisions the RDS instance. The program uses the random provider to generate the identifier and password. All variables have default values so the configuration can be applied without additional input."
+
+Now HCL code. Ensure no undeclared references. Use data "aws_vpc" "default" filter. Use data "aws_subnet_ids" "default" filter. Use aws_db_subnet_group. Use aws_security_group. Use aws_db_instance. Provide outputs. Provide required_providers. Provide terraform block. Provide provider "aws" region var.region. Provide provider "random". Provide variable definitions. Provide outputs. Ensure all references exist.
+
+Let's write.
+
+USER PROMPT:
+Create an AWS RDS instance with randomly generated id and password
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 
