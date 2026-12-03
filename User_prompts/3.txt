@@ -1,0 +1,1 @@
+create a AWS EFS, and create a replica of an this created EFS file system using regional storage in us-west-3

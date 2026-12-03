@@ -1,3 +1,1 @@
-"""
 Create an AWS RDS instance with randomly generated id and password
-"""

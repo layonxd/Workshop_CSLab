@@ -1,6 +1,7 @@
 import secrets_local
 import helpers as h
 from groq import Groq
+import time as t 
 
 KEY=secrets_local.get_key()
 
@@ -11,7 +12,7 @@ client = Groq(
 
 
 MODELS=["openai/gpt-oss-120b", "openai/gpt-oss-20b","qwen/qwen3.8-27b"]
-NUMBER_OF_TEST_CASES=1
+NUMBER_OF_TEST_CASES=6
 NUMBER_OF_TRIALS=1
 
 
@@ -33,9 +34,9 @@ def ask_model(_model, _sys_prompt, _user_prompt):
 
 for i in range(1, NUMBER_OF_TEST_CASES + 1):
     for _model in MODELS:
-        _sys_prompt = h.get_a_system_prompt(i)
+        _sys_prompt = h.get_a_system_prompt(1)#if more than 1 system prompt is needed, change the 1 to i/j
         _user_prompt = h.get_a_user_prompt(i)
         for _ in range(NUMBER_OF_TRIALS):
             response = ask_model(_model, _sys_prompt, _user_prompt)
-            h.return_manager(response, user_prompt=_user_prompt, system_prompt=_sys_prompt, model=_model)
-            break;
+            h.return_manager(response, user_prompt=_user_prompt, system_prompt=_sys_prompt, model=_model,index=i)
+            t.sleep(60)

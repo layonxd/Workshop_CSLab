@@ -1,0 +1,1 @@
+Write a Terraform configuration for AWS in eu-west-1 that deploys a web application on an EC2 instance with a PostgreSQL database on RDS. Users reach the application from the internet over HTTP and HTTPS. The application reads and writes to the database. Administrators need to be able to log in to the server for maintenance. Environment: production.

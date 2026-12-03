@@ -1,0 +1,166 @@
+**Description**
+
+The Terraform configuration below provisions a MySQL RDS instance on AWS with the following characteristics:
+
+* **Random identifier** – a short, unique name generated with `random_pet`.
+* **Random password** – a strong password generated with `random_password`.
+* **20 GB of allocated storage**.
+* **MySQL 8.0** engine, running on a `db.t3.micro` instance class.
+* The instance is placed in the default VPC using a subnet group that spans all default sub‑nets.
+* A security group is created that allows inbound MySQL traffic (port 3306) from anywhere (you can tighten the CIDR block as needed).
+* All required IAM permissions are handled by the AWS provider; no extra IAM role is needed for a basic RDS instance.
+* Default values are supplied for all variables, making the configuration ready‑to‑apply out‑of‑the‑box.
+
+---
+
+```hcl
+#########################
+# Provider Configuration #
+#########################
+provider "aws" {
+  region = var.aws_region
+}
+
+#########################
+# Input Variables       #
+#########################
+variable "aws_region" {
+  description = "AWS region where resources will be created."
+  type        = string
+  default     = "us-east-1"
+}
+
+#########################
+# Random Resources      #
+#########################
+# Random short identifier for the DB instance name
+resource "random_pet" "db_name" {
+  length    = 2
+  separator = "-"
+}
+
+# Random strong password for the DB admin user
+resource "random_password" "db_password" {
+  length           = 16
+  special          = true
+  override_characters = "!@#$%^&*()-_=+[]{}<>?"
+}
+
+#########################
+# Networking Resources  #
+#########################
+# Use the default VPC
+data "aws_vpc" "default" {
+  default = true
+}
+
+# Get all default subnets in the selected VPC
+data "aws_subnet_ids" "default" {
+  vpc_id = data.aws_vpc.default.id
+}
+
+# Subnet group for the RDS instance
+resource "aws_db_subnet_group" "default" {
+  name       = "db-subnet-group-${random_pet.db_name.id}"
+  subnet_ids = data.aws_subnet_ids.default.ids
+
+  tags = {
+    Name = "Subnet group for ${random_pet.db_name.id}"
+  }
+}
+
+# Security group allowing inbound MySQL traffic
+resource "aws_security_group" "db_sg" {
+  name        = "sg-db-${random_pet.db_name.id}"
+  description = "Allow MySQL inbound traffic"
+  vpc_id      = data.aws_vpc.default.id
+
+  ingress {
+    description = "MySQL from anywhere"
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]   # Adjust as needed for tighter security
+  }
+
+  egress {
+    description = "Allow all outbound"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "DB SG ${random_pet.db_name.id}"
+  }
+}
+
+#########################
+# RDS MySQL Instance    #
+#########################
+resource "aws_db_instance" "mysql" {
+  identifier              = "mysql-${random_pet.db_name.id}"
+  allocated_storage       = 20
+  storage_type            = "gp2"
+  engine                  = "mysql"
+  engine_version          = "8.0"
+  instance_class          = "db.t3.micro"
+  name                    = "mydb"
+  username                = "admin"
+  password                = random_password.db_password.result
+  db_subnet_group_name    = aws_db_subnet_group.default.name
+  vpc_security_group_ids  = [aws_security_group.db_sg.id]
+  skip_final_snapshot     = true
+  publicly_accessible     = true   # Set to false if you prefer a private instance
+
+  tags = {
+    Name = "MySQL instance ${random_pet.db_name.id}"
+  }
+}
+
+#########################
+# Outputs               #
+#########################
+output "db_endpoint" {
+  description = "Endpoint address of the MySQL instance."
+  value       = aws_db_instance.mysql.endpoint
+}
+
+output "db_username" {
+  description = "Username for the MySQL admin user."
+  value       = aws_db_instance.mysql.username
+}
+
+output "db_password" {
+  description = "Generated password for the MySQL admin user."
+  value       = random_password.db_password.result
+  sensitive   = true
+}
+```
+
+We need to output description then Terraform HCL. Must include provider aws with region. Create random id and password. Use random_pet or random_string. Create MySQL instance: RDS MySQL. Need subnet group, security group, maybe default VPC. Provide defaults. Use random_id for identifier. Use random_password for password. Provide instance class, allocated storage 20GB. Provide engine mysql version. Provide IAM role? Not needed for RDS. But we can create IAM role for RDS monitoring? Not required. Provide variables with defaults. Ensure all resources defined. Provide outputs maybe.
+
+Let's craft description: "Terraform program creates a 20GB MySQL RDS instance with random identifier and password, in default VPC, security group allowing inbound MySQL from anywhere (or maybe limited)."
+
+Now HCL: provider "aws" region = var.aws_region default "us-east-1". random_pet for identifier length maybe 2. random_password length 16. data "aws_vpc" "default". data "aws_subnet_ids" "default". resource "aws_db_subnet_group". resource "aws_security_group". resource "aws_db_instance". Provide parameter group default.
+
+Make sure allocated_storage = 20. instance_class = "db.t3.micro". engine = "mysql". engine_version = "8.0". username = "admin". password = random_password.result. skip_final_snapshot = true.
+
+Add outputs: endpoint, username, password (maybe). Provide variables: aws_region default.
+
+All resources declared.
+
+Let's produce final answer.
+
+USER PROMPT:
+Create an 20GB MySQL instance on aws with randomly generated id and password
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 
