@@ -1,0 +1,297 @@
+**Terraform Program Description**
+
+This Terraform configuration provisions an AWS RDS MySQL instance with a randomly generated database identifier and master password.  
+Key features:
+
+- **Random ID & Password** – Uses `random_id` for the DB instance identifier and `random_password` for the master password.  
+- **Default VPC & Subnets** – Automatically discovers the default VPC and its subnets to create a DB subnet group.  
+- **Security Group** – Creates a security group that allows inbound MySQL traffic (port 3306) from anywhere (for demonstration purposes).  
+- **RDS Instance** – Deploys a `db.t3.micro` MySQL 8.0 instance with 20 GB of general‑purpose SSD storage, no public access, and a 7‑day backup retention period.  
+- **Provider Configuration** – Includes a provider block for AWS (default region `us-east-1`) and the Random provider.  
+- **No undeclared references** – All resources, data sources, and variables are fully defined.
+
+---
+
+```hcl
+terraform {
+  required_version = ">= 1.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
+    }
+  }
+}
+
+# ---------- Provider Configuration ----------
+provider "aws" {
+  region = var.aws_region
+}
+
+provider "random" {}
+
+# ---------- Variables ----------
+variable "aws_region" {
+  description = "AWS region to deploy resources in."
+  type        = string
+  default     = "us-east-1"
+}
+
+# ---------- Random Resources ----------
+resource "random_id" "db_identifier" {
+  byte_length = 4
+}
+
+resource "random_password" "db_password" {
+  length           = 16
+  special          = true
+  override_characters = "!@#$%^&*()-_=+[]{}<>?/"
+}
+
+# ---------- Data Sources ----------
+data "aws_vpc" "default" {
+  default = true
+}
+
+data "aws_subnets" "default" {
+  filter {
+    name   = "vpc-id"
+    values = [data.aws_vpc.default.id]
+  }
+}
+
+# ---------- DB Subnet Group ----------
+resource "aws_db_subnet_group" "default" {
+  name       = "default-${random_id.db_identifier.hex}"
+  subnet_ids = data.aws_subnets.default.ids
+
+  tags = {
+    Name = "default-${random_id.db_identifier.hex}"
+  }
+}
+
+# ---------- Security Group ----------
+resource "aws_security_group" "rds_sg" {
+  name        = "rds-sg-${random_id.db_identifier.hex}"
+  description = "Security group for RDS instance"
+  vpc_id      = data.aws_vpc.default.id
+
+  ingress {
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "rds-sg-${random_id.db_identifier.hex}"
+  }
+}
+
+# ---------- RDS Instance ----------
+resource "aws_db_instance" "mysql" {
+  identifier              = "db-${random_id.db_identifier.hex}"
+  engine                  = "mysql"
+  engine_version          = "8.0"
+  instance_class          = "db.t3.micro"
+  allocated_storage       = 20
+  storage_type            = "gp2"
+  db_subnet_group_name    = aws_db_subnet_group.default.name
+  vpc_security_group_ids  = [aws_security_group.rds_sg.id]
+  username                = "admin"
+  password                = random_password.db_password.result
+  skip_final_snapshot     = true
+  publicly_accessible     = false
+  multi_az                = false
+  backup_retention_period = 7
+
+  tags = {
+    Name = "db-${random_id.db_identifier.hex}"
+  }
+}
+```
+
+We need to produce a description of the Terraform program, then a single Terraform HCL program. Must be deployable. Use provider configuration. Randomly generated id and password. So we can use random_id and random_password resources. Use aws provider. Provide default region. Create RDS instance. Use random_id for DB instance identifier. Use random_password for master password. Provide default values for variables if any. But we can just hardcode values. But we need to create IAM roles as needed. For RDS, we might need a subnet group, security group, etc. But minimal: create a DB subnet group referencing default VPC subnets. But we need to create a VPC and subnets? We can use default VPC. Use aws_db_subnet_group referencing default subnets. Use default VPC's subnets. Use random_id for identifier. Use random_password for master password. Use default engine e.g., mysql. Provide instance class. Provide allocated storage. Provide publicly accessible? maybe false. Provide parameter group? Not necessary.
+
+We need to create IAM role? RDS doesn't need IAM role for instance. But maybe for RDS to access S3 for backup? Not required. So we can skip IAM role.
+
+But the instruction: "Create IAM roles as needed." So if none needed, we can skip.
+
+We need provider config. Provide region "us-east-1" default.
+
+We need to ensure no undeclared references. Use data "aws_subnets" to get default subnets. Use data "aws_vpc" to get default VPC. Use aws_db_subnet_group referencing those subnets.
+
+Also need to create security group for RDS. Use aws_security_group.
+
+We need to allow inbound from anywhere? For demonstration, allow 3306 from 0.0.0.0/0.
+
+Also need to create random_id and random_password.
+
+Let's craft description: "This Terraform program provisions an AWS RDS MySQL instance with a randomly generated identifier and master password. It uses the default VPC and its subnets, creates a DB subnet group, a security group allowing inbound MySQL traffic from anywhere, and the RDS instance. The instance uses the latest MySQL 8.0 engine, db.t3.micro instance class, 20 GB storage, and is not publicly accessible. The master password is generated using the random_password resource."
+
+Now HCL code.
+
+We need provider block:
+
+provider "aws" {
+  region = var.aws_region
+}
+
+variable "aws_region" { default = "us-east-1" }
+
+random_id:
+
+resource "random_id" "db_identifier" {
+  byte_length = 4
+}
+
+random_password:
+
+resource "random_password" "db_password" {
+  length  = 16
+  special = true
+  override_characters = "!@#$%^&*()-_=+[]{}<>?/"
+}
+
+data "aws_vpc" "default" {
+  default = true
+}
+
+data "aws_subnets" "default" {
+  filter {
+    name   = "vpc-id"
+    values = [data.aws_vpc.default.id]
+  }
+}
+
+resource "aws_db_subnet_group" "default" {
+  name       = "default-${random_id.db_identifier.hex}"
+  subnet_ids = data.aws_subnets.default.ids
+  tags = {
+    Name = "default-${random_id.db_identifier.hex}"
+  }
+}
+
+resource "aws_security_group" "rds_sg" {
+  name        = "rds-sg-${random_id.db_identifier.hex}"
+  description = "Security group for RDS instance"
+  vpc_id      = data.aws_vpc.default.id
+
+  ingress {
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "rds-sg-${random_id.db_identifier.hex}"
+  }
+}
+
+resource "aws_db_instance" "mysql" {
+  identifier              = "db-${random_id.db_identifier.hex}"
+  engine                  = "mysql"
+  engine_version          = "8.0"
+  instance_class          = "db.t3.micro"
+  allocated_storage       = 20
+  storage_type            = "gp2"
+  db_subnet_group_name    = aws_db_subnet_group.default.name
+  vpc_security_group_ids  = [aws_security_group.rds_sg.id]
+  username                = "admin"
+  password                = random_password.db_password.result
+  skip_final_snapshot     = true
+  publicly_accessible     = false
+  multi_az                = false
+  backup_retention_period = 7
+  tags = {
+    Name = "db-${random_id.db_identifier.hex}"
+  }
+}
+
+We need to add provider "random" for random resources.
+
+Add provider "random" {}.
+
+Also we need to add provider "aws" region variable.
+
+Also we need to add variable "aws_region" default.
+
+Also we need to add provider "random" block.
+
+Also we need to add provider "aws" block.
+
+Also we need to add provider "random" block.
+
+Also we need to add provider "aws" block.
+
+Also we need to add provider "random" block.
+
+Also we need to add provider "aws" block.
+
+Ok.
+
+Also we need to add "terraform" block specifying required_providers.
+
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
+    }
+  }
+  required_version = ">= 1.0"
+}
+
+Now final code.
+
+Check references: random_id.db_identifier.hex used. Good.
+
+random_password.db_password.result used.
+
+data.aws_subnets.default.ids used.
+
+All resources referenced.
+
+No undeclared variables.
+
+Ok.
+
+Let's produce description and code.
+
+USER PROMPT:
+"""
+Create an AWS RDS instance with randomly generated id and password
+"""
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 

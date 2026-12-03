@@ -12,7 +12,7 @@ client = Groq(
 
 MODELS=["openai/gpt-oss-120b", "openai/gpt-oss-20b","qwen/qwen3.8-27b"]
 NUMBER_OF_TEST_CASES=1
-NuMBER_OF_TRIALS=1
+NUMBER_OF_TRIALS=1
 
 
 def ask_model(_model, _sys_prompt, _user_prompt):
@@ -31,17 +31,11 @@ def ask_model(_model, _sys_prompt, _user_prompt):
         )
     return response
 
-
-for _model in MODELS:
-    _sys_prompt = h.get_a_system_prompt(1)
-    _user_prompt = h.get_a_user_prompt(1)
-    for i in range(NUMBER_OF_TEST_CASES):
-    for i in range(NUMBER_OF_TRIALS):
-
-    response = ask_model(_model, _sys_prompt, _user_prompt)
-
-
-
-
-    h.return_manager(response, user_prompt=_user_prompt, system_prompt=_sys_prompt, model=_model)
-    break;
+for i in range(1, NUMBER_OF_TEST_CASES + 1):
+    for _model in MODELS:
+        _sys_prompt = h.get_a_system_prompt(i)
+        _user_prompt = h.get_a_user_prompt(i)
+        for _ in range(NUMBER_OF_TRIALS):
+            response = ask_model(_model, _sys_prompt, _user_prompt)
+            h.return_manager(response, user_prompt=_user_prompt, system_prompt=_sys_prompt, model=_model)
+            break;
