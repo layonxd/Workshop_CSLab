@@ -8,7 +8,6 @@ def get_a_answer(path):
     file.close()
     if content == "":
         return -1 
-    print(f"{content}")
     return content
 
 
@@ -16,8 +15,11 @@ def get_a_answer(path):
 
 def extract(path):
     answer = get_a_answer(path)
-    code = answer.split("```")[1]
-    if code.strip()[:3] == "hcl":
-        code = code.strip()[3:]
-    h.save_it(path.replace(".txt", "_code.tf"), code)
-    print(f"{code}")
+    try:
+        code = answer.split("```")[1]
+        if code.strip()[:3] == "hcl":
+            code = code.strip()[3:]
+        h.save_it(path.replace(".txt", "_code.tf"), code)
+    except Exception as e:
+        print(f"Error in extracting code for {path}: {e}")
+    #print(f"{code}")

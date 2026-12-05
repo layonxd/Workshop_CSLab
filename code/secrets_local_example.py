@@ -1,4 +1,4 @@
-
+#winget install Hashicorp.Terraform
 
 key = "test"
 

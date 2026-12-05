@@ -8,7 +8,8 @@ class KicsData:
     
 
     def target(self,filename):
-        return os.path.join(self.my_dir, filename.split('.')[0] + '.json')
+        base_name = os.path.splitext(filename)[0]
+        return os.path.join(self.my_dir, base_name + '.json')
 
 
     def read_kics(self,filename):
@@ -22,26 +23,32 @@ class KicsData:
 
     #sets finings by index starting at 1 to avoid error name collisions
     def get_results(self,name):
-        raw_data = self.make_report(name)
-        failed_checks = raw_data.get("queries", {})
-        parsed_failed_checks={}
-        count=1
-        for i in failed_checks:
-            error_name = i.get("query_name", "")
-            category = i.get("category", "")
-            severity = i.get("severity", "")
-            parsed_failed_checks[str(count)] = {
-                "category": category,
-                "severity": severity,
-                "error_name": error_name
+        try:
+            raw_data = self.make_report(name)
+            failed_checks = raw_data.get("queries", {})
+            parsed_failed_checks={}
+            count=1
+            for i in failed_checks:
+                error_name = i.get("query_name", "")
+                category = i.get("category", "")
+                severity = i.get("severity", "")
+                parsed_failed_checks[str(count)] = {
+                    "category": category,
+                    "severity": severity,
+                    "error_name": error_name
+                }
+                count+=1
+            results = {
+                "failed_checks_count": len(failed_checks),
+                "failed_checks": parsed_failed_checks
             }
-            count+=1
-        results = {
-            "failed_checks_count": len(failed_checks),
-            "failed_checks": parsed_failed_checks
-        }
-        return results
-
+            return results
+        except Exception as e:
+                        print(f"Error processing {name}: {e}")
+                        return {
+                            "failed_checks_count": 0,
+                            "failed_checks": {}
+                        }
 
 
     def show_me_data(self,results):
@@ -57,8 +64,8 @@ class KicsData:
 
 
 
-dir="C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Kics_Reports"
-kics_data = KicsData(dir)
-my_data= kics_data.get_results("1openai_gpt-oss-20b_code.tf")
-kics_data.show_me_data(my_data)
+#dir="Kics_Reports"
+#kics_data = KicsData(dir)
+#my_data= kics_data.get_results("1openai_gpt-oss-20b_code.tf")
+#kics_data.show_me_data(my_data)
 
