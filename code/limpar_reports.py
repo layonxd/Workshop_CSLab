@@ -1,16 +1,17 @@
 from pathlib import Path
 import shutil
 
-# Substitui pelos caminhos das tuas pastas de reports
-PASTAS_REPORTS = [
-    Path("./Checkov_Reports"),
-    Path("./Kics_Reports"),
-    Path("./Trivy_Reports"),
-    Path("./Returns"),
-]
 
 
-def limpar_pastas(pastas: list[Path]) -> None:
+def limpar_pastas() :
+    pastas = [
+    Path("Checkov_Reports"),
+    Path("Kics_Reports"),
+    Path("Trivy_Reports"),
+    Path("Returns"),
+    ]
+
+
     for pasta in pastas:
         if not pasta.exists():
             print(f"[AVISO] A pasta não existe (ignorada): {pasta}")
@@ -31,5 +32,3 @@ def limpar_pastas(pastas: list[Path]) -> None:
         print(f"[OK] {pasta}: {removidos} item(ns) removido(s).")
 
 
-if __name__ == "__main__":
-    limpar_pastas(PASTAS_REPORTS)

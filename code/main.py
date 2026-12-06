@@ -12,10 +12,8 @@ import trivy_handler as th
 import Kics_handler as kcs
 import json
 from datetime import datetime
-
-
 import tf_validato as tfv
-
+import limpar_reports as lr
 
 KEY=secrets_local.get_key()
 
@@ -26,7 +24,7 @@ client = Groq(
 
 
 MODELS=["openai/gpt-oss-120b", "openai/gpt-oss-20b","qwen/qwen3.8-27b"]
-NUMBER_OF_TEST_CASES=3
+NUMBER_OF_TEST_CASES=1
 NUMBER_OF_TRIALS=2
 N_SYSTEM_PROMPTS=2
 RUN_AND_TEST=True
@@ -39,7 +37,13 @@ trivy_di="Trivy_Reports"
 checkov_di = "Checkov_Reports"
 kics_di = "Kics_Reports"
 val_di = "Validation_Reports"
-raw_kiks="C:\\Users\\lenovo\\OneDrive\\Ambiente de Trabalho\\Universidade\\Mestrado\\LC\\Workshop\\Workshop_CSLab"
+fat_di = "fat_report"
+raw_di = os.path.abspath(di)
+raw_kiks = os.path.abspath(kics_di)
+print(raw_kiks)
+#raw_kiks="C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab"
+#raw_kiks="C:\\Users\\lenovo\\OneDrive\\Ambiente de Trabalho\\Universidade\\Mestrado\\LC\\Workshop\\Workshop_CSLab"
+
 
 def ask_model(_model, _sys_prompt, _user_prompt):
     response = client.chat.completions.create(
@@ -57,7 +61,30 @@ def ask_model(_model, _sys_prompt, _user_prompt):
         )
     return response
 
+def make_tf_report(name):
+    if name.endswith("_code.tf"):
+            checkov_results = checkov_data.get_results(name)
+            trivy_results = trivy_data.get_results(name)
+            kics_results = kics_data.get_results(name)
+            returns={
+                "checkov_results": checkov_results,
+                "trivy_results": trivy_results,
+                "kics_results": kics_results
+            }
+            return returns
+    else:
+        return None
+    
 
+
+
+
+#setup required directories
+for d in (trivy_di, checkov_di, kics_di, val_di,di,fat_di):
+    os.makedirs(d, exist_ok=True)
+
+
+lr.limpar_pastas()
 
 if RUN_AND_TEST:
     for i in range(1, NUMBER_OF_TEST_CASES + 1):
@@ -91,9 +118,6 @@ for i in test_list:
         continue
     
 
-for d in (trivy_di, checkov_di, kics_di, val_di):
-    os.makedirs(d, exist_ok=True)
-
 
 """
 for name in os.listdir(di):
@@ -104,12 +128,13 @@ for name in os.listdir(di):
         is_valid, val_errors = tfv.validate_tf(tf_file, val_di)
 """
 
-
+print(f"Running security scans for Terraform files in {di}...")
+print(f"out is {raw_kiks}")
 
 os.system("docker rm -f kics_runner >nul 2>&1")
 os.system(
     f'docker run -d --rm --name kics_runner --entrypoint tail '
-    f'-v "{raw_kiks}\\{di}:/in" -v "{raw_kiks}\\{kics_di}:/out" '
+    f'-v "{raw_di}:/in" -v "{raw_kiks}:/out" '
     f'checkmarx/kics:latest -f /dev/null >nul'
 )
 
@@ -121,15 +146,7 @@ for name in os.listdir("returns"):
 
 
         os.system(f'checkov -f "{di}\\{name}" --framework terraform -o json > "{checkov_di}\\{name[:-3]}.json"')
-
-        """
-        os.system(
-            f'docker run --rm '
-            f'-v "{raw_kiks}\{di}:/in" -v "{raw_kiks}\{kics_di}:/out" '
-            f'checkmarx/kics:latest scan -p "/in/{name}" '
-            f'--report-formats json -o /out --output-name "{name[:-3]}"'
-        )"""
-
+        print(f"Running security scan for {name}...")
         os.system(
             f'docker exec kics_runner kics scan -p "/in/{name}" '
             f'-t Terraform --disable-secrets --silent --no-progress --log-level ERROR '
@@ -142,42 +159,31 @@ trivy_data = th.TrivyData(trivy_di)
 kics_data = kcs.KicsData(kics_di)
 
 
-def make_tf_report(name):
-    if name.endswith("_code.tf"):
-            checkov_results = checkov_data.get_results(name)
-            trivy_results = trivy_data.get_results(name)
-            kics_results = kics_data.get_results(name)
-            returns={
-                "checkov_results": checkov_results,
-                "trivy_results": trivy_results,
-                "kics_results": kics_results
-            }
-            return returns
-    else:
-        return None
+
 
 _timestamp = datetime.now().strftime("%m-%d_%H-%M-%S")
 
 #return results of multiple tools for 1 file 
-
-for name in os.listdir("returns"):
-    if name.endswith("_code.tf"):
-        rep=make_tf_report(name)
-        if rep is None:
-            continue
-        with open(f"fat_report\\all_results_{_timestamp}.txt", mode="wa", encoding="utf-8") as file:
+with open(f"fat_report\\all_results_{_timestamp}.txt", mode="a", encoding="utf-8") as file:
+    for name in os.listdir(di):
+        if name.endswith("_code.tf"):
+            rep=make_tf_report(name)
+            if rep is None:
+                print(f"Skipped {name}")
+                continue
+            
             file.write(f"Results for {name}:\n{json.dumps(rep, indent=2)}\n\n")
-        """
-        checkov_results = checkov_data.get_results(name)
-        trivy_results = trivy_data.get_results(name)
-        kics_results = kics_data.get_results(name)
-        
-        print(f"Results for {name}:")
-        print(json.dumps(rep, indent=2))
-        file = open("Trivy_Reports", mode="w+", encoding="utf-8")
-        file.write(json.dumps(rep, indent=2))
-        file.close()
-        """
+            """
+            checkov_results = checkov_data.get_results(name)
+            trivy_results = trivy_data.get_results(name)
+            kics_results = kics_data.get_results(name)
+            
+            print(f"Results for {name}:")
+            print(json.dumps(rep, indent=2))
+            file = open("Trivy_Reports", mode="w+", encoding="utf-8")
+            file.write(json.dumps(rep, indent=2))
+            file.close()
+            """
 
 
-        
+            
