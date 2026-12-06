@@ -1,0 +1,748 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        43,
+                        "resource \"aws_sqs_queue\" \"terraform_dlq\" {\n"
+                    ],
+                    [
+                        44,
+                        "  name                      = var.dlq_queue_name\n"
+                    ],
+                    [
+                        45,
+                        "  delay_seconds             = 0\n"
+                    ],
+                    [
+                        46,
+                        "  max_message_size          = 262144 # 256 KB\n"
+                    ],
+                    [
+                        47,
+                        "  message_retention_seconds = 1209600 # 14 days (maximum)\n"
+                    ],
+                    [
+                        48,
+                        "  receive_wait_time_seconds = 10\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = {\n"
+                    ],
+                    [
+                        51,
+                        "    Environment = \"Production\"\n"
+                    ],
+                    [
+                        52,
+                        "    Purpose     = \"DeadLetterQueue\"\n"
+                    ],
+                    [
+                        53,
+                        "  }\n"
+                    ],
+                    [
+                        54,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it11_code.tf",
+                "file_line_range": [
+                    43,
+                    54
+                ],
+                "resource": "aws_sqs_queue.terraform_dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "Purpose": "DeadLetterQueue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        57,
+                        "resource \"aws_sqs_queue\" \"terraform_main_queue\" {\n"
+                    ],
+                    [
+                        58,
+                        "  name                      = var.main_queue_name\n"
+                    ],
+                    [
+                        59,
+                        "  delay_seconds             = 0\n"
+                    ],
+                    [
+                        60,
+                        "  max_message_size          = 262144 # 256 KB\n"
+                    ],
+                    [
+                        61,
+                        "  message_retention_seconds = 345600 # 4 days\n"
+                    ],
+                    [
+                        62,
+                        "  receive_wait_time_seconds = 10\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  # Redrive policy links this queue to the DLQ\n"
+                    ],
+                    [
+                        65,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        66,
+                        "    deadLetterTargetArn = aws_sqs_queue.terraform_dlq.arn\n"
+                    ],
+                    [
+                        67,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        68,
+                        "  })\n"
+                    ],
+                    [
+                        69,
+                        "\n"
+                    ],
+                    [
+                        70,
+                        "  tags = {\n"
+                    ],
+                    [
+                        71,
+                        "    Environment = \"Production\"\n"
+                    ],
+                    [
+                        72,
+                        "    Purpose     = \"MainQueue\"\n"
+                    ],
+                    [
+                        73,
+                        "  }\n"
+                    ],
+                    [
+                        74,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it11_code.tf",
+                "file_line_range": [
+                    57,
+                    74
+                ],
+                "resource": "aws_sqs_queue.terraform_main_queue",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "Purpose": "MainQueue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        12,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        13,
+                        "  region = var.aws_region\n"
+                    ],
+                    [
+                        14,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it11_code.tf",
+                "file_line_range": [
+                    12,
+                    14
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "terraform_dlq": {
+                                "__end_line__": 54,
+                                "__start_line__": 43,
+                                "delay_seconds": [
+                                    0
+                                ],
+                                "max_message_size": [
+                                    262144
+                                ],
+                                "message_retention_seconds": [
+                                    1209600
+                                ],
+                                "name": [
+                                    "main-processing-dlq"
+                                ],
+                                "receive_wait_time_seconds": [
+                                    10
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Production",
+                                        "Purpose": "DeadLetterQueue"
+                                    }
+                                ],
+                                "__address__": "aws_sqs_queue.terraform_dlq",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        43,
+                        "resource \"aws_sqs_queue\" \"terraform_dlq\" {\n"
+                    ],
+                    [
+                        44,
+                        "  name                      = var.dlq_queue_name\n"
+                    ],
+                    [
+                        45,
+                        "  delay_seconds             = 0\n"
+                    ],
+                    [
+                        46,
+                        "  max_message_size          = 262144 # 256 KB\n"
+                    ],
+                    [
+                        47,
+                        "  message_retention_seconds = 1209600 # 14 days (maximum)\n"
+                    ],
+                    [
+                        48,
+                        "  receive_wait_time_seconds = 10\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = {\n"
+                    ],
+                    [
+                        51,
+                        "    Environment = \"Production\"\n"
+                    ],
+                    [
+                        52,
+                        "    Purpose     = \"DeadLetterQueue\"\n"
+                    ],
+                    [
+                        53,
+                        "  }\n"
+                    ],
+                    [
+                        54,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it11_code.tf",
+                "file_line_range": [
+                    43,
+                    54
+                ],
+                "resource": "aws_sqs_queue.terraform_dlq",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "Purpose": "DeadLetterQueue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "terraform_main_queue": {
+                                "__end_line__": 74,
+                                "__start_line__": 57,
+                                "delay_seconds": [
+                                    0
+                                ],
+                                "max_message_size": [
+                                    262144
+                                ],
+                                "message_retention_seconds": [
+                                    345600
+                                ],
+                                "name": [
+                                    "main-processing-queue"
+                                ],
+                                "receive_wait_time_seconds": [
+                                    10
+                                ],
+                                "redrive_policy": [
+                                    "${jsonencode({'deadLetterTargetArn': '${aws_sqs_queue.terraform_dlq.arn}', 'maxReceiveCount': '${var.max_receive_count}'})}"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Production",
+                                        "Purpose": "MainQueue"
+                                    }
+                                ],
+                                "__address__": "aws_sqs_queue.terraform_main_queue",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        57,
+                        "resource \"aws_sqs_queue\" \"terraform_main_queue\" {\n"
+                    ],
+                    [
+                        58,
+                        "  name                      = var.main_queue_name\n"
+                    ],
+                    [
+                        59,
+                        "  delay_seconds             = 0\n"
+                    ],
+                    [
+                        60,
+                        "  max_message_size          = 262144 # 256 KB\n"
+                    ],
+                    [
+                        61,
+                        "  message_retention_seconds = 345600 # 4 days\n"
+                    ],
+                    [
+                        62,
+                        "  receive_wait_time_seconds = 10\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  # Redrive policy links this queue to the DLQ\n"
+                    ],
+                    [
+                        65,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        66,
+                        "    deadLetterTargetArn = aws_sqs_queue.terraform_dlq.arn\n"
+                    ],
+                    [
+                        67,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        68,
+                        "  })\n"
+                    ],
+                    [
+                        69,
+                        "\n"
+                    ],
+                    [
+                        70,
+                        "  tags = {\n"
+                    ],
+                    [
+                        71,
+                        "    Environment = \"Production\"\n"
+                    ],
+                    [
+                        72,
+                        "    Purpose     = \"MainQueue\"\n"
+                    ],
+                    [
+                        73,
+                        "  }\n"
+                    ],
+                    [
+                        74,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it11_code.tf",
+                "file_line_range": [
+                    57,
+                    74
+                ],
+                "resource": "aws_sqs_queue.terraform_main_queue",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "Purpose": "MainQueue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        43,
+                        "resource \"aws_sqs_queue\" \"terraform_dlq\" {\n"
+                    ],
+                    [
+                        44,
+                        "  name                      = var.dlq_queue_name\n"
+                    ],
+                    [
+                        45,
+                        "  delay_seconds             = 0\n"
+                    ],
+                    [
+                        46,
+                        "  max_message_size          = 262144 # 256 KB\n"
+                    ],
+                    [
+                        47,
+                        "  message_retention_seconds = 1209600 # 14 days (maximum)\n"
+                    ],
+                    [
+                        48,
+                        "  receive_wait_time_seconds = 10\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = {\n"
+                    ],
+                    [
+                        51,
+                        "    Environment = \"Production\"\n"
+                    ],
+                    [
+                        52,
+                        "    Purpose     = \"DeadLetterQueue\"\n"
+                    ],
+                    [
+                        53,
+                        "  }\n"
+                    ],
+                    [
+                        54,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it11_code.tf",
+                "file_line_range": [
+                    43,
+                    54
+                ],
+                "resource": "aws_sqs_queue.terraform_dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "Purpose": "DeadLetterQueue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        57,
+                        "resource \"aws_sqs_queue\" \"terraform_main_queue\" {\n"
+                    ],
+                    [
+                        58,
+                        "  name                      = var.main_queue_name\n"
+                    ],
+                    [
+                        59,
+                        "  delay_seconds             = 0\n"
+                    ],
+                    [
+                        60,
+                        "  max_message_size          = 262144 # 256 KB\n"
+                    ],
+                    [
+                        61,
+                        "  message_retention_seconds = 345600 # 4 days\n"
+                    ],
+                    [
+                        62,
+                        "  receive_wait_time_seconds = 10\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  # Redrive policy links this queue to the DLQ\n"
+                    ],
+                    [
+                        65,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        66,
+                        "    deadLetterTargetArn = aws_sqs_queue.terraform_dlq.arn\n"
+                    ],
+                    [
+                        67,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        68,
+                        "  })\n"
+                    ],
+                    [
+                        69,
+                        "\n"
+                    ],
+                    [
+                        70,
+                        "  tags = {\n"
+                    ],
+                    [
+                        71,
+                        "    Environment = \"Production\"\n"
+                    ],
+                    [
+                        72,
+                        "    Purpose     = \"MainQueue\"\n"
+                    ],
+                    [
+                        73,
+                        "  }\n"
+                    ],
+                    [
+                        74,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it11_code.tf",
+                "file_line_range": [
+                    57,
+                    74
+                ],
+                "resource": "aws_sqs_queue.terraform_main_queue",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "Purpose": "MainQueue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it11_code.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 5,
+        "failed": 2,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 2,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

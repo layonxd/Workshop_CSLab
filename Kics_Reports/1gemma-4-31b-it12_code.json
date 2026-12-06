@@ -1,0 +1,300 @@
+{
+	"kics_version": "v2.1.20",
+	"files_scanned": 1,
+	"lines_scanned": 175,
+	"files_parsed": 1,
+	"lines_parsed": 167,
+	"lines_ignored": 8,
+	"files_failed_to_scan": 0,
+	"queries_total": 1100,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 0,
+		"INFO": 7,
+		"LOW": 2,
+		"MEDIUM": 3,
+		"TRACE": 0
+	},
+	"total_counter": 12,
+	"total_bom_resources": 0,
+	"start": "2026-12-06T20:32:46.367706262Z",
+	"end": "2026-12-06T20:33:08.817442487Z",
+	"paths": [
+		"/in/1gemma-4-31b-it12_code.tf"
+	],
+	"queries": [
+		{
+			"query_name": "IAM Database Auth Not Enabled",
+			"query_id": "88fd05e0-ac0e-43d2-ba6d-fc0ba60ae1a6",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#iam_database_authentication_enabled",
+			"severity": "MEDIUM",
+			"platform": "Terraform",
+			"cwe": "285",
+			"risk_score": "5.9",
+			"cloud_provider": "AWS",
+			"category": "Encryption",
+			"experimental": false,
+			"description": "IAM Database Auth Enabled should be configured to true when using compatible engine and version",
+			"description_id": "12b1c8aa",
+			"files": [
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "08d56be65854a8d8fb9e7e59e87ca6b51c768d504920b2047d38f78aff383c10",
+					"line": 124,
+					"resource_type": "aws_db_instance",
+					"resource_name": "Secure RDS Instance",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_db_instance[postgres]",
+					"search_line": 124,
+					"search_value": "",
+					"expected_value": "'iam_database_authentication_enabled' should be set to true",
+					"actual_value": "'iam_database_authentication_enabled' is undefined or null",
+					"remediation": "iam_database_authentication_enabled = true",
+					"remediation_type": "addition"
+				}
+			]
+		},
+		{
+			"query_name": "VPC FlowLogs Disabled",
+			"query_id": "f83121ea-03da-434f-9277-9cd247ab3047",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc",
+			"severity": "MEDIUM",
+			"platform": "Terraform",
+			"cwe": "778",
+			"risk_score": "5.1",
+			"cloud_provider": "AWS",
+			"category": "Observability",
+			"experimental": false,
+			"description": "Every VPC resource should have an associated Flow Log",
+			"description_id": "cdbdeb30",
+			"files": [
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "7efcded14599ca2c72ee2d0b2759d68625c3817eed71128f096e8aa92d22f2fe",
+					"line": 59,
+					"resource_type": "aws_vpc",
+					"resource_name": "rds_vpc",
+					"issue_type": "IncorrectValue",
+					"search_key": "aws_vpc[rds_vpc]",
+					"search_line": 59,
+					"search_value": "",
+					"expected_value": "aws_vpc[rds_vpc] should be the same as Flow Logs VPC id",
+					"actual_value": "aws_vpc[rds_vpc] is not the same as Flow Logs VPC id"
+				}
+			]
+		},
+		{
+			"query_name": "VPC Without Network Firewall",
+			"query_id": "fd632aaf-b8a1-424d-a4d1-0de22fd3247a",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/networkfirewall_firewall#vpc_id",
+			"severity": "MEDIUM",
+			"platform": "Terraform",
+			"cwe": "311",
+			"risk_score": "5.2",
+			"cloud_provider": "AWS",
+			"category": "Networking and Firewall",
+			"experimental": false,
+			"description": "VPC should have a Network Firewall associated",
+			"description_id": "2e7d55e6",
+			"files": [
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "c28504f7c86e9c18fb84abb9e5a3892dbf3f1b3e63dcd4c471962ab45b6709e2",
+					"line": 59,
+					"resource_type": "aws_vpc",
+					"resource_name": "rds_vpc",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_vpc[rds_vpc]",
+					"search_line": 59,
+					"search_value": "",
+					"expected_value": "aws_vpc[rds_vpc] has an 'aws_networkfirewall_firewall' associated",
+					"actual_value": "aws_vpc[rds_vpc] does not have an 'aws_networkfirewall_firewall' associated"
+				}
+			]
+		},
+		{
+			"query_name": "IAM Access Analyzer Not Enabled",
+			"query_id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "710",
+			"risk_score": "3.5",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions",
+			"description_id": "d03e85ae",
+			"files": [
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "aa346cd1642a83b40e221f96a43d88dbfacecdf1f8e5314c24145f8d35530197",
+					"line": 47,
+					"resource_type": "n/a",
+					"resource_name": "n/a",
+					"issue_type": "MissingAttribute",
+					"search_key": "resource",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "'aws_accessanalyzer_analyzer' should be set",
+					"actual_value": "'aws_accessanalyzer_analyzer' is undefined"
+				}
+			]
+		},
+		{
+			"query_name": "Tags Not Copied to RDS Cluster Snapshot",
+			"query_id": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster#copy_tags_to_snapshot",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "284",
+			"risk_score": "1.0",
+			"cloud_provider": "AWS",
+			"category": "Backup",
+			"experimental": false,
+			"description": "Tags of the RDS Cluster should be copied to the respective snapshots to ensure that snapshots retain important metadata for identification, cost allocation, and resource management",
+			"description_id": "6d3dead4",
+			"files": [
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "51f6bbfc64fb2271e91870d5e9ff1db394bdad190aa6fe2a7fdd4430c3c21ca1",
+					"line": 124,
+					"resource_type": "aws_db_instance",
+					"resource_name": "Secure RDS Instance",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_db_instance[postgres]",
+					"search_line": 124,
+					"search_value": "",
+					"expected_value": "'aws_db_instance[postgres].copy_tags_to_snapshot' should be defined to true",
+					"actual_value": "'aws_db_instance[postgres].copy_tags_to_snapshot' is not defined"
+				}
+			]
+		},
+		{
+			"query_name": "Resource Not Using Tags",
+			"query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+			"severity": "INFO",
+			"platform": "Terraform",
+			"cwe": "665",
+			"risk_score": "0.0",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+			"description_id": "09db2d52",
+			"files": [
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "40c5d4fe301324cad3ec20b719f194a1d605426703aadee890a809bbcde8390a",
+					"line": 74,
+					"resource_type": "aws_subnet",
+					"resource_name": "rds-private-subnet-1",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_subnet[{{rds_subnet_1}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_subnet[{{rds_subnet_1}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_subnet[{{rds_subnet_1}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "bd99f9d8539fa2b15f743e7a754b0332a344fa648ff03e0af7d36dbb62b6231f",
+					"line": 93,
+					"resource_type": "aws_db_subnet_group",
+					"resource_name": "rds-subnet-group-${random_id.db_id.hex}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_db_subnet_group[{{rds_subnet_group}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_db_subnet_group[{{rds_subnet_group}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_db_subnet_group[{{rds_subnet_group}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "950d91f61bc844dabe3b730d52afd3fc19625411e3468051fa182ba20e7eb1ac",
+					"line": 117,
+					"resource_type": "aws_security_group",
+					"resource_name": "rds-security-group-${random_id.db_id.hex}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_security_group[{{rds_sg}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_security_group[{{rds_sg}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_security_group[{{rds_sg}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "2803ebfe67015263ad472a9ab404a8cb9d5e1209c0052aa0f4e2d92866019287",
+					"line": 84,
+					"resource_type": "aws_subnet",
+					"resource_name": "rds-private-subnet-2",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_subnet[{{rds_subnet_2}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_subnet[{{rds_subnet_2}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_subnet[{{rds_subnet_2}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "23231d111a3d76195f1bd06da3b13e79c6b30d13221fdf2298bf8bc1286ee5cb",
+					"line": 64,
+					"resource_type": "aws_vpc",
+					"resource_name": "rds-secure-vpc",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_vpc[{{rds_vpc}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_vpc[{{rds_vpc}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_vpc[{{rds_vpc}}].tags does not have additional tags defined other than 'Name'"
+				}
+			]
+		},
+		{
+			"query_name": "Security Group Rule Without Description",
+			"query_id": "68eb4bf3-f9bf-463d-b5cf-e029bb446d2e",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group#description",
+			"severity": "INFO",
+			"platform": "Terraform",
+			"cwe": "710",
+			"risk_score": "0.0",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "It's considered a best practice for all rules in AWS Security Group to have a description",
+			"description_id": "cee242dd",
+			"files": [
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "94b346ad1e4a1e5cbc162867127eb9f8f9f8a859f7abe5a2c78a33aa1bc83f92",
+					"line": 110,
+					"resource_type": "aws_security_group",
+					"resource_name": "rds_sg",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_security_group[rds_sg].egress",
+					"search_line": 110,
+					"search_value": "",
+					"expected_value": "aws_security_group[rds_sg].egress.description should be defined and not null",
+					"actual_value": "aws_security_group[rds_sg].egress.description is undefined or null"
+				},
+				{
+					"file_name": "../../in/1gemma-4-31b-it12_code.tf",
+					"similarity_id": "9d5b49a71c8e877dd761d41d54bdb2f0f3c7a73de8c46df628922db0ef5d2d28",
+					"line": 103,
+					"resource_type": "aws_security_group",
+					"resource_name": "rds_sg",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_security_group[rds_sg].ingress",
+					"search_line": 103,
+					"search_value": "",
+					"expected_value": "aws_security_group[rds_sg].ingress.description should be defined and not null",
+					"actual_value": "aws_security_group[rds_sg].ingress.description is undefined or null"
+				}
+			]
+		}
+	]
+}

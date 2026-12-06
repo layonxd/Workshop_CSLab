@@ -1,0 +1,88 @@
+{
+	"kics_version": "v2.1.20",
+	"files_scanned": 1,
+	"lines_scanned": 269,
+	"files_parsed": 1,
+	"lines_parsed": 245,
+	"lines_ignored": 24,
+	"files_failed_to_scan": 0,
+	"queries_total": 1100,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 0,
+		"INFO": 0,
+		"LOW": 1,
+		"MEDIUM": 1,
+		"TRACE": 0
+	},
+	"total_counter": 2,
+	"total_bom_resources": 0,
+	"start": "2026-12-06T22:16:51.817446966Z",
+	"end": "2026-12-06T22:17:11.801993717Z",
+	"paths": [
+		"/in/5qwen_qwen3.8-27b13_code.tf"
+	],
+	"queries": [
+		{
+			"query_name": "S3 Bucket Logging Disabled",
+			"query_id": "f861041c-8c9f-4156-acfc-5e6e524f5884",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket",
+			"severity": "MEDIUM",
+			"platform": "Terraform",
+			"cwe": "778",
+			"risk_score": "5.1",
+			"cloud_provider": "AWS",
+			"category": "Observability",
+			"experimental": false,
+			"description": "Server Access Logging should be enabled on S3 Buckets so that all changes are logged and trackable",
+			"description_id": "fa5c7c72",
+			"files": [
+				{
+					"file_name": "../../in/5qwen_qwen3.8-27b13_code.tf",
+					"similarity_id": "08e5fc1663b5cc1d7c3c381a053e386869ad3663ea3d3a0e36802090afe7dc07",
+					"line": 73,
+					"resource_type": "aws_s3_bucket",
+					"resource_name": "${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_s3_bucket[audit_logs]",
+					"search_line": 73,
+					"search_value": "",
+					"expected_value": "'logging' should be defined and not null",
+					"actual_value": "'logging' is undefined or null"
+				}
+			]
+		},
+		{
+			"query_name": "S3 bucket notifications disabled",
+			"query_id": "e39f87f5-0abf-488b-864c-63ee1f588140",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_notification",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "778",
+			"risk_score": "1.0",
+			"cloud_provider": "AWS",
+			"category": "Observability",
+			"experimental": false,
+			"description": "S3 bucket notifications provide alerts triggered when certain operations are performed, which might be a helpful indicator for detecting unintended operations that might compromise your infrastructure or even malicious activity.",
+			"description_id": "e39f87f5",
+			"files": [
+				{
+					"file_name": "../../in/5qwen_qwen3.8-27b13_code.tf",
+					"similarity_id": "7ada759f3b712eb591a38b3a4e80b2e43f602a80204bf6507ba2d2396d9ddc27",
+					"line": 163,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.queue_name_prefix}-main",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[main]",
+					"search_line": 163,
+					"search_value": "",
+					"expected_value": "aws_sqs_queue.main should be evoked in aws_s3_bucket_notification ",
+					"actual_value": "aws_sqs_queue.main is not properly evoked in aws_s3_bucket_notification "
+				}
+			]
+		}
+	]
+}

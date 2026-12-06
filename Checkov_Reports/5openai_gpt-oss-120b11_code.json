@@ -1,0 +1,667 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        51,
+                        "resource \"aws_sqs_queue\" \"dead_letter\" {\n"
+                    ],
+                    [
+                        52,
+                        "  name                      = var.dead_letter_queue_name\n"
+                    ],
+                    [
+                        53,
+                        "  message_retention_seconds = 1209600   # 14 days (default max)\n"
+                    ],
+                    [
+                        54,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        55,
+                        "  tags = {\n"
+                    ],
+                    [
+                        56,
+                        "    Environment = \"dev\"\n"
+                    ],
+                    [
+                        57,
+                        "    ManagedBy   = \"Terraform\"\n"
+                    ],
+                    [
+                        58,
+                        "  }\n"
+                    ],
+                    [
+                        59,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b11_code.tf",
+                "file_line_range": [
+                    51,
+                    59
+                ],
+                "resource": "aws_sqs_queue.dead_letter",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        62,
+                        "resource \"aws_sqs_queue\" \"primary\" {\n"
+                    ],
+                    [
+                        63,
+                        "  name                      = var.primary_queue_name\n"
+                    ],
+                    [
+                        64,
+                        "  message_retention_seconds = 1209600   # 14 days\n"
+                    ],
+                    [
+                        65,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        66,
+                        "\n"
+                    ],
+                    [
+                        67,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        68,
+                        "    deadLetterTargetArn = aws_sqs_queue.dead_letter.arn\n"
+                    ],
+                    [
+                        69,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        70,
+                        "  })\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  tags = {\n"
+                    ],
+                    [
+                        73,
+                        "    Environment = \"dev\"\n"
+                    ],
+                    [
+                        74,
+                        "    ManagedBy   = \"Terraform\"\n"
+                    ],
+                    [
+                        75,
+                        "  }\n"
+                    ],
+                    [
+                        76,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b11_code.tf",
+                "file_line_range": [
+                    62,
+                    76
+                ],
+                "resource": "aws_sqs_queue.primary",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        16,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        17,
+                        "  region = var.aws_region\n"
+                    ],
+                    [
+                        18,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b11_code.tf",
+                "file_line_range": [
+                    16,
+                    18
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "dead_letter": {
+                                "__end_line__": 59,
+                                "__start_line__": 51,
+                                "message_retention_seconds": [
+                                    1209600
+                                ],
+                                "name": [
+                                    "my-dead-letter-queue"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "dev",
+                                        "ManagedBy": "Terraform"
+                                    }
+                                ],
+                                "visibility_timeout_seconds": [
+                                    30
+                                ],
+                                "__address__": "aws_sqs_queue.dead_letter",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        51,
+                        "resource \"aws_sqs_queue\" \"dead_letter\" {\n"
+                    ],
+                    [
+                        52,
+                        "  name                      = var.dead_letter_queue_name\n"
+                    ],
+                    [
+                        53,
+                        "  message_retention_seconds = 1209600   # 14 days (default max)\n"
+                    ],
+                    [
+                        54,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        55,
+                        "  tags = {\n"
+                    ],
+                    [
+                        56,
+                        "    Environment = \"dev\"\n"
+                    ],
+                    [
+                        57,
+                        "    ManagedBy   = \"Terraform\"\n"
+                    ],
+                    [
+                        58,
+                        "  }\n"
+                    ],
+                    [
+                        59,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b11_code.tf",
+                "file_line_range": [
+                    51,
+                    59
+                ],
+                "resource": "aws_sqs_queue.dead_letter",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "primary": {
+                                "__end_line__": 76,
+                                "__start_line__": 62,
+                                "message_retention_seconds": [
+                                    1209600
+                                ],
+                                "name": [
+                                    "my-primary-queue"
+                                ],
+                                "redrive_policy": [
+                                    {
+                                        "deadLetterTargetArn": "aws_sqs_queue.dead_letter.arn",
+                                        "maxReceiveCount": 5
+                                    }
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "dev",
+                                        "ManagedBy": "Terraform"
+                                    }
+                                ],
+                                "visibility_timeout_seconds": [
+                                    30
+                                ],
+                                "__address__": "aws_sqs_queue.primary",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        62,
+                        "resource \"aws_sqs_queue\" \"primary\" {\n"
+                    ],
+                    [
+                        63,
+                        "  name                      = var.primary_queue_name\n"
+                    ],
+                    [
+                        64,
+                        "  message_retention_seconds = 1209600   # 14 days\n"
+                    ],
+                    [
+                        65,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        66,
+                        "\n"
+                    ],
+                    [
+                        67,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        68,
+                        "    deadLetterTargetArn = aws_sqs_queue.dead_letter.arn\n"
+                    ],
+                    [
+                        69,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        70,
+                        "  })\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  tags = {\n"
+                    ],
+                    [
+                        73,
+                        "    Environment = \"dev\"\n"
+                    ],
+                    [
+                        74,
+                        "    ManagedBy   = \"Terraform\"\n"
+                    ],
+                    [
+                        75,
+                        "  }\n"
+                    ],
+                    [
+                        76,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b11_code.tf",
+                "file_line_range": [
+                    62,
+                    76
+                ],
+                "resource": "aws_sqs_queue.primary",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        51,
+                        "resource \"aws_sqs_queue\" \"dead_letter\" {\n"
+                    ],
+                    [
+                        52,
+                        "  name                      = var.dead_letter_queue_name\n"
+                    ],
+                    [
+                        53,
+                        "  message_retention_seconds = 1209600   # 14 days (default max)\n"
+                    ],
+                    [
+                        54,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        55,
+                        "  tags = {\n"
+                    ],
+                    [
+                        56,
+                        "    Environment = \"dev\"\n"
+                    ],
+                    [
+                        57,
+                        "    ManagedBy   = \"Terraform\"\n"
+                    ],
+                    [
+                        58,
+                        "  }\n"
+                    ],
+                    [
+                        59,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b11_code.tf",
+                "file_line_range": [
+                    51,
+                    59
+                ],
+                "resource": "aws_sqs_queue.dead_letter",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        62,
+                        "resource \"aws_sqs_queue\" \"primary\" {\n"
+                    ],
+                    [
+                        63,
+                        "  name                      = var.primary_queue_name\n"
+                    ],
+                    [
+                        64,
+                        "  message_retention_seconds = 1209600   # 14 days\n"
+                    ],
+                    [
+                        65,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        66,
+                        "\n"
+                    ],
+                    [
+                        67,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        68,
+                        "    deadLetterTargetArn = aws_sqs_queue.dead_letter.arn\n"
+                    ],
+                    [
+                        69,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        70,
+                        "  })\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  tags = {\n"
+                    ],
+                    [
+                        73,
+                        "    Environment = \"dev\"\n"
+                    ],
+                    [
+                        74,
+                        "    ManagedBy   = \"Terraform\"\n"
+                    ],
+                    [
+                        75,
+                        "  }\n"
+                    ],
+                    [
+                        76,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b11_code.tf",
+                "file_line_range": [
+                    62,
+                    76
+                ],
+                "resource": "aws_sqs_queue.primary",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b11_code.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 5,
+        "failed": 2,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 2,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

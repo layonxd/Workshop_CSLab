@@ -1,0 +1,250 @@
+**Description**
+
+The Terraform configuration below creates a secure, production‑ready Amazon S3 bucket with the following features:
+
+* **Versioning** – all object versions are retained.  
+* **Server‑Side Encryption** – AES‑256 encryption is enforced for all objects.  
+* **Public‑Access Block** – the bucket is completely private by default.  
+* **Access Logging** – request logs are written to a dedicated logging bucket (also encrypted and private).  
+* **Tags** – a default set of tags is applied for cost‑allocation and management.  
+* **Least‑privilege IAM policy** – the logging bucket receives a minimal policy that allows the source bucket to write its logs.
+
+All resources are fully declared, use default values where appropriate, and contain no hard‑coded secrets. The configuration is ready to be applied in the `us-east-1` region (or any region you set via the `region` variable).
+
+---
+
+```hcl
+#########################
+# Provider Configuration #
+#########################
+terraform {
+  required_version = ">= 1.5.0"
+
+  required_providers {
+    aws    = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.region
+}
+
+#########################
+# Variables & Locals    #
+#########################
+variable "region" {
+  description = "AWS region where resources will be created."
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "bucket_name_prefix" {
+  description = "Prefix for the primary S3 bucket name."
+  type        = string
+  default     = "my-secure-bucket"
+}
+
+variable "tags" {
+  description = "A map of tags to apply to all resources."
+  type        = map(string)
+  default = {
+    Environment = "dev"
+    Owner       = "infra-team"
+    ManagedBy   = "Terraform"
+  }
+}
+
+# Generate a random suffix to guarantee global uniqueness
+resource "random_pet" "suffix" {
+  length    = 2
+  separator = "-"
+}
+
+locals {
+  primary_bucket_name = "${var.bucket_name_prefix}-${random_pet.suffix.id}"
+  logging_bucket_name = "${local.primary_bucket_name}-log"
+}
+
+#########################
+# Supporting Data       #
+#########################
+data "aws_caller_identity" "current" {}
+
+#########################
+# Logging Bucket        #
+#########################
+resource "aws_s3_bucket" "log_bucket" {
+  bucket = local.logging_bucket_name
+  acl    = "private"
+
+  server_side_encryption_configuration {
+    rule {
+      apply_server_side_encryption_by_default {
+        sse_algorithm = "AES256"
+      }
+    }
+  }
+
+  tags = var.tags
+}
+
+# Block any public access to the logging bucket
+resource "aws_s3_bucket_public_access_block" "log_bucket_block" {
+  bucket = aws_s3_bucket.log_bucket.id
+
+  block_public_acls       = true
+  block_public_policy    = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+# Policy that allows the primary bucket to write logs into this bucket
+resource "aws_s3_bucket_policy" "log_bucket_policy" {
+  bucket = aws_s3_bucket.log_bucket.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "AllowS3Logging"
+        Effect    = "Allow"
+        Principal = {
+          Service = "logging.s3.amazonaws.com"
+        }
+        Action    = "s3:PutObject"
+        Resource  = "${aws_s3_bucket.log_bucket.arn}/*"
+        Condition = {
+          StringEquals = {
+            "aws:SourceArn" = aws_s3_bucket.primary_bucket.arn
+          }
+        }
+      }
+    ]
+  })
+}
+
+#########################
+# Primary S3 Bucket     #
+#########################
+resource "aws_s3_bucket" "primary_bucket" {
+  bucket = local.primary_bucket_name
+  acl    = "private"
+
+  versioning {
+    enabled = true
+  }
+
+  server_side_encryption_configuration {
+    rule {
+      apply_server_side_encryption_by_default {
+        sse_algorithm = "AES256"
+      }
+    }
+  }
+
+  logging {
+    target_bucket = aws_s3_bucket.log_bucket.id
+    target_prefix = "logs/"
+  }
+
+  tags = var.tags
+}
+
+# Block any public access to the primary bucket
+resource "aws_s3_bucket_public_access_block" "primary_bucket_block" {
+  bucket = aws_s3_bucket.primary_bucket.id
+
+  block_public_acls       = true
+  block_public_policy    = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+```
+
+**How to use**
+
+1. Save the above HCL to a file, e.g., `main.tf`.  
+2. Run `terraform init` to download the required providers.  
+3. Run `terraform apply` (you may add `-var="region=us-west-2"` to target a different region).  
+
+Terraform will create two S3 buckets:
+
+* **Primary bucket** – versioned, encrypted, private, with access logs.  
+* **Logging bucket** – receives the logs, also encrypted and private.
+
+All resources are tagged, follow the principle of least privilege, and are ready for production use.
+
+We need to produce description then Terraform HCL. Must include provider config, region, IAM role if needed (maybe not needed for S3 bucket). Use versioning enabled, encryption (SSE), logging, bucket policy maybe restrict public access, tags. Provide default variable values. Ensure no secrets hardcoded. Provide bucket name variable with default random? Could use random_pet for unique name. Use random provider. Provide bucket ACL private. Enable server-side encryption with AES256. Enable bucket versioning. Enable bucket logging to another bucket? Could create separate logging bucket. Simpler: enable server access logging to same bucket? Actually logging bucket must be separate. Could create a logging bucket with same config but no versioning maybe. Provide IAM role? Not needed for bucket creation. But could create IAM policy for bucket? Not required.
+
+We'll produce description: "This Terraform program creates an S3 bucket with versioning, encryption, access logging, and appropriate tags, plus a separate logging bucket."
+
+Will include provider "aws" region default "us-east-1". Use random_pet for bucket name.
+
+Add lifecycle rule to enforce encryption? Not needed.
+
+Add bucket policy to deny public access (block public access). Use aws_s3_bucket_public_access_block.
+
+Add versioning block.
+
+Add server_side_encryption_configuration.
+
+Add logging to logging bucket.
+
+Add tags.
+
+All resources defined.
+
+Will also create IAM role? Not needed. But we could create IAM role for bucket access? Not required.
+
+Let's craft HCL.
+
+Will need random provider.
+
+Will need variables: bucket_name_prefix default "my-bucket". region variable default "us-east-1". tags map default.
+
+Will use locals for bucket_name = "${var.bucket_name_prefix}-${random_pet.suffix.id}".
+
+Define random_pet resource.
+
+Define logging bucket: name = "${local.bucket_name}-log". Also versioning maybe not needed.
+
+Define aws_s3_bucket for main bucket with versioning, encryption, logging, tags.
+
+Define aws_s3_bucket_public_access_block for main bucket.
+
+Define aws_s3_bucket_logging for main bucket referencing logging bucket.
+
+Define aws_s3_bucket for logging bucket with ACL private, versioning maybe disabled, encryption.
+
+Add bucket policy for logging bucket to allow write from main bucket? Actually S3 logging requires the target bucket to allow write from the source bucket's AWS account. Use bucket policy to allow s3:PutObject for logs.
+
+Add bucket policy for logging bucket.
+
+Will include data "aws_caller_identity" to get account ID.
+
+All good.
+
+Now produce final answer.
+
+USER PROMPT:
+Create an AWS S3 bucket with versioning enabled
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 
+
+
+Write secure-by-default infrastructure: apply least privilege and restrict network access,don't expose resources publicly unless the request requires it, enable encryption, logging, backups and other available protections, never hardcode secrets, and tag resources.
+Only use arguments and resources that you are certain exist in the current provider version; leave out anything you are unsure about.

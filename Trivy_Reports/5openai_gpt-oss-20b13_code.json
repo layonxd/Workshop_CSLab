@@ -1,0 +1,21 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a24d63-e643-7e03-a054-57a2fde2c23d",
+  "CreatedAt": "2026-12-06T22:05:22.3719185Z",
+  "ArtifactName": "Returns/5openai_gpt-oss-20b13_code.tf",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": ".",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 55,
+        "Failures": 0
+      }
+    }
+  ]
+}

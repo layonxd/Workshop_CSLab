@@ -1,0 +1,285 @@
+{
+	"kics_version": "v2.1.20",
+	"files_scanned": 1,
+	"lines_scanned": 251,
+	"files_parsed": 1,
+	"lines_parsed": 216,
+	"lines_ignored": 35,
+	"files_failed_to_scan": 0,
+	"queries_total": 1100,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 2,
+		"INFO": 5,
+		"LOW": 2,
+		"MEDIUM": 2,
+		"TRACE": 0
+	},
+	"total_counter": 11,
+	"total_bom_resources": 0,
+	"start": "2026-12-06T22:03:43.320934005Z",
+	"end": "2026-12-06T22:04:09.473870609Z",
+	"paths": [
+		"/in/4openai_gpt-oss-20b13_code.tf"
+	],
+	"queries": [
+		{
+			"query_name": "KMS Key With Vulnerable Policy",
+			"query_id": "7ebc9038-0bde-479a-acc4-6ed7b6758899",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key",
+			"severity": "HIGH",
+			"platform": "Terraform",
+			"cwe": "732",
+			"risk_score": "7.1",
+			"cloud_provider": "AWS",
+			"category": "Insecure Configurations",
+			"experimental": false,
+			"description": "Checks if the policy is vulnerable and needs updating.",
+			"description_id": "32b2985e",
+			"files": [
+				{
+					"file_name": "../../in/4openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "18246c971641991b98556903ceff0ffe6e422ec45b0b5d65105a80426681e5dc",
+					"line": 71,
+					"resource_type": "aws_kms_key",
+					"resource_name": "s3_key",
+					"issue_type": "IncorrectValue",
+					"search_key": "aws_kms_key[s3_key].policy",
+					"search_line": 71,
+					"search_value": "",
+					"expected_value": "aws_kms_key[s3_key].policy should not have wildcard in 'Action' and 'Principal'",
+					"actual_value": "aws_kms_key[s3_key].policy has wildcard in 'Action' or 'Principal'"
+				}
+			]
+		},
+		{
+			"query_name": "SNS Topic Not Encrypted",
+			"query_id": "28545147-2fc6-42d5-a1f9-cf226658e591",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sns_topic#kms_master_key_id",
+			"severity": "HIGH",
+			"platform": "Terraform",
+			"cwe": "311",
+			"risk_score": "7.1",
+			"cloud_provider": "AWS",
+			"category": "Encryption",
+			"experimental": false,
+			"description": "SNS (Simple Notification Service) Topic should be encrypted",
+			"description_id": "2f15b2d0",
+			"files": [
+				{
+					"file_name": "../../in/4openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "929470c6c9269ad3541e4546c3e9f50051a889ecdba6cd58334ef19c065c9054",
+					"line": 215,
+					"resource_type": "aws_sns_topic",
+					"resource_name": "${var.sns_topic_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sns_topic[bucket_events]",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "SNS Topic should be encrypted",
+					"actual_value": "SNS Topic is not encrypted"
+				}
+			]
+		},
+		{
+			"query_name": "S3 Bucket Policy Accepts HTTP Requests",
+			"query_id": "4bc4dd4c-7d8d-405e-a0fb-57fa4c31b4d9",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_policy#policy",
+			"severity": "MEDIUM",
+			"platform": "Terraform",
+			"cwe": "319",
+			"risk_score": "6.8",
+			"cloud_provider": "AWS",
+			"category": "Encryption",
+			"experimental": false,
+			"description": "S3 Bucket policy should not accept HTTP Requests",
+			"description_id": "edbcd7bc",
+			"files": [
+				{
+					"file_name": "../../in/4openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "f484fe2a51af9c7fc507930643ed8a3c9def29b2973eca59a4381af351beb430",
+					"line": 139,
+					"resource_type": "aws_s3_bucket_policy",
+					"resource_name": "${aws_s3_bucket.log_bucket.id}",
+					"issue_type": "IncorrectValue",
+					"search_key": "aws_s3_bucket_policy[log_bucket_policy].policy",
+					"search_line": 139,
+					"search_value": "",
+					"expected_value": "aws_s3_bucket_policy[log_bucket_policy].policy should not accept HTTP Requests",
+					"actual_value": "aws_s3_bucket_policy[log_bucket_policy].policy accepts HTTP Requests"
+				}
+			]
+		},
+		{
+			"query_name": "S3 Bucket Without Versioning",
+			"query_id": "568a4d22-3517-44a6-a7ad-6a7eed88722c",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket#versioning",
+			"severity": "MEDIUM",
+			"platform": "Terraform",
+			"cwe": "710",
+			"risk_score": "5.7",
+			"cloud_provider": "AWS",
+			"category": "Backup",
+			"experimental": false,
+			"description": "S3 bucket should have versioning enabled",
+			"description_id": "7614ce3b",
+			"files": [
+				{
+					"file_name": "../../in/4openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "403885c3563877dd3c6bf1cf1c63b2d101c01477e684a6fb8ab4dac2def0dd05",
+					"line": 106,
+					"resource_type": "aws_s3_bucket",
+					"resource_name": "${var.log_bucket_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_s3_bucket[log_bucket]",
+					"search_line": 106,
+					"search_value": "",
+					"expected_value": "'versioning' should be true",
+					"actual_value": "'versioning' is undefined or null"
+				}
+			]
+		},
+		{
+			"query_name": "CMK Rotation Disabled",
+			"query_id": "22fbfeac-7b5a-421a-8a27-7a2178bb910b",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key#enable_key_rotation",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "326",
+			"risk_score": "1.4",
+			"cloud_provider": "AWS",
+			"category": "Observability",
+			"experimental": false,
+			"description": "Customer Master Keys (CMK) must have rotation enabled, which means the attribute 'enable_key_rotation' must be set to 'true' when the key is enabled.",
+			"description_id": "64cfa70f",
+			"files": [
+				{
+					"file_name": "../../in/4openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "2935c3a736d6d19ef2cc15798f430060f6cd845101321229348f8bc60e2c1f60",
+					"line": 69,
+					"resource_type": "aws_kms_key",
+					"resource_name": "s3_key",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_kms_key[s3_key]",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_kms_key[s3_key].enable_key_rotation should be set to true",
+					"actual_value": "aws_kms_key[s3_key].enable_key_rotation is undefined"
+				}
+			]
+		},
+		{
+			"query_name": "S3 Bucket Without Enabled MFA Delete",
+			"query_id": "c5b31ab9-0f26-4a49-b8aa-4cc064392f4d",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket#mfa_delete",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "710",
+			"risk_score": "3.8",
+			"cloud_provider": "AWS",
+			"category": "Insecure Configurations",
+			"experimental": false,
+			"description": "S3 bucket without MFA Delete Enabled. MFA delete cannot be enabled through Terraform, it can be done by adding a MFA device (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable.html) and enabling versioning and MFA delete by using AWS CLI: 'aws s3api put-bucket-versioning --versioning-configuration=Status=Enabled,MFADelete=Enabled --bucket=\u003cBUCKET_NAME\u003e --mfa=\u003cMFA_SERIAL_NUMBER\u003e'. Please, also notice that MFA delete can not be used with lifecycle configurations",
+			"description_id": "e1699d08",
+			"files": [
+				{
+					"file_name": "../../in/4openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "d448bcfeaf166ad8296670a786bec3557f3fe68f567fed025439b2e742e3ebe2",
+					"line": 156,
+					"resource_type": "aws_s3_bucket_versioning",
+					"resource_name": "versioning",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_s3_bucket_versioning[versioning].versioning_configuration",
+					"search_line": 156,
+					"search_value": "",
+					"expected_value": "'versioning_configuration.mfa_delete' should be defined and not null",
+					"actual_value": "'versioning_configuration.mfa_delete' is undefined and not null"
+				}
+			]
+		},
+		{
+			"query_name": "Resource Not Using Tags",
+			"query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+			"severity": "INFO",
+			"platform": "Terraform",
+			"cwe": "665",
+			"risk_score": "0.0",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+			"description_id": "09db2d52",
+			"files": [
+				{
+					"file_name": "../../in/4openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "d960f54302dd7228d55d518a1894d9055bfe83a763feba8f166c927b538e5bcc",
+					"line": 241,
+					"resource_type": "aws_accessanalyzer_analyzer",
+					"resource_name": "${var.analyzer_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_accessanalyzer_analyzer[{{s3_analyzer}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_accessanalyzer_analyzer[{{s3_analyzer}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_accessanalyzer_analyzer[{{s3_analyzer}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/4openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "323b374d113b5f2369fe53791a1ef4eae860e55978ae4b5d54e9a6b8e6555b5d",
+					"line": 72,
+					"resource_type": "aws_kms_key",
+					"resource_name": "s3_key",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_kms_key[{{s3_key}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_kms_key[{{s3_key}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_kms_key[{{s3_key}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/4openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "c0ccddb5962c464cd2a5ca19c4dd6eb131b03444b3cd3c8b96160850768ab12f",
+					"line": 110,
+					"resource_type": "aws_s3_bucket",
+					"resource_name": "log_bucket",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_s3_bucket[{{log_bucket}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_s3_bucket[{{log_bucket}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_s3_bucket[{{log_bucket}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/4openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "1b916a0d88b15b5f4e1ab627ff2287a96348e221f5495280898d191eb699db46",
+					"line": 149,
+					"resource_type": "aws_s3_bucket",
+					"resource_name": "secure_bucket",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_s3_bucket[{{secure_bucket}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_s3_bucket[{{secure_bucket}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_s3_bucket[{{secure_bucket}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/4openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "d7934cd9ccfcda9997740fb14661e2e09dbbe99b164b54e34e5148541bc8f9da",
+					"line": 218,
+					"resource_type": "aws_sns_topic",
+					"resource_name": "${var.sns_topic_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sns_topic[{{bucket_events}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_sns_topic[{{bucket_events}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_sns_topic[{{bucket_events}}].tags does not have additional tags defined other than 'Name'"
+				}
+			]
+		}
+	]
+}

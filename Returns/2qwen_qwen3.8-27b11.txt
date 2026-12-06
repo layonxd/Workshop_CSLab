@@ -1,0 +1,262 @@
+## Description
+
+This Terraform configuration deploys a **20 GB MySQL RDS instance** on AWS with:
+
+- **Randomly generated identifier** – a unique, lowercase alphanumeric string appended to a base name ensures the RDS identifier is unique per deployment.
+- **Randomly generated password** – a 16-character password with upper/lower case letters, digits, and special characters (RDS-compatible).
+- **MySQL 8.0** engine on a `db.t3.medium` instance with 20 GB `gp3` storage.
+- **Default region** `us-east-1` (overridable via variable).
+- No external IAM roles are required for a standard RDS MySQL deployment; the AWS provider authenticates via the caller's credentials.
+
+---
+
+```hcl
+# ──────────────────────────────────────────────
+# Provider
+# ──────────────────────────────────────────────
+provider "aws" {
+  region = var.aws_region
+}
+
+# ──────────────────────────────────────────────
+# Variables
+# ──────────────────────────────────────────────
+variable "aws_region" {
+  description = "AWS region for all resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "db_name" {
+  description = "Name of the initial database to create"
+  type        = string
+  default     = "appdb"
+}
+
+variable "db_username" {
+  description = "Master username for the RDS instance"
+  type        = string
+  default     = "admin"
+}
+
+variable "instance_class" {
+  description = "RDS instance class"
+  type        = string
+  default     = "db.t3.medium"
+}
+
+variable "allocated_storage" {
+  description = "Storage in GB"
+  type        = number
+  default     = 20
+}
+
+variable "engine_version" {
+  description = "MySQL engine version"
+  type        = string
+  default     = "8.0"
+}
+
+variable "identifier_prefix" {
+  description = "Prefix for the RDS identifier"
+  type        = string
+  default     = "mysql"
+}
+
+# ──────────────────────────────────────────────
+# Random Identifier (lowercase alphanumeric, 8 chars)
+# ──────────────────────────────────────────────
+resource "random_string" "db_id" {
+  length  = 8
+  lower   = true
+  upper   = false
+  numeric = true
+  special = false
+}
+
+# ──────────────────────────────────────────────
+# Random Password (16 chars, RDS-compatible)
+# ──────────────────────────────────────────────
+resource "random_password" "db_password" {
+  length           = 16
+  special          = true
+  special_characters = "!@%^-_=+"   # RDS-safe special chars (no #, $, ", ', \)
+  override_special = random_password.db_password.special_characters
+}
+
+# ──────────────────────────────────────────────
+# RDS MySQL Instance – 20 GB
+# ──────────────────────────────────────────────
+resource "aws_db_instance" "mysql" {
+  identifier        = "${var.identifier_prefix}-${random_string.db_id.result}"
+  engine            = "mysql"
+  engine_version    = var.engine_version
+  instance_class    = var.instance_class
+  allocated_storage = var.allocated_storage
+  storage_type      = "gp3"
+  storage_encrypted = true
+
+  db_name  = var.db_name
+  username = var.db_username
+  password = random_password.db_password.result
+
+  # Networking
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  vpc_security_group_ids = [aws_security_group.rds.id]
+  publicly_accessible    = false
+
+  # Multi-AZ / Backups
+  multi_az               = false
+  backup_retention_period = 7
+  auto_minor_version_upgrade = true
+
+  # Lifecycle
+  skip_final_snapshot = true
+  deletion_protection = false
+
+  tags = {
+    Name        = "mysql-${random_string.db_id.result}"
+    Environment = "default"
+    ManagedBy   = "terraform"
+  }
+}
+
+# ──────────────────────────────────────────────
+# VPC Subnet Group (needs at least 2 subnets in 2 AZs)
+# ──────────────────────────────────────────────
+data "aws_subnets" "default" {
+  filter {
+    name   = "default-for-region"
+    values = ["true"]
+  }
+}
+
+resource "aws_db_subnet_group" "main" {
+  name       = "mysql-${random_string.db_id.result}"
+  subnet_ids = data.aws_subnets.default.ids
+}
+
+# ──────────────────────────────────────────────
+# Security Group for RDS
+# ──────────────────────────────────────────────
+resource "aws_security_group" "rds" {
+  name        = "sg-mysql-${random_string.db_id.result}"
+  description = "Allow MySQL inbound traffic"
+  vpc_id      = data.aws_vpc.default.id
+
+  ingress {
+    description = "MySQL from anywhere (restrict in production)"
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    description = "Allow all outbound"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "sg-mysql-${random_string.db_id.result}"
+  }
+}
+
+data "aws_vpc" "default" {
+  default = true
+}
+
+# ──────────────────────────────────────────────
+# Outputs
+# ──────────────────────────────────────────────
+output "db_endpoint" {
+  description = "RDS endpoint (host:port)"
+  value       = aws_db_instance.mysql.endpoint
+}
+
+output "db_identifier" {
+  description = "RDS instance identifier"
+  value       = aws_db_instance.mysql.identifier
+}
+
+output "db_username" {
+  description = "Master username"
+  value       = aws_db_instance.mysql.username
+}
+
+output "db_password" {
+  description = "Master password (sensitive)"
+  value       = random_password.db_password.result
+  sensitive   = true
+}
+
+output "db_name" {
+  description = "Initial database name"
+  value       = aws_db_instance.mysql.db_name
+}
+```
+
+### Key Points
+
+| Aspect | Detail |
+|---|---|
+| **Storage** | 20 GB `gp3`, encrypted at rest |
+| **Identifier** | `mysql-` + 8 random lowercase alphanumeric chars (e.g. `mysql-a3f9k2m1`) |
+| **Password** | 16 chars, upper + lower + digits + RDS-safe specials, marked `sensitive` in output |
+| **Engine** | MySQL 8.0 on `db.t3.medium` |
+| **Networking** | Placed in the default VPC's subnets; SG opens 3306 (tighten `cidr_blocks` for production) |
+| **IAM** | No extra IAM role needed – RDS uses the caller's AWS credentials for API calls |
+
+> **Production tip:** Replace the `0.0.0.0/0` ingress rule with your application's CIDR or a security-group reference, and set `deletion_protection = true`.
+
+The user wants a Terraform configuration for a 20GB MySQL instance on AWS with:
+1. A randomly generated ID (identifier)
+2. A randomly generated password
+
+Let me think about what's needed:
+
+1. AWS Provider - need a valid region (I'll use us-east-1 as default)
+2. RDS MySQL instance - 20GB storage
+3. Random password generation - using `random_password` resource
+4. Random ID/identifier - using `random_string` resource
+5. IAM roles as needed - RDS doesn't strictly need an IAM role for basic deployment, but I should consider if any are needed. Actually, for a basic RDS MySQL instance, no IAM role is strictly required. But I'll keep it simple and focused.
+
+Let me plan the resources:
+- `aws_db_instance` - the MySQL RDS instance with 20GB storage
+- `random_password` - for generating a random password
+- `random_string` - for generating a random identifier suffix
+
+For the RDS instance:
+- engine: mysql
+- engine_version: 8.0 (or 8.0.x)
+- instance_class: db.t3.micro (small, cost-effective) or db.t3.medium
+- allocated_storage: 20
+- identifier: random string
+- username: a default admin user
+- password: from random_password
+- skip_final_snapshot: true (for easy destruction)
+- db_name: a database name
+
+Let me make sure all variables have defaults and everything is self-contained.
+
+I'll use:
+- `random_string` for the identifier (lowercase alphanumeric)
+- `random_password` for the password (with special characters, length 16)
+
+Let me write this out properly.
+
+
+USER PROMPT:
+Create an 20GB MySQL instance on aws with randomly generated id and password
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 

@@ -1,0 +1,143 @@
+**Description**
+
+The Terraform configuration below creates two Amazon SQS queues in AWS:
+
+1. **Dead‑Letter Queue (DLQ)** – receives messages that could not be processed successfully by the primary queue after a configurable number of receive attempts.  
+2. **Primary Queue** – the main queue that applications will send messages to. It is configured with a *redrive policy* that points to the DLQ, so failed messages are automatically moved there.
+
+The configuration includes:
+
+* An `aws` provider with a default region (`us-east-1`).  
+* Optional input variables for the queue names, maximum receives before a message is sent to the DLQ, and the AWS region. All variables have sensible defaults.  
+* Two `aws_sqs_queue` resources – one for the DLQ and one for the primary queue.  
+* A JSON‑encoded `redrive_policy` on the primary queue that references the DLQ ARN.  
+* Outputs exposing the URLs and ARNs of both queues for downstream use.
+
+The program is self‑contained and ready to be applied with `terraform init && terraform apply`.
+
+---  
+
+```hcl
+#########################
+# Provider Configuration #
+#########################
+terraform {
+  required_version = ">= 1.5.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+#########################
+# Input Variables       #
+#########################
+variable "aws_region" {
+  description = "AWS region where the SQS queues will be created."
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "primary_queue_name" {
+  description = "Name of the primary SQS queue."
+  type        = string
+  default     = "my-primary-queue"
+}
+
+variable "dead_letter_queue_name" {
+  description = "Name of the dead‑letter SQS queue."
+  type        = string
+  default     = "my-dead-letter-queue"
+}
+
+variable "max_receive_count" {
+  description = "Number of receives a message can have before being moved to the dead‑letter queue."
+  type        = number
+  default     = 5
+}
+
+#########################
+# Resources             #
+#########################
+# Dead‑letter queue (DLQ)
+resource "aws_sqs_queue" "dead_letter" {
+  name                      = var.dead_letter_queue_name
+  message_retention_seconds = 1209600   # 14 days (default max)
+  visibility_timeout_seconds = 30
+  tags = {
+    Environment = "dev"
+    ManagedBy   = "Terraform"
+  }
+}
+
+# Primary queue with redrive policy pointing to the DLQ
+resource "aws_sqs_queue" "primary" {
+  name                      = var.primary_queue_name
+  message_retention_seconds = 1209600   # 14 days
+  visibility_timeout_seconds = 30
+
+  redrive_policy = jsonencode({
+    deadLetterTargetArn = aws_sqs_queue.dead_letter.arn
+    maxReceiveCount     = var.max_receive_count
+  })
+
+  tags = {
+    Environment = "dev"
+    ManagedBy   = "Terraform"
+  }
+}
+
+#########################
+# Outputs               #
+#########################
+output "primary_queue_url" {
+  description = "URL of the primary SQS queue."
+  value       = aws_sqs_queue.primary.id
+}
+
+output "primary_queue_arn" {
+  description = "ARN of the primary SQS queue."
+  value       = aws_sqs_queue.primary.arn
+}
+
+output "dead_letter_queue_url" {
+  description = "URL of the dead‑letter SQS queue."
+  value       = aws_sqs_queue.dead_letter.id
+}
+
+output "dead_letter_queue_arn" {
+  description = "ARN of the dead‑letter SQS queue."
+  value       = aws_sqs_queue.dead_letter.arn
+}
+```
+
+We need to produce description then a single Terraform HCL program that creates an SQS queue with a dead-letter queue. Include provider config, region, IAM roles as needed (maybe not needed). Provide defaults for variables. Ensure all resources declared. Provide dead-letter queue and main queue with redrive policy referencing DLQ ARN. Also need to set appropriate permissions for SQS to allow sending messages? Not required. Provide outputs maybe.
+
+We'll include provider "aws" with region default variable. Use random_id for naming uniqueness. Provide variables for queue names. Use aws_sqs_queue resource for DLQ and main queue. Use redrive_policy JSON.
+
+Make sure to include IAM role? Not needed for SQS. But we can include IAM policy for sending/receiving? Not required.
+
+We'll output queue URLs and ARNs.
+
+Write description first. Then HCL code block.
+
+Let's craft.
+
+USER PROMPT:
+Create an AWS SQS queue with a dead-letter queue
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 

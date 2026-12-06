@@ -1,0 +1,3253 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_130",
+                "bc_check_id": "BC_AWS_NETWORKING_53",
+                "check_name": "Ensure VPC subnets do not assign public IP by default",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "map_public_ip_on_launch"
+                    ]
+                },
+                "code_block": [
+                    [
+                        58,
+                        "resource \"aws_subnet\" \"primary_subnet\" {\n"
+                    ],
+                    [
+                        59,
+                        "  vpc_id            = aws_vpc.primary_vpc.id\n"
+                    ],
+                    [
+                        60,
+                        "  cidr_block        = \"10.0.1.0/24\"\n"
+                    ],
+                    [
+                        61,
+                        "  availability_zone = \"${var.primary_region}a\"\n"
+                    ],
+                    [
+                        62,
+                        "\n"
+                    ],
+                    [
+                        63,
+                        "  tags = {\n"
+                    ],
+                    [
+                        64,
+                        "    Name        = \"efs-primary-subnet\"\n"
+                    ],
+                    [
+                        65,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        66,
+                        "  }\n"
+                    ],
+                    [
+                        67,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    58,
+                    67
+                ],
+                "resource": "aws_subnet.primary_subnet",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SubnetPublicIP",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-subnet"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-vpc-subnets-do-not-assign-public-ip-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": "BC_AWS_NETWORKING_1",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        70,
+                        "resource \"aws_security_group\" \"primary_efs_sg\" {\n"
+                    ],
+                    [
+                        71,
+                        "  name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        72,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        73,
+                        "  vpc_id      = aws_vpc.primary_vpc.id\n"
+                    ],
+                    [
+                        74,
+                        "\n"
+                    ],
+                    [
+                        75,
+                        "  ingress {\n"
+                    ],
+                    [
+                        76,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        77,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        78,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        79,
+                        "    cidr_blocks = [aws_vpc.primary_vpc.cidr_block]\n"
+                    ],
+                    [
+                        80,
+                        "  }\n"
+                    ],
+                    [
+                        81,
+                        "\n"
+                    ],
+                    [
+                        82,
+                        "  egress {\n"
+                    ],
+                    [
+                        83,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        84,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        85,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        86,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        87,
+                        "  }\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  tags = {\n"
+                    ],
+                    [
+                        90,
+                        "    Name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        91,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        92,
+                        "  }\n"
+                    ],
+                    [
+                        93,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    70,
+                    93
+                ],
+                "resource": "aws_security_group.primary_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": "BC_AWS_NETWORKING_2",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        70,
+                        "resource \"aws_security_group\" \"primary_efs_sg\" {\n"
+                    ],
+                    [
+                        71,
+                        "  name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        72,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        73,
+                        "  vpc_id      = aws_vpc.primary_vpc.id\n"
+                    ],
+                    [
+                        74,
+                        "\n"
+                    ],
+                    [
+                        75,
+                        "  ingress {\n"
+                    ],
+                    [
+                        76,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        77,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        78,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        79,
+                        "    cidr_blocks = [aws_vpc.primary_vpc.cidr_block]\n"
+                    ],
+                    [
+                        80,
+                        "  }\n"
+                    ],
+                    [
+                        81,
+                        "\n"
+                    ],
+                    [
+                        82,
+                        "  egress {\n"
+                    ],
+                    [
+                        83,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        84,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        85,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        86,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        87,
+                        "  }\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  tags = {\n"
+                    ],
+                    [
+                        90,
+                        "    Name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        91,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        92,
+                        "  }\n"
+                    ],
+                    [
+                        93,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    70,
+                    93
+                ],
+                "resource": "aws_security_group.primary_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_260",
+                "bc_check_id": "BC_AWS_NETWORKING_67",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        70,
+                        "resource \"aws_security_group\" \"primary_efs_sg\" {\n"
+                    ],
+                    [
+                        71,
+                        "  name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        72,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        73,
+                        "  vpc_id      = aws_vpc.primary_vpc.id\n"
+                    ],
+                    [
+                        74,
+                        "\n"
+                    ],
+                    [
+                        75,
+                        "  ingress {\n"
+                    ],
+                    [
+                        76,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        77,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        78,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        79,
+                        "    cidr_blocks = [aws_vpc.primary_vpc.cidr_block]\n"
+                    ],
+                    [
+                        80,
+                        "  }\n"
+                    ],
+                    [
+                        81,
+                        "\n"
+                    ],
+                    [
+                        82,
+                        "  egress {\n"
+                    ],
+                    [
+                        83,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        84,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        85,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        86,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        87,
+                        "  }\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  tags = {\n"
+                    ],
+                    [
+                        90,
+                        "    Name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        91,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        92,
+                        "  }\n"
+                    ],
+                    [
+                        93,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    70,
+                    93
+                ],
+                "resource": "aws_security_group.primary_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress80",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_277",
+                "bc_check_id": "BC_AWS_NETWORKING_78",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        70,
+                        "resource \"aws_security_group\" \"primary_efs_sg\" {\n"
+                    ],
+                    [
+                        71,
+                        "  name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        72,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        73,
+                        "  vpc_id      = aws_vpc.primary_vpc.id\n"
+                    ],
+                    [
+                        74,
+                        "\n"
+                    ],
+                    [
+                        75,
+                        "  ingress {\n"
+                    ],
+                    [
+                        76,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        77,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        78,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        79,
+                        "    cidr_blocks = [aws_vpc.primary_vpc.cidr_block]\n"
+                    ],
+                    [
+                        80,
+                        "  }\n"
+                    ],
+                    [
+                        81,
+                        "\n"
+                    ],
+                    [
+                        82,
+                        "  egress {\n"
+                    ],
+                    [
+                        83,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        84,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        85,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        86,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        87,
+                        "  }\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  tags = {\n"
+                    ],
+                    [
+                        90,
+                        "    Name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        91,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        92,
+                        "  }\n"
+                    ],
+                    [
+                        93,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    70,
+                    93
+                ],
+                "resource": "aws_security_group.primary_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_42",
+                "bc_check_id": "BC_AWS_GENERAL_17",
+                "check_name": "Ensure EFS is securely encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "encrypted"
+                    ]
+                },
+                "code_block": [
+                    [
+                        96,
+                        "resource \"aws_efs_file_system\" \"primary\" {\n"
+                    ],
+                    [
+                        97,
+                        "  creation_token = \"primary-efs-token\"\n"
+                    ],
+                    [
+                        98,
+                        "  encrypted      = true\n"
+                    ],
+                    [
+                        99,
+                        "  performance_mode = \"generalPurpose\"\n"
+                    ],
+                    [
+                        100,
+                        "  throughput_mode  = \"bursting\"\n"
+                    ],
+                    [
+                        101,
+                        "\n"
+                    ],
+                    [
+                        102,
+                        "  tags = {\n"
+                    ],
+                    [
+                        103,
+                        "    Name        = \"efs-primary-storage\"\n"
+                    ],
+                    [
+                        104,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        105,
+                        "  }\n"
+                    ],
+                    [
+                        106,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    96,
+                    106
+                ],
+                "resource": "aws_efs_file_system.primary",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EFSEncryptionEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-storage"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-17",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_130",
+                "bc_check_id": "BC_AWS_NETWORKING_53",
+                "check_name": "Ensure VPC subnets do not assign public IP by default",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "map_public_ip_on_launch"
+                    ]
+                },
+                "code_block": [
+                    [
+                        131,
+                        "resource \"aws_subnet\" \"replica_subnet\" {\n"
+                    ],
+                    [
+                        132,
+                        "  provider          = aws.replica\n"
+                    ],
+                    [
+                        133,
+                        "  vpc_id            = aws_vpc.replica_vpc.id\n"
+                    ],
+                    [
+                        134,
+                        "  cidr_block        = \"10.1.1.0/24\"\n"
+                    ],
+                    [
+                        135,
+                        "  availability_zone = \"${var.replica_region}a\"\n"
+                    ],
+                    [
+                        136,
+                        "\n"
+                    ],
+                    [
+                        137,
+                        "  tags = {\n"
+                    ],
+                    [
+                        138,
+                        "    Name        = \"efs-replica-subnet\"\n"
+                    ],
+                    [
+                        139,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        140,
+                        "  }\n"
+                    ],
+                    [
+                        141,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    131,
+                    141
+                ],
+                "resource": "aws_subnet.replica_subnet",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SubnetPublicIP",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-subnet"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-vpc-subnets-do-not-assign-public-ip-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": "BC_AWS_NETWORKING_1",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        144,
+                        "resource \"aws_security_group\" \"replica_efs_sg\" {\n"
+                    ],
+                    [
+                        145,
+                        "  provider    = aws.replica\n"
+                    ],
+                    [
+                        146,
+                        "  name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        147,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        148,
+                        "  vpc_id      = aws_vpc.replica_vpc.id\n"
+                    ],
+                    [
+                        149,
+                        "\n"
+                    ],
+                    [
+                        150,
+                        "  ingress {\n"
+                    ],
+                    [
+                        151,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        152,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        153,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        154,
+                        "    cidr_blocks = [aws_vpc.replica_vpc.cidr_block]\n"
+                    ],
+                    [
+                        155,
+                        "  }\n"
+                    ],
+                    [
+                        156,
+                        "\n"
+                    ],
+                    [
+                        157,
+                        "  egress {\n"
+                    ],
+                    [
+                        158,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        159,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        160,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        161,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        162,
+                        "  }\n"
+                    ],
+                    [
+                        163,
+                        "\n"
+                    ],
+                    [
+                        164,
+                        "  tags = {\n"
+                    ],
+                    [
+                        165,
+                        "    Name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        166,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        167,
+                        "  }\n"
+                    ],
+                    [
+                        168,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    144,
+                    168
+                ],
+                "resource": "aws_security_group.replica_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": "BC_AWS_NETWORKING_2",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        144,
+                        "resource \"aws_security_group\" \"replica_efs_sg\" {\n"
+                    ],
+                    [
+                        145,
+                        "  provider    = aws.replica\n"
+                    ],
+                    [
+                        146,
+                        "  name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        147,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        148,
+                        "  vpc_id      = aws_vpc.replica_vpc.id\n"
+                    ],
+                    [
+                        149,
+                        "\n"
+                    ],
+                    [
+                        150,
+                        "  ingress {\n"
+                    ],
+                    [
+                        151,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        152,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        153,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        154,
+                        "    cidr_blocks = [aws_vpc.replica_vpc.cidr_block]\n"
+                    ],
+                    [
+                        155,
+                        "  }\n"
+                    ],
+                    [
+                        156,
+                        "\n"
+                    ],
+                    [
+                        157,
+                        "  egress {\n"
+                    ],
+                    [
+                        158,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        159,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        160,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        161,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        162,
+                        "  }\n"
+                    ],
+                    [
+                        163,
+                        "\n"
+                    ],
+                    [
+                        164,
+                        "  tags = {\n"
+                    ],
+                    [
+                        165,
+                        "    Name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        166,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        167,
+                        "  }\n"
+                    ],
+                    [
+                        168,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    144,
+                    168
+                ],
+                "resource": "aws_security_group.replica_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_260",
+                "bc_check_id": "BC_AWS_NETWORKING_67",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        144,
+                        "resource \"aws_security_group\" \"replica_efs_sg\" {\n"
+                    ],
+                    [
+                        145,
+                        "  provider    = aws.replica\n"
+                    ],
+                    [
+                        146,
+                        "  name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        147,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        148,
+                        "  vpc_id      = aws_vpc.replica_vpc.id\n"
+                    ],
+                    [
+                        149,
+                        "\n"
+                    ],
+                    [
+                        150,
+                        "  ingress {\n"
+                    ],
+                    [
+                        151,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        152,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        153,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        154,
+                        "    cidr_blocks = [aws_vpc.replica_vpc.cidr_block]\n"
+                    ],
+                    [
+                        155,
+                        "  }\n"
+                    ],
+                    [
+                        156,
+                        "\n"
+                    ],
+                    [
+                        157,
+                        "  egress {\n"
+                    ],
+                    [
+                        158,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        159,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        160,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        161,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        162,
+                        "  }\n"
+                    ],
+                    [
+                        163,
+                        "\n"
+                    ],
+                    [
+                        164,
+                        "  tags = {\n"
+                    ],
+                    [
+                        165,
+                        "    Name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        166,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        167,
+                        "  }\n"
+                    ],
+                    [
+                        168,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    144,
+                    168
+                ],
+                "resource": "aws_security_group.replica_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress80",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_277",
+                "bc_check_id": "BC_AWS_NETWORKING_78",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        144,
+                        "resource \"aws_security_group\" \"replica_efs_sg\" {\n"
+                    ],
+                    [
+                        145,
+                        "  provider    = aws.replica\n"
+                    ],
+                    [
+                        146,
+                        "  name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        147,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        148,
+                        "  vpc_id      = aws_vpc.replica_vpc.id\n"
+                    ],
+                    [
+                        149,
+                        "\n"
+                    ],
+                    [
+                        150,
+                        "  ingress {\n"
+                    ],
+                    [
+                        151,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        152,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        153,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        154,
+                        "    cidr_blocks = [aws_vpc.replica_vpc.cidr_block]\n"
+                    ],
+                    [
+                        155,
+                        "  }\n"
+                    ],
+                    [
+                        156,
+                        "\n"
+                    ],
+                    [
+                        157,
+                        "  egress {\n"
+                    ],
+                    [
+                        158,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        159,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        160,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        161,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        162,
+                        "  }\n"
+                    ],
+                    [
+                        163,
+                        "\n"
+                    ],
+                    [
+                        164,
+                        "  tags = {\n"
+                    ],
+                    [
+                        165,
+                        "    Name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        166,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        167,
+                        "  }\n"
+                    ],
+                    [
+                        168,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    144,
+                    168
+                ],
+                "resource": "aws_security_group.replica_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_42",
+                "bc_check_id": "BC_AWS_GENERAL_17",
+                "check_name": "Ensure EFS is securely encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "encrypted"
+                    ]
+                },
+                "code_block": [
+                    [
+                        171,
+                        "resource \"aws_efs_file_system\" \"replica\" {\n"
+                    ],
+                    [
+                        172,
+                        "  provider       = aws.replica\n"
+                    ],
+                    [
+                        173,
+                        "  creation_token = \"replica-efs-token\"\n"
+                    ],
+                    [
+                        174,
+                        "  encrypted      = true\n"
+                    ],
+                    [
+                        175,
+                        "  performance_mode = \"generalPurpose\"\n"
+                    ],
+                    [
+                        176,
+                        "  throughput_mode  = \"bursting\"\n"
+                    ],
+                    [
+                        177,
+                        "\n"
+                    ],
+                    [
+                        178,
+                        "  tags = {\n"
+                    ],
+                    [
+                        179,
+                        "    Name        = \"efs-replica-storage\"\n"
+                    ],
+                    [
+                        180,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        181,
+                        "  }\n"
+                    ],
+                    [
+                        182,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    171,
+                    182
+                ],
+                "resource": "aws_efs_file_system.replica",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EFSEncryptionEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-storage"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-17",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        14,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        15,
+                        "  region = var.primary_region\n"
+                    ],
+                    [
+                        16,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    14,
+                    16
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        19,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        20,
+                        "  alias  = \"replica\"\n"
+                    ],
+                    [
+                        21,
+                        "  region = var.replica_region\n"
+                    ],
+                    [
+                        22,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    19,
+                    22
+                ],
+                "resource": "aws.replica",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_5",
+                "bc_check_id": "BC_AWS_NETWORKING_51",
+                "check_name": "Ensure that Security Groups are attached to another resource",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_security_group": {
+                            "primary_efs_sg": {
+                                "__end_line__": 93,
+                                "__start_line__": 70,
+                                "description": [
+                                    "Allow NFS traffic"
+                                ],
+                                "egress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "0.0.0.0/0"
+                                            ]
+                                        ],
+                                        "from_port": [
+                                            0
+                                        ],
+                                        "protocol": [
+                                            "-1"
+                                        ],
+                                        "to_port": [
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "ingress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "10.0.0.0/16"
+                                            ]
+                                        ],
+                                        "from_port": [
+                                            2049
+                                        ],
+                                        "protocol": [
+                                            "tcp"
+                                        ],
+                                        "to_port": [
+                                            2049
+                                        ]
+                                    }
+                                ],
+                                "name": [
+                                    "efs-primary-sg"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "Name": "efs-primary-sg"
+                                    }
+                                ],
+                                "vpc_id": [
+                                    "aws_vpc.primary_vpc.id"
+                                ],
+                                "__address__": "aws_security_group.primary_efs_sg",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        70,
+                        "resource \"aws_security_group\" \"primary_efs_sg\" {\n"
+                    ],
+                    [
+                        71,
+                        "  name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        72,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        73,
+                        "  vpc_id      = aws_vpc.primary_vpc.id\n"
+                    ],
+                    [
+                        74,
+                        "\n"
+                    ],
+                    [
+                        75,
+                        "  ingress {\n"
+                    ],
+                    [
+                        76,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        77,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        78,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        79,
+                        "    cidr_blocks = [aws_vpc.primary_vpc.cidr_block]\n"
+                    ],
+                    [
+                        80,
+                        "  }\n"
+                    ],
+                    [
+                        81,
+                        "\n"
+                    ],
+                    [
+                        82,
+                        "  egress {\n"
+                    ],
+                    [
+                        83,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        84,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        85,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        86,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        87,
+                        "  }\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  tags = {\n"
+                    ],
+                    [
+                        90,
+                        "    Name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        91,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        92,
+                        "  }\n"
+                    ],
+                    [
+                        93,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    70,
+                    93
+                ],
+                "resource": "aws_security_group.primary_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            109,
+                            "resource \"aws_efs_mount_target\" \"primary_mt\" {\n"
+                        ],
+                        [
+                            110,
+                            "  file_system_id  = aws_efs_file_system.primary.id\n"
+                        ],
+                        [
+                            111,
+                            "  subnet_id       = aws_subnet.primary_subnet.id\n"
+                        ],
+                        [
+                            112,
+                            "  security_groups = [aws_security_group.primary_efs_sg.id]\n"
+                        ],
+                        [
+                            113,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\3gemma-4-31b-it12_code.tf",
+                    "file_line_range": [
+                        109,
+                        113
+                    ],
+                    "resource": "aws_efs_mount_target.primary_mt",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_5",
+                "bc_check_id": "BC_AWS_NETWORKING_51",
+                "check_name": "Ensure that Security Groups are attached to another resource",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_security_group": {
+                            "replica_efs_sg": {
+                                "__end_line__": 168,
+                                "__start_line__": 144,
+                                "description": [
+                                    "Allow NFS traffic"
+                                ],
+                                "egress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "0.0.0.0/0"
+                                            ]
+                                        ],
+                                        "from_port": [
+                                            0
+                                        ],
+                                        "protocol": [
+                                            "-1"
+                                        ],
+                                        "to_port": [
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "ingress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "10.1.0.0/16"
+                                            ]
+                                        ],
+                                        "from_port": [
+                                            2049
+                                        ],
+                                        "protocol": [
+                                            "tcp"
+                                        ],
+                                        "to_port": [
+                                            2049
+                                        ]
+                                    }
+                                ],
+                                "name": [
+                                    "efs-replica-sg"
+                                ],
+                                "provider": [
+                                    "aws.replica"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "Name": "efs-replica-sg"
+                                    }
+                                ],
+                                "vpc_id": [
+                                    "aws_vpc.replica_vpc.id"
+                                ],
+                                "__address__": "aws_security_group.replica_efs_sg",
+                                "__provider_address__": "aws.replica"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        144,
+                        "resource \"aws_security_group\" \"replica_efs_sg\" {\n"
+                    ],
+                    [
+                        145,
+                        "  provider    = aws.replica\n"
+                    ],
+                    [
+                        146,
+                        "  name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        147,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        148,
+                        "  vpc_id      = aws_vpc.replica_vpc.id\n"
+                    ],
+                    [
+                        149,
+                        "\n"
+                    ],
+                    [
+                        150,
+                        "  ingress {\n"
+                    ],
+                    [
+                        151,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        152,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        153,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        154,
+                        "    cidr_blocks = [aws_vpc.replica_vpc.cidr_block]\n"
+                    ],
+                    [
+                        155,
+                        "  }\n"
+                    ],
+                    [
+                        156,
+                        "\n"
+                    ],
+                    [
+                        157,
+                        "  egress {\n"
+                    ],
+                    [
+                        158,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        159,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        160,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        161,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        162,
+                        "  }\n"
+                    ],
+                    [
+                        163,
+                        "\n"
+                    ],
+                    [
+                        164,
+                        "  tags = {\n"
+                    ],
+                    [
+                        165,
+                        "    Name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        166,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        167,
+                        "  }\n"
+                    ],
+                    [
+                        168,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    144,
+                    168
+                ],
+                "resource": "aws_security_group.replica_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            185,
+                            "resource \"aws_efs_mount_target\" \"replica_mt\" {\n"
+                        ],
+                        [
+                            186,
+                            "  provider        = aws.replica\n"
+                        ],
+                        [
+                            187,
+                            "  file_system_id  = aws_efs_file_system.replica.id\n"
+                        ],
+                        [
+                            188,
+                            "  subnet_id       = aws_subnet.replica_subnet.id\n"
+                        ],
+                        [
+                            189,
+                            "  security_groups = [aws_security_group.replica_efs_sg.id]\n"
+                        ],
+                        [
+                            190,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\3gemma-4-31b-it12_code.tf",
+                    "file_line_range": [
+                        185,
+                        190
+                    ],
+                    "resource": "aws_efs_mount_target.replica_mt",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": "BC_AWS_NETWORKING_31",
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "description",
+                        "egress/[0]",
+                        "ingress/[0]"
+                    ]
+                },
+                "code_block": [
+                    [
+                        70,
+                        "resource \"aws_security_group\" \"primary_efs_sg\" {\n"
+                    ],
+                    [
+                        71,
+                        "  name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        72,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        73,
+                        "  vpc_id      = aws_vpc.primary_vpc.id\n"
+                    ],
+                    [
+                        74,
+                        "\n"
+                    ],
+                    [
+                        75,
+                        "  ingress {\n"
+                    ],
+                    [
+                        76,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        77,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        78,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        79,
+                        "    cidr_blocks = [aws_vpc.primary_vpc.cidr_block]\n"
+                    ],
+                    [
+                        80,
+                        "  }\n"
+                    ],
+                    [
+                        81,
+                        "\n"
+                    ],
+                    [
+                        82,
+                        "  egress {\n"
+                    ],
+                    [
+                        83,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        84,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        85,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        86,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        87,
+                        "  }\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  tags = {\n"
+                    ],
+                    [
+                        90,
+                        "    Name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        91,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        92,
+                        "  }\n"
+                    ],
+                    [
+                        93,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    70,
+                    93
+                ],
+                "resource": "aws_security_group.primary_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": "BC_AWS_IAM_93",
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "egress/[0]/from_port",
+                        "egress/[0]/to_port",
+                        "egress/[0]/cidr_blocks",
+                        "egress/[0]/ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        70,
+                        "resource \"aws_security_group\" \"primary_efs_sg\" {\n"
+                    ],
+                    [
+                        71,
+                        "  name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        72,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        73,
+                        "  vpc_id      = aws_vpc.primary_vpc.id\n"
+                    ],
+                    [
+                        74,
+                        "\n"
+                    ],
+                    [
+                        75,
+                        "  ingress {\n"
+                    ],
+                    [
+                        76,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        77,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        78,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        79,
+                        "    cidr_blocks = [aws_vpc.primary_vpc.cidr_block]\n"
+                    ],
+                    [
+                        80,
+                        "  }\n"
+                    ],
+                    [
+                        81,
+                        "\n"
+                    ],
+                    [
+                        82,
+                        "  egress {\n"
+                    ],
+                    [
+                        83,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        84,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        85,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        86,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        87,
+                        "  }\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  tags = {\n"
+                    ],
+                    [
+                        90,
+                        "    Name        = \"efs-primary-sg\"\n"
+                    ],
+                    [
+                        91,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        92,
+                        "  }\n"
+                    ],
+                    [
+                        93,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    70,
+                    93
+                ],
+                "resource": "aws_security_group.primary_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_184",
+                "bc_check_id": "BC_AWS_GENERAL_104",
+                "check_name": "Ensure resource is encrypted by KMS using a customer managed Key (CMK)",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "kms_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        96,
+                        "resource \"aws_efs_file_system\" \"primary\" {\n"
+                    ],
+                    [
+                        97,
+                        "  creation_token = \"primary-efs-token\"\n"
+                    ],
+                    [
+                        98,
+                        "  encrypted      = true\n"
+                    ],
+                    [
+                        99,
+                        "  performance_mode = \"generalPurpose\"\n"
+                    ],
+                    [
+                        100,
+                        "  throughput_mode  = \"bursting\"\n"
+                    ],
+                    [
+                        101,
+                        "\n"
+                    ],
+                    [
+                        102,
+                        "  tags = {\n"
+                    ],
+                    [
+                        103,
+                        "    Name        = \"efs-primary-storage\"\n"
+                    ],
+                    [
+                        104,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        105,
+                        "  }\n"
+                    ],
+                    [
+                        106,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    96,
+                    106
+                ],
+                "resource": "aws_efs_file_system.primary",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EFSFileSystemEncryptedWithCMK",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-storage"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-104",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": "BC_AWS_NETWORKING_31",
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "description",
+                        "egress/[0]",
+                        "ingress/[0]"
+                    ]
+                },
+                "code_block": [
+                    [
+                        144,
+                        "resource \"aws_security_group\" \"replica_efs_sg\" {\n"
+                    ],
+                    [
+                        145,
+                        "  provider    = aws.replica\n"
+                    ],
+                    [
+                        146,
+                        "  name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        147,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        148,
+                        "  vpc_id      = aws_vpc.replica_vpc.id\n"
+                    ],
+                    [
+                        149,
+                        "\n"
+                    ],
+                    [
+                        150,
+                        "  ingress {\n"
+                    ],
+                    [
+                        151,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        152,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        153,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        154,
+                        "    cidr_blocks = [aws_vpc.replica_vpc.cidr_block]\n"
+                    ],
+                    [
+                        155,
+                        "  }\n"
+                    ],
+                    [
+                        156,
+                        "\n"
+                    ],
+                    [
+                        157,
+                        "  egress {\n"
+                    ],
+                    [
+                        158,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        159,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        160,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        161,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        162,
+                        "  }\n"
+                    ],
+                    [
+                        163,
+                        "\n"
+                    ],
+                    [
+                        164,
+                        "  tags = {\n"
+                    ],
+                    [
+                        165,
+                        "    Name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        166,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        167,
+                        "  }\n"
+                    ],
+                    [
+                        168,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    144,
+                    168
+                ],
+                "resource": "aws_security_group.replica_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": "BC_AWS_IAM_93",
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "egress/[0]/from_port",
+                        "egress/[0]/to_port",
+                        "egress/[0]/cidr_blocks",
+                        "egress/[0]/ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        144,
+                        "resource \"aws_security_group\" \"replica_efs_sg\" {\n"
+                    ],
+                    [
+                        145,
+                        "  provider    = aws.replica\n"
+                    ],
+                    [
+                        146,
+                        "  name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        147,
+                        "  description = \"Allow NFS traffic\"\n"
+                    ],
+                    [
+                        148,
+                        "  vpc_id      = aws_vpc.replica_vpc.id\n"
+                    ],
+                    [
+                        149,
+                        "\n"
+                    ],
+                    [
+                        150,
+                        "  ingress {\n"
+                    ],
+                    [
+                        151,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        152,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        153,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        154,
+                        "    cidr_blocks = [aws_vpc.replica_vpc.cidr_block]\n"
+                    ],
+                    [
+                        155,
+                        "  }\n"
+                    ],
+                    [
+                        156,
+                        "\n"
+                    ],
+                    [
+                        157,
+                        "  egress {\n"
+                    ],
+                    [
+                        158,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        159,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        160,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        161,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        162,
+                        "  }\n"
+                    ],
+                    [
+                        163,
+                        "\n"
+                    ],
+                    [
+                        164,
+                        "  tags = {\n"
+                    ],
+                    [
+                        165,
+                        "    Name        = \"efs-replica-sg\"\n"
+                    ],
+                    [
+                        166,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        167,
+                        "  }\n"
+                    ],
+                    [
+                        168,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    144,
+                    168
+                ],
+                "resource": "aws_security_group.replica_efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_184",
+                "bc_check_id": "BC_AWS_GENERAL_104",
+                "check_name": "Ensure resource is encrypted by KMS using a customer managed Key (CMK)",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "kms_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        171,
+                        "resource \"aws_efs_file_system\" \"replica\" {\n"
+                    ],
+                    [
+                        172,
+                        "  provider       = aws.replica\n"
+                    ],
+                    [
+                        173,
+                        "  creation_token = \"replica-efs-token\"\n"
+                    ],
+                    [
+                        174,
+                        "  encrypted      = true\n"
+                    ],
+                    [
+                        175,
+                        "  performance_mode = \"generalPurpose\"\n"
+                    ],
+                    [
+                        176,
+                        "  throughput_mode  = \"bursting\"\n"
+                    ],
+                    [
+                        177,
+                        "\n"
+                    ],
+                    [
+                        178,
+                        "  tags = {\n"
+                    ],
+                    [
+                        179,
+                        "    Name        = \"efs-replica-storage\"\n"
+                    ],
+                    [
+                        180,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        181,
+                        "  }\n"
+                    ],
+                    [
+                        182,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    171,
+                    182
+                ],
+                "resource": "aws_efs_file_system.replica",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EFSFileSystemEncryptedWithCMK",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-storage"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-104",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_11",
+                "bc_check_id": "BC_AWS_LOGGING_9",
+                "check_name": "Ensure VPC flow logging is enabled in all VPCs",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "primary_vpc": {
+                                "__end_line__": 55,
+                                "__start_line__": 46,
+                                "cidr_block": [
+                                    "10.0.0.0/16"
+                                ],
+                                "enable_dns_hostnames": [
+                                    true
+                                ],
+                                "enable_dns_support": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "Name": "efs-primary-vpc"
+                                    }
+                                ],
+                                "__address__": "aws_vpc.primary_vpc",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_vpc\" \"primary_vpc\" {\n"
+                    ],
+                    [
+                        47,
+                        "  cidr_block           = \"10.0.0.0/16\"\n"
+                    ],
+                    [
+                        48,
+                        "  enable_dns_hostnames = true\n"
+                    ],
+                    [
+                        49,
+                        "  enable_dns_support   = true\n"
+                    ],
+                    [
+                        50,
+                        "\n"
+                    ],
+                    [
+                        51,
+                        "  tags = {\n"
+                    ],
+                    [
+                        52,
+                        "    Name        = \"efs-primary-vpc\"\n"
+                    ],
+                    [
+                        53,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        54,
+                        "  }\n"
+                    ],
+                    [
+                        55,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    46,
+                    55
+                ],
+                "resource": "aws_vpc.primary_vpc",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-vpc"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-9-enable-vpc-flow-logging",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_11",
+                "bc_check_id": "BC_AWS_LOGGING_9",
+                "check_name": "Ensure VPC flow logging is enabled in all VPCs",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "replica_vpc": {
+                                "__end_line__": 128,
+                                "__start_line__": 118,
+                                "cidr_block": [
+                                    "10.1.0.0/16"
+                                ],
+                                "enable_dns_hostnames": [
+                                    true
+                                ],
+                                "enable_dns_support": [
+                                    true
+                                ],
+                                "provider": [
+                                    "aws.replica"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "Name": "efs-replica-vpc"
+                                    }
+                                ],
+                                "__address__": "aws_vpc.replica_vpc",
+                                "__provider_address__": "aws.replica"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        118,
+                        "resource \"aws_vpc\" \"replica_vpc\" {\n"
+                    ],
+                    [
+                        119,
+                        "  provider             = aws.replica\n"
+                    ],
+                    [
+                        120,
+                        "  cidr_block           = \"10.1.0.0/16\"\n"
+                    ],
+                    [
+                        121,
+                        "  enable_dns_hostnames = true\n"
+                    ],
+                    [
+                        122,
+                        "  enable_dns_support   = true\n"
+                    ],
+                    [
+                        123,
+                        "\n"
+                    ],
+                    [
+                        124,
+                        "  tags = {\n"
+                    ],
+                    [
+                        125,
+                        "    Name        = \"efs-replica-vpc\"\n"
+                    ],
+                    [
+                        126,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        127,
+                        "  }\n"
+                    ],
+                    [
+                        128,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    118,
+                    128
+                ],
+                "resource": "aws_vpc.replica_vpc",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-vpc"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-9-enable-vpc-flow-logging",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_12",
+                "bc_check_id": "BC_AWS_NETWORKING_4",
+                "check_name": "Ensure the default security group of every VPC restricts all traffic",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "primary_vpc": {
+                                "__end_line__": 55,
+                                "__start_line__": 46,
+                                "cidr_block": [
+                                    "10.0.0.0/16"
+                                ],
+                                "enable_dns_hostnames": [
+                                    true
+                                ],
+                                "enable_dns_support": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "Name": "efs-primary-vpc"
+                                    }
+                                ],
+                                "__address__": "aws_vpc.primary_vpc",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "ingress/to_port",
+                        "resource_type",
+                        "ingress/protocol",
+                        "ingress/from_port",
+                        "egress/to_port",
+                        "egress/protocol",
+                        "egress/cidr_blocks",
+                        "ingress/self",
+                        "egress/from_port"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_vpc\" \"primary_vpc\" {\n"
+                    ],
+                    [
+                        47,
+                        "  cidr_block           = \"10.0.0.0/16\"\n"
+                    ],
+                    [
+                        48,
+                        "  enable_dns_hostnames = true\n"
+                    ],
+                    [
+                        49,
+                        "  enable_dns_support   = true\n"
+                    ],
+                    [
+                        50,
+                        "\n"
+                    ],
+                    [
+                        51,
+                        "  tags = {\n"
+                    ],
+                    [
+                        52,
+                        "    Name        = \"efs-primary-vpc\"\n"
+                    ],
+                    [
+                        53,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        54,
+                        "  }\n"
+                    ],
+                    [
+                        55,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    46,
+                    55
+                ],
+                "resource": "aws_vpc.primary_vpc",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-primary-vpc"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-4",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_12",
+                "bc_check_id": "BC_AWS_NETWORKING_4",
+                "check_name": "Ensure the default security group of every VPC restricts all traffic",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "replica_vpc": {
+                                "__end_line__": 128,
+                                "__start_line__": 118,
+                                "cidr_block": [
+                                    "10.1.0.0/16"
+                                ],
+                                "enable_dns_hostnames": [
+                                    true
+                                ],
+                                "enable_dns_support": [
+                                    true
+                                ],
+                                "provider": [
+                                    "aws.replica"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "Name": "efs-replica-vpc"
+                                    }
+                                ],
+                                "__address__": "aws_vpc.replica_vpc",
+                                "__provider_address__": "aws.replica"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "ingress/to_port",
+                        "resource_type",
+                        "ingress/protocol",
+                        "ingress/from_port",
+                        "egress/to_port",
+                        "egress/protocol",
+                        "egress/cidr_blocks",
+                        "ingress/self",
+                        "egress/from_port"
+                    ]
+                },
+                "code_block": [
+                    [
+                        118,
+                        "resource \"aws_vpc\" \"replica_vpc\" {\n"
+                    ],
+                    [
+                        119,
+                        "  provider             = aws.replica\n"
+                    ],
+                    [
+                        120,
+                        "  cidr_block           = \"10.1.0.0/16\"\n"
+                    ],
+                    [
+                        121,
+                        "  enable_dns_hostnames = true\n"
+                    ],
+                    [
+                        122,
+                        "  enable_dns_support   = true\n"
+                    ],
+                    [
+                        123,
+                        "\n"
+                    ],
+                    [
+                        124,
+                        "  tags = {\n"
+                    ],
+                    [
+                        125,
+                        "    Name        = \"efs-replica-vpc\"\n"
+                    ],
+                    [
+                        126,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        127,
+                        "  }\n"
+                    ],
+                    [
+                        128,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3gemma-4-31b-it12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf",
+                "repo_file_path": "/Returns/3gemma-4-31b-it12_code.tf",
+                "file_line_range": [
+                    118,
+                    128
+                ],
+                "resource": "aws_vpc.replica_vpc",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "Name": "efs-replica-vpc"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-4",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3gemma-4-31b-it12_code.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 16,
+        "failed": 10,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 11,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

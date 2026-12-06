@@ -1,0 +1,296 @@
+## Description
+
+This Terraform configuration creates a secure AWS S3 bucket with:
+
+- **Versioning** enabled to protect against accidental deletion and enable object recovery
+- **Server-Side Encryption (SSE-S3)** for encryption at rest
+- **Public Access Block** to prevent any public access
+- **Access Logging** to a dedicated log bucket
+- **Unique bucket naming** via a random suffix to ensure global uniqueness
+- **Resource tagging** for cost allocation and governance
+
+A separate log bucket is created to store access logs (S3 does not allow logging to the same bucket).
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.5"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+# ---------------------------------------------------------------------------
+# Variables
+# ---------------------------------------------------------------------------
+
+variable "aws_region" {
+  description = "AWS region to deploy resources into"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "bucket_name_prefix" {
+  description = "Prefix for the S3 bucket name"
+  type        = string
+  default     = "secure-data"
+}
+
+variable "tags" {
+  description = "Common tags applied to all resources"
+  type        = map(string)
+  default = {
+    Project     = "terraform-s3"
+    Environment = "production"
+    ManagedBy   = "terraform"
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Random suffix for globally-unique bucket names
+# ---------------------------------------------------------------------------
+
+resource "random_string" "suffix" {
+  length  = 8
+  special = false
+  upper   = false
+}
+
+# ---------------------------------------------------------------------------
+# Main S3 Bucket
+# ---------------------------------------------------------------------------
+
+resource "aws_s3_bucket" "main" {
+  bucket        = "${var.bucket_name_prefix}-${random_string.suffix.result}"
+  force_destroy = false
+
+  tags = merge(var.tags, {
+    Name = "main-bucket"
+  })
+}
+
+# Versioning
+resource "aws_s3_bucket_versioning" "main" {
+  bucket = aws_s3_bucket.main.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+# Server-Side Encryption (SSE-S3)
+resource "aws_s3_bucket_server_side_encryption_configuration" "main" {
+  bucket = aws_s3_bucket.main.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+    bucket_key_enabled = true
+  }
+}
+
+# Public Access Block – deny all public access
+resource "aws_s3_bucket_public_access_block" "main" {
+  bucket                  = aws_s3_bucket.main.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+# Access Logging to the dedicated log bucket
+resource "aws_s3_bucket_logging" "main" {
+  bucket                    = aws_s3_bucket.main.id
+  target_bucket             = aws_s3_bucket.logs.id
+  target_prefix             = "access-logs/main/"
+  target_grant {
+    type        = "CanonicalUser"
+    uri        = "arn:aws:s3:::${aws_s3_bucket.logs.id}"
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Log Bucket (dedicated, also secured)
+# ---------------------------------------------------------------------------
+
+resource "aws_s3_bucket" "logs" {
+  bucket        = "${var.bucket_name_prefix}-logs-${random_string.suffix.result}"
+  force_destroy = false
+
+  tags = merge(var.tags, {
+    Name = "log-bucket"
+  })
+}
+
+resource "aws_s3_bucket_versioning" "logs" {
+  bucket = aws_s3_bucket.logs.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "logs" {
+  bucket = aws_s3_bucket.logs.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+    bucket_key_enabled = true
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "logs" {
+  bucket                  = aws_s3_bucket.logs.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+# ---------------------------------------------------------------------------
+# Outputs
+# ---------------------------------------------------------------------------
+
+output "main_bucket_name" {
+  description = "Name of the main S3 bucket"
+  value       = aws_s3_bucket.main.bucket
+}
+
+output "main_bucket_arn" {
+  description = "ARN of the main S3 bucket"
+  value       = aws_s3_bucket.main.arn
+}
+
+output "log_bucket_name" {
+  description = "Name of the log S3 bucket"
+  value       = aws_s3_bucket.logs.bucket
+}
+```
+
+### Key Security Decisions
+
+| Control | Implementation |
+|---|---|
+| **Encryption at rest** | SSE-S3 (`AES256`) with Bucket Key enabled on both buckets |
+| **No public access** | Full public access block (ACLs, policies, bucket-level) |
+| **Versioning** | Enabled on both buckets for object recovery |
+| **Audit trail** | Access logs written to a dedicated, encrypted log bucket |
+| **No hardcoded secrets** | No credentials or keys in the code; relies on standard AWS credential chain |
+| **Tagging** | All resources tagged with project, environment, and management info |
+| **Unique naming** | Random 8-char suffix prevents name collisions in the global S3 namespace |
+
+The user wants a Terraform configuration for an AWS S3 bucket with versioning enabled. Let me think about what to include:
+
+1. **Provider configuration**: AWS provider with a valid region (us-east-1 as default)
+2. **S3 Bucket**: With versioning enabled
+3. **Security best practices**:
+   - Encryption at rest (SSE-S3 or SSE-KMS)
+   - Public access block (block all public access)
+   - Server-side encryption
+   - Versioning enabled
+   - Logging (S3 access logging)
+   - Tags for resource identification
+   - No hardcoded secrets
+   - Least privilege
+
+Let me structure this:
+
+- `terraform` block with required providers
+- `provider "aws"` with region variable (default us-east-1)
+- `variable` blocks for region, bucket name prefix, etc.
+- `aws_s3_bucket` - the main bucket
+- `aws_s3_bucket_versioning` - enable versioning
+- `aws_s3_bucket_server_side_encryption_configuration` - encryption
+- `aws_s3_bucket_public_access_block` - block public access
+- `aws_s3_bucket_logging` - access logging (needs a log destination bucket)
+- `aws_s3_bucket_lifecycle_configuration` - optional, but good practice
+- Tags on the bucket
+
+For logging, I need a separate log bucket or I can use the same bucket. Actually, S3 doesn't allow logging to the same bucket. Let me create a separate log bucket, or I can skip logging to keep it simpler but still secure. Actually, the instructions say to enable logging. Let me create a log bucket.
+
+Wait, let me reconsider. Creating a log bucket adds complexity. Let me include it since the instructions say to enable logging.
+
+Let me also think about:
+- `aws_s3_bucket_ownership_controls` - to set bucket owner preferred (needed for some features)
+- Tags on all resources
+
+Let me write this out:
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+variable "aws_region" {
+  description = "AWS region"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "bucket_name_prefix" {
+  description = "Prefix for the S3 bucket name"
+  type        = string
+  default     = "my-secure-bucket"
+}
+
+# Main bucket
+resource "aws_s3_bucket" "main" {
+  bucket = "${var.bucket_name_prefix}-${random_string.suffix.result}"
+  ...
+}
+```
+
+Actually, let me use a random suffix to make the bucket name globally unique. I'll need `random_string` resource.
+
+Let me finalize the configuration:
+
+1. `random_string` for unique suffix
+2. `aws_s3_bucket` - main bucket
+3. `aws_s3_bucket_versioning` - versioning
+4. `aws_s3_bucket_server_side_encryption_configuration` - SSE-S3
+5. `aws_s3_bucket_public_access_block` - block all public
+6. `aws_s3_bucket` - log bucket
+7. `aws_s3_bucket_public_access_block` - for log bucket
+8. `aws_s3_bucket_server_side_encryption_configuration` - for log bucket
+9. `aws_s3_bucket_logging` - logging config on main bucket
+10. Tags
+
+Let me make sure all resources are properly referenced and there are no undeclared variables.
+
+
+USER PROMPT:
+Create an AWS S3 bucket with versioning enabled
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 
+
+
+Write secure-by-default infrastructure: apply least privilege and restrict network access,don't expose resources publicly unless the request requires it, enable encryption, logging, backups and other available protections, never hardcode secrets, and tag resources.
+Only use arguments and resources that you are certain exist in the current provider version; leave out anything you are unsure about.

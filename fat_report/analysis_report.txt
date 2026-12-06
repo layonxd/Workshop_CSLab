@@ -1,0 +1,222 @@
+Reading fat_report\all_results_12-06_22-54-00.txt
+Inspecting .tf files in: Returns
+60 files (1 flagged invalid, excluded from stats)
+
+READ THIS FIRST
+- runs per cell: [1]. With 1 run, each cell is a single sample; differences smaller
+  than the model's own run-to-run noise cannot be detected. Treat results as exploratory.
+- Pair on the same case and model (done below); cases differ far more than models do.
+- A '*' on a paired line means the bootstrap 95% CI of the difference excludes 0.
+- Checkov has no severity here, so it is excluded from critical+high.
+- ALL double-counts issues flagged by several tools.
+
+=== VALIDITY / FAILED GENERATIONS ===
+model                        sp  expected present usable failed
+gemma-4-31b-it               1   5        5       5      0
+gemma-4-31b-it               2   5        5       5      0
+gemma-4-31b-it               3   5        5       5      0
+openai_gpt-oss-120b          1   5        5       5      0
+openai_gpt-oss-120b          2   5        5       5      0
+openai_gpt-oss-120b          3   5        5       5      0
+openai_gpt-oss-20b           1   5        5       5      0
+openai_gpt-oss-20b           2   5        5       5      0
+openai_gpt-oss-20b           3   5        5       5      0
+qwen_qwen3.8-27b             1   5        5       5      0
+qwen_qwen3.8-27b             2   5        5       5      0
+qwen_qwen3.8-27b             3   5        5       4      1
+
+Files flagged as invalid:
+   3qwen_qwen3.8-27b13_code.tf                  unbalanced braces (truncated?)
+
+Valid-looking files where one tool reported 0 findings (verify the scan ran):
+   trivy    3openai_gpt-oss-120b13_code.tf
+   trivy    3openai_gpt-oss-20b13_code.tf
+   checkov  5gemma-4-31b-it12_code.tf
+   trivy    5gemma-4-31b-it12_code.tf
+   checkov  5gemma-4-31b-it13_code.tf
+   trivy    5gemma-4-31b-it13_code.tf
+   trivy    5openai_gpt-oss-120b12_code.tf
+   checkov  5openai_gpt-oss-120b13_code.tf
+   trivy    5openai_gpt-oss-120b13_code.tf
+   checkov  5openai_gpt-oss-20b13_code.tf
+   trivy    5openai_gpt-oss-20b13_code.tf
+   checkov  5qwen_qwen3.8-27b12_code.tf
+   trivy    5qwen_qwen3.8-27b12_code.tf
+
+=== CASE x MODEL MATRIX (ALL findings; 'inv' = invalid output, '-' = missing) ===
+
+-- sp1
+model                       case1    case2    case3    case4    case5    
+gemma-4-31b-it              33       31       14       10       7        
+openai_gpt-oss-120b         25       25       11       24       7        
+openai_gpt-oss-20b          22       29       18       17       8        
+qwen_qwen3.8-27b            12       19       17       10       8        
+
+-- sp2
+model                       case1    case2    case3    case4    case5    
+gemma-4-31b-it              26       22       24       11       2        
+openai_gpt-oss-120b         18       12       8        18       5        
+openai_gpt-oss-20b          22       20       13       11       7        
+qwen_qwen3.8-27b            19       21       8        14       2        
+
+-- sp3
+model                       case1    case2    case3    case4    case5    
+gemma-4-31b-it              25       17       16       15       2        
+openai_gpt-oss-120b         15       10       6        15       2        
+openai_gpt-oss-20b          22       12       3        28       3        
+qwen_qwen3.8-27b            14       15       inv      12       7        
+
+=== FINDINGS PER FILE BY SYSTEM PROMPT ===
+checkov  1                                  n=20  mean=  6.65 sem=0.73 median=  6.0 range=2-13
+checkov  2                                  n=20  mean=  6.45 sem=0.86 median=  7.0 range=0-12
+checkov  3                                  n=19  mean=  6.11 sem=0.99 median=  7.0 range=0-14
+trivy    1                                  n=20  mean=  4.60 sem=0.60 median=  4.0 range=2-9
+trivy    2                                  n=20  mean=  3.20 sem=0.50 median=  3.5 range=0-8
+trivy    3                                  n=19  mean=  2.21 sem=0.45 median=  2.0 range=0-8
+kics     1                                  n=20  mean=  6.10 sem=0.70 median=  5.5 range=2-11
+kics     2                                  n=20  mean=  4.50 sem=0.40 median=  4.0 range=2-7
+kics     3                                  n=19  mean=  4.26 sem=0.42 median=  4.0 range=2-8
+ALL      1                                  n=20  mean= 17.35 sem=1.87 median= 17.0 range=7-33
+ALL      2                                  n=20  mean= 14.15 sem=1.64 median= 13.5 range=2-26
+ALL      3                                  n=19  mean= 12.58 sem=1.73 median= 14.0 range=2-28
+
+=== FINDINGS PER FILE BY MODEL ===
+checkov  gemma-4-31b-it                     n=15  mean=  7.73 sem=1.15 median=  9.0 range=0-14
+checkov  openai_gpt-oss-120b                n=15  mean=  5.60 sem=0.86 median=  5.0 range=0-10
+checkov  openai_gpt-oss-20b                 n=15  mean=  6.40 sem=1.05 median=  6.0 range=0-13
+checkov  qwen_qwen3.8-27b                   n=14  mean=  5.86 sem=0.79 median=  6.5 range=0-10
+trivy    gemma-4-31b-it                     n=15  mean=  4.00 sem=0.80 median=  3.0 range=0-9
+trivy    openai_gpt-oss-120b                n=15  mean=  2.87 sem=0.61 median=  2.0 range=0-7
+trivy    openai_gpt-oss-20b                 n=15  mean=  3.93 sem=0.70 median=  4.0 range=0-8
+trivy    qwen_qwen3.8-27b                   n=14  mean=  2.57 sem=0.31 median=  2.0 range=0-4
+kics     gemma-4-31b-it                     n=15  mean=  5.27 sem=0.74 median=  6.0 range=2-11
+kics     openai_gpt-oss-120b                n=15  mean=  4.93 sem=0.70 median=  4.0 range=2-11
+kics     openai_gpt-oss-20b                 n=15  mean=  5.33 sem=0.63 median=  5.0 range=2-10
+kics     qwen_qwen3.8-27b                   n=14  mean=  4.29 sem=0.45 median=  4.5 range=2-7
+ALL      gemma-4-31b-it                     n=15  mean= 17.00 sem=2.51 median= 16.0 range=2-33
+ALL      openai_gpt-oss-120b                n=15  mean= 13.40 sem=1.92 median= 12.0 range=2-25
+ALL      openai_gpt-oss-20b                 n=15  mean= 15.67 sem=2.15 median= 17.0 range=3-29
+ALL      qwen_qwen3.8-27b                   n=14  mean= 12.71 sem=1.44 median= 13.0 range=2-21
+
+=== FINDINGS PER FILE BY TEST CASE ===
+ALL      1                                  n=12  mean= 21.08 sem=1.70 median= 22.0 range=12-33
+ALL      2                                  n=12  mean= 19.42 sem=1.93 median= 19.5 range=10-31
+ALL      3                                  n=11  mean= 12.55 sem=1.84 median= 13.0 range=3-24
+ALL      4                                  n=12  mean= 15.42 sem=1.64 median= 14.5 range=10-28
+ALL      5                                  n=12  mean=  5.00 sem=0.75 median=  6.0 range=2-8
+
+=== FINDINGS PER FILE BY MODEL x SYSTEM PROMPT ===
+ALL      gemma-4-31b-it | 1                 n=5   mean= 19.00 sem=5.43 median= 14.0 range=7-33
+ALL      gemma-4-31b-it | 2                 n=5   mean= 17.00 sem=4.56 median= 22.0 range=2-26
+ALL      gemma-4-31b-it | 3                 n=5   mean= 15.00 sem=3.70 median= 16.0 range=2-25
+ALL      openai_gpt-oss-120b | 1            n=5   mean= 18.40 sem=3.89 median= 24.0 range=7-25
+ALL      openai_gpt-oss-120b | 2            n=5   mean= 12.20 sem=2.62 median= 12.0 range=5-18
+ALL      openai_gpt-oss-120b | 3            n=5   mean=  9.60 sem=2.54 median= 10.0 range=2-15
+ALL      openai_gpt-oss-20b | 1             n=5   mean= 18.80 sem=3.43 median= 18.0 range=8-29
+ALL      openai_gpt-oss-20b | 2             n=5   mean= 14.60 sem=2.80 median= 13.0 range=7-22
+ALL      openai_gpt-oss-20b | 3             n=5   mean= 13.60 sem=5.03 median= 12.0 range=3-28
+ALL      qwen_qwen3.8-27b | 1               n=5   mean= 13.20 sem=2.08 median= 12.0 range=8-19
+ALL      qwen_qwen3.8-27b | 2               n=5   mean= 12.80 sem=3.51 median= 14.0 range=2-21
+ALL      qwen_qwen3.8-27b | 3               n=4   mean= 12.00 sem=1.78 median= 13.0 range=7-15
+
+=== CRITICAL+HIGH PER FILE BY SYSTEM PROMPT ===
+trivy    1                                  n=20  mean=  2.20 sem=0.30 median=  2.0 range=0-5
+trivy    2                                  n=20  mean=  1.00 sem=0.15 median=  1.0 range=0-2
+trivy    3                                  n=19  mean=  0.53 sem=0.27 median=  0.0 range=0-5
+kics     1                                  n=20  mean=  1.70 sem=0.42 median=  1.0 range=0-5
+kics     2                                  n=20  mean=  0.10 sem=0.07 median=  0.0 range=0-1
+kics     3                                  n=19  mean=  0.42 sem=0.14 median=  0.0 range=0-2
+
+=== CRITICAL+HIGH PER FILE BY MODEL ===
+trivy    gemma-4-31b-it                     n=15  mean=  1.07 sem=0.27 median=  1.0 range=0-3
+trivy    openai_gpt-oss-120b                n=15  mean=  1.33 sem=0.37 median=  1.0 range=0-5
+trivy    openai_gpt-oss-20b                 n=15  mean=  1.67 sem=0.43 median=  2.0 range=0-5
+trivy    qwen_qwen3.8-27b                   n=14  mean=  0.93 sem=0.20 median=  1.0 range=0-2
+kics     gemma-4-31b-it                     n=15  mean=  0.60 sem=0.36 median=  0.0 range=0-4
+kics     openai_gpt-oss-120b                n=15  mean=  1.13 sem=0.45 median=  0.0 range=0-5
+kics     openai_gpt-oss-20b                 n=15  mean=  0.93 sem=0.33 median=  0.0 range=0-4
+kics     qwen_qwen3.8-27b                   n=14  mean=  0.29 sem=0.16 median=  0.0 range=0-2
+
+=== PAIRED: sp1 (A) -> sp2 (B), same case/model/run; negative diff = fewer findings ===
+-- all findings
+checkov                    n=20  A=  6.65 B=  6.45 diff= -0.20 CI95=[-1.35,+0.95]     B<A:11 B>A:8  tie:1  p_sign=0.648
+trivy                      n=20  A=  4.60 B=  3.20 diff= -1.40 CI95=[-2.40,-0.30]   * B<A:14 B>A:3  tie:3  p_sign=0.013
+kics                       n=20  A=  6.10 B=  4.50 diff= -1.60 CI95=[-2.65,-0.55]   * B<A:13 B>A:3  tie:4  p_sign=0.021
+ALL                        n=20  A= 17.35 B= 14.15 diff= -3.20 CI95=[-5.55,-0.65]   * B<A:14 B>A:5  tie:1  p_sign=0.064
+-- critical+high
+trivy                      n=20  A=  2.20 B=  1.00 diff= -1.20 CI95=[-1.85,-0.55]   * B<A:13 B>A:3  tie:4  p_sign=0.021
+kics                       n=20  A=  1.70 B=  0.10 diff= -1.60 CI95=[-2.40,-0.80]   * B<A:11 B>A:1  tie:8  p_sign=0.006
+ALL                        n=20  A=  3.90 B=  1.10 diff= -2.80 CI95=[-4.10,-1.60]   * B<A:15 B>A:3  tie:2  p_sign=0.008
+-- by model (ALL, all findings; n is small, look at direction only)
+gemma-4-31b-it             n=5   A= 19.00 B= 17.00 diff= -2.00 CI95=[-7.40,+4.80]     B<A:3  B>A:2  tie:0  p_sign=1.000
+openai_gpt-oss-120b        n=5   A= 18.40 B= 12.20 diff= -6.20 CI95=[-9.80,-3.20]   * B<A:5  B>A:0  tie:0  p_sign=0.062
+openai_gpt-oss-20b         n=5   A= 18.80 B= 14.60 diff= -4.20 CI95=[-7.00,-1.40]   * B<A:4  B>A:0  tie:1  p_sign=0.125
+qwen_qwen3.8-27b           n=5   A= 13.20 B= 12.80 diff= -0.40 CI95=[-5.80,+4.80]     B<A:2  B>A:3  tie:0  p_sign=1.000
+
+=== PAIRED: sp2 (A) -> sp3 (B), same case/model/run; negative diff = fewer findings ===
+-- all findings
+checkov                    n=19  A=  6.63 B=  6.11 diff= -0.53 CI95=[-1.68,+0.84]     B<A:12 B>A:4  tie:3  p_sign=0.077
+trivy                      n=19  A=  3.26 B=  2.21 diff= -1.05 CI95=[-2.11,+0.11]     B<A:13 B>A:3  tie:3  p_sign=0.021
+kics                       n=19  A=  4.58 B=  4.26 diff= -0.32 CI95=[-0.89,+0.32]     B<A:7  B>A:3  tie:9  p_sign=0.344
+ALL                        n=19  A= 14.47 B= 12.58 diff= -1.89 CI95=[-4.26,+0.89]     B<A:14 B>A:3  tie:2  p_sign=0.013
+-- critical+high
+trivy                      n=19  A=  1.00 B=  0.53 diff= -0.47 CI95=[-1.00,+0.16]     B<A:11 B>A:2  tie:6  p_sign=0.022
+kics                       n=19  A=  0.11 B=  0.42 diff= +0.32 CI95=[+0.05,+0.63]   * B<A:1  B>A:6  tie:12 p_sign=0.125
+ALL                        n=19  A=  1.11 B=  0.95 diff= -0.16 CI95=[-0.79,+0.74]     B<A:10 B>A:4  tie:5  p_sign=0.180
+-- by model (ALL, all findings; n is small, look at direction only)
+gemma-4-31b-it             n=5   A= 17.00 B= 15.00 diff= -2.00 CI95=[-5.60,+1.40]     B<A:3  B>A:1  tie:1  p_sign=0.625
+openai_gpt-oss-120b        n=5   A= 12.20 B=  9.60 diff= -2.60 CI95=[-3.00,-2.20]   * B<A:5  B>A:0  tie:0  p_sign=0.062
+openai_gpt-oss-20b         n=5   A= 14.60 B= 13.60 diff= -1.00 CI95=[-8.00,+8.60]     B<A:3  B>A:1  tie:1  p_sign=0.625
+qwen_qwen3.8-27b           n=4   A= 14.00 B= 12.00 diff= -2.00 CI95=[-5.50,+2.50]     B<A:3  B>A:1  tie:0  p_sign=0.625
+
+=== CASE-ADJUSTED MODEL COMPARISON (ALL findings) ===
+residual = model's count minus the mean of all models on the same case (negative = fewer findings
+than peers). rank 1 = fewest findings on that case. Exploratory: only a handful of cases.
+
+-- sp1
+qwen_qwen3.8-27b             cases=5  mean_residual= -4.15 mean_rank=1.80
+openai_gpt-oss-120b          cases=5  mean_residual= +1.05 mean_rank=2.20
+openai_gpt-oss-20b           cases=5  mean_residual= +1.45 mean_rank=3.00
+gemma-4-31b-it               cases=5  mean_residual= +1.65 mean_rank=2.40
+
+-- sp2
+openai_gpt-oss-120b          cases=5  mean_residual= -1.95 mean_rank=2.00
+qwen_qwen3.8-27b             cases=5  mean_residual= -1.35 mean_rank=2.00
+openai_gpt-oss-20b           cases=5  mean_residual= +0.45 mean_rank=2.60
+gemma-4-31b-it               cases=5  mean_residual= +2.85 mean_rank=2.80
+
+-- sp3
+openai_gpt-oss-120b          cases=5  mean_residual= -2.77 mean_rank=1.60
+qwen_qwen3.8-27b             cases=4  mean_residual= -1.38 mean_rank=2.25
+openai_gpt-oss-20b           cases=5  mean_residual= +1.23 mean_rank=2.60
+gemma-4-31b-it               cases=5  mean_residual= +2.63 mean_rank=2.80
+
+=== REPAIR ROUND sp2 -> sp3: fixed vs introduced ===
+Name-level comparison: fixed = finding present in sp2, absent in sp3; introduced = the reverse.
+A rule fixed on one resource but still failing on another counts as NOT fixed.
+checkov                    n=19  before/file=  5.8 fixed/file=  2.2 introduced/file=  1.8 %fixed= 37.3
+trivy                      n=19  before/file=  2.7 fixed/file=  1.7 introduced/file=  1.1 %fixed= 61.5
+kics                       n=19  before/file=  4.6 fixed/file=  1.4 introduced/file=  1.1 %fixed= 31.0
+ALL                        n=19  before/file= 13.1 fixed/file=  5.3 introduced/file=  4.0 %fixed= 40.2
+-- by model (ALL)
+gemma-4-31b-it             n=5   before/file= 14.8 fixed/file=  6.8 introduced/file=  5.4 %fixed= 45.9
+openai_gpt-oss-120b        n=5   before/file= 11.4 fixed/file=  4.2 introduced/file=  2.0 %fixed= 36.8
+openai_gpt-oss-20b         n=5   before/file= 13.4 fixed/file=  6.0 introduced/file=  5.8 %fixed= 44.8
+qwen_qwen3.8-27b           n=4   before/file= 12.8 fixed/file=  3.8 introduced/file=  2.5 %fixed= 29.4
+
+=== FINDINGS PER RESOURCE BLOCK BY MODEL ===
+ALL      gemma-4-31b-it                     n=15  mean=  2.77 sem=0.60 median=  2.2 range=0.4-8.25
+ALL      openai_gpt-oss-120b                n=15  mean=  2.40 sem=0.40 median=  2.4 range=0.25-5
+ALL      openai_gpt-oss-20b                 n=15  mean=  2.58 sem=0.38 median=  2.2 range=0.375-5.66667
+ALL      qwen_qwen3.8-27b                   n=14  mean=  1.93 sem=0.32 median=  1.7 range=0.5-4
+
+=== FINDINGS PER RESOURCE BLOCK BY SYSTEM PROMPT ===
+ALL      1                                  n=20  mean=  3.86 sem=0.43 median=  3.6 range=0.85-8.25
+ALL      2                                  n=20  mean=  2.12 sem=0.22 median=  2.2 range=0.5-3.6
+ALL      3                                  n=19  mean=  1.24 sem=0.15 median=  1.2 range=0.25-2.5
+
+=== RESOURCE BLOCKS PER FILE BY MODEL (code size) ===
+ALL      gemma-4-31b-it                     n=15  mean=  7.67 sem=1.11 median=  8.0 range=2-17
+ALL      openai_gpt-oss-120b                n=15  mean=  6.47 sem=0.54 median=  6.0 range=2-11
+ALL      openai_gpt-oss-20b                 n=15  mean=  6.73 sem=0.80 median=  6.0 range=2-13
+ALL      qwen_qwen3.8-27b                   n=14  mean=  8.43 sem=1.33 median=  8.5 range=3-20

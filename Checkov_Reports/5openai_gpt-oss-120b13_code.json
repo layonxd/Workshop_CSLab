@@ -1,0 +1,3538 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        22,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        23,
+                        "  region = var.aws_region\n"
+                    ],
+                    [
+                        24,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    22,
+                    24
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_227",
+                "bc_check_id": "BC_AWS_GENERAL_122",
+                "check_name": "Ensure KMS key is enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "is_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        59,
+                        "resource \"aws_kms_key\" \"sqs\" {\n"
+                    ],
+                    [
+                        60,
+                        "  description             = \"KMS key for SQS server\u00e2\u20ac\u2018side encryption\"\n"
+                    ],
+                    [
+                        61,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        62,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  # Explicit least\u00e2\u20ac\u2018privilege key policy\n"
+                    ],
+                    [
+                        65,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        66,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        67,
+                        "    Id      = \"key-default-1\"\n"
+                    ],
+                    [
+                        68,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        69,
+                        "      {\n"
+                    ],
+                    [
+                        70,
+                        "        Sid       = \"AllowRootAccess\"\n"
+                    ],
+                    [
+                        71,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        72,
+                        "        Principal = { AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\" }\n"
+                    ],
+                    [
+                        73,
+                        "        Action    = \"kms:*\"\n"
+                    ],
+                    [
+                        74,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        75,
+                        "      },\n"
+                    ],
+                    [
+                        76,
+                        "      {\n"
+                    ],
+                    [
+                        77,
+                        "        Sid       = \"AllowSQSUse\"\n"
+                    ],
+                    [
+                        78,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        79,
+                        "        Principal = { Service = \"sqs.amazonaws.com\" }\n"
+                    ],
+                    [
+                        80,
+                        "        Action    = [\n"
+                    ],
+                    [
+                        81,
+                        "          \"kms:GenerateDataKey\",\n"
+                    ],
+                    [
+                        82,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        83,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        84,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        85,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        86,
+                        "        ]\n"
+                    ],
+                    [
+                        87,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        88,
+                        "        Condition = {\n"
+                    ],
+                    [
+                        89,
+                        "          StringEquals = {\n"
+                    ],
+                    [
+                        90,
+                        "            \"aws:SourceArn\" = [\n"
+                    ],
+                    [
+                        91,
+                        "              aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        92,
+                        "              aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        93,
+                        "            ]\n"
+                    ],
+                    [
+                        94,
+                        "          }\n"
+                    ],
+                    [
+                        95,
+                        "        }\n"
+                    ],
+                    [
+                        96,
+                        "      },\n"
+                    ],
+                    [
+                        97,
+                        "      {\n"
+                    ],
+                    [
+                        98,
+                        "        Sid       = \"AllowIAMRoleUse\"\n"
+                    ],
+                    [
+                        99,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        100,
+                        "        Principal = { AWS = aws_iam_role.sqs_access_role.arn }\n"
+                    ],
+                    [
+                        101,
+                        "        Action    = [\n"
+                    ],
+                    [
+                        102,
+                        "          \"kms:GenerateDataKey\",\n"
+                    ],
+                    [
+                        103,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        104,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        105,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        106,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        107,
+                        "        ]\n"
+                    ],
+                    [
+                        108,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        109,
+                        "      }\n"
+                    ],
+                    [
+                        110,
+                        "    ]\n"
+                    ],
+                    [
+                        111,
+                        "  })\n"
+                    ],
+                    [
+                        112,
+                        "\n"
+                    ],
+                    [
+                        113,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    59,
+                    114
+                ],
+                "resource": "aws_kms_key.sqs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSKeyIsEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-key-management-service-kms-key-is-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_33",
+                "bc_check_id": "BC_AWS_IAM_63",
+                "check_name": "Ensure KMS key policy does not contain wildcard (*) principal",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy/[0]/Statement"
+                    ]
+                },
+                "code_block": [
+                    [
+                        59,
+                        "resource \"aws_kms_key\" \"sqs\" {\n"
+                    ],
+                    [
+                        60,
+                        "  description             = \"KMS key for SQS server\u00e2\u20ac\u2018side encryption\"\n"
+                    ],
+                    [
+                        61,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        62,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  # Explicit least\u00e2\u20ac\u2018privilege key policy\n"
+                    ],
+                    [
+                        65,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        66,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        67,
+                        "    Id      = \"key-default-1\"\n"
+                    ],
+                    [
+                        68,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        69,
+                        "      {\n"
+                    ],
+                    [
+                        70,
+                        "        Sid       = \"AllowRootAccess\"\n"
+                    ],
+                    [
+                        71,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        72,
+                        "        Principal = { AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\" }\n"
+                    ],
+                    [
+                        73,
+                        "        Action    = \"kms:*\"\n"
+                    ],
+                    [
+                        74,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        75,
+                        "      },\n"
+                    ],
+                    [
+                        76,
+                        "      {\n"
+                    ],
+                    [
+                        77,
+                        "        Sid       = \"AllowSQSUse\"\n"
+                    ],
+                    [
+                        78,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        79,
+                        "        Principal = { Service = \"sqs.amazonaws.com\" }\n"
+                    ],
+                    [
+                        80,
+                        "        Action    = [\n"
+                    ],
+                    [
+                        81,
+                        "          \"kms:GenerateDataKey\",\n"
+                    ],
+                    [
+                        82,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        83,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        84,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        85,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        86,
+                        "        ]\n"
+                    ],
+                    [
+                        87,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        88,
+                        "        Condition = {\n"
+                    ],
+                    [
+                        89,
+                        "          StringEquals = {\n"
+                    ],
+                    [
+                        90,
+                        "            \"aws:SourceArn\" = [\n"
+                    ],
+                    [
+                        91,
+                        "              aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        92,
+                        "              aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        93,
+                        "            ]\n"
+                    ],
+                    [
+                        94,
+                        "          }\n"
+                    ],
+                    [
+                        95,
+                        "        }\n"
+                    ],
+                    [
+                        96,
+                        "      },\n"
+                    ],
+                    [
+                        97,
+                        "      {\n"
+                    ],
+                    [
+                        98,
+                        "        Sid       = \"AllowIAMRoleUse\"\n"
+                    ],
+                    [
+                        99,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        100,
+                        "        Principal = { AWS = aws_iam_role.sqs_access_role.arn }\n"
+                    ],
+                    [
+                        101,
+                        "        Action    = [\n"
+                    ],
+                    [
+                        102,
+                        "          \"kms:GenerateDataKey\",\n"
+                    ],
+                    [
+                        103,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        104,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        105,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        106,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        107,
+                        "        ]\n"
+                    ],
+                    [
+                        108,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        109,
+                        "      }\n"
+                    ],
+                    [
+                        110,
+                        "    ]\n"
+                    ],
+                    [
+                        111,
+                        "  })\n"
+                    ],
+                    [
+                        112,
+                        "\n"
+                    ],
+                    [
+                        113,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    59,
+                    114
+                ],
+                "resource": "aws_kms_key.sqs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSKeyWildcardPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-kms-key-policy-does-not-contain-wildcard-principal",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_7",
+                "bc_check_id": "BC_AWS_LOGGING_8",
+                "check_name": "Ensure rotation for customer created CMKs is enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "enable_key_rotation"
+                    ]
+                },
+                "code_block": [
+                    [
+                        59,
+                        "resource \"aws_kms_key\" \"sqs\" {\n"
+                    ],
+                    [
+                        60,
+                        "  description             = \"KMS key for SQS server\u00e2\u20ac\u2018side encryption\"\n"
+                    ],
+                    [
+                        61,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        62,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  # Explicit least\u00e2\u20ac\u2018privilege key policy\n"
+                    ],
+                    [
+                        65,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        66,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        67,
+                        "    Id      = \"key-default-1\"\n"
+                    ],
+                    [
+                        68,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        69,
+                        "      {\n"
+                    ],
+                    [
+                        70,
+                        "        Sid       = \"AllowRootAccess\"\n"
+                    ],
+                    [
+                        71,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        72,
+                        "        Principal = { AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\" }\n"
+                    ],
+                    [
+                        73,
+                        "        Action    = \"kms:*\"\n"
+                    ],
+                    [
+                        74,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        75,
+                        "      },\n"
+                    ],
+                    [
+                        76,
+                        "      {\n"
+                    ],
+                    [
+                        77,
+                        "        Sid       = \"AllowSQSUse\"\n"
+                    ],
+                    [
+                        78,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        79,
+                        "        Principal = { Service = \"sqs.amazonaws.com\" }\n"
+                    ],
+                    [
+                        80,
+                        "        Action    = [\n"
+                    ],
+                    [
+                        81,
+                        "          \"kms:GenerateDataKey\",\n"
+                    ],
+                    [
+                        82,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        83,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        84,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        85,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        86,
+                        "        ]\n"
+                    ],
+                    [
+                        87,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        88,
+                        "        Condition = {\n"
+                    ],
+                    [
+                        89,
+                        "          StringEquals = {\n"
+                    ],
+                    [
+                        90,
+                        "            \"aws:SourceArn\" = [\n"
+                    ],
+                    [
+                        91,
+                        "              aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        92,
+                        "              aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        93,
+                        "            ]\n"
+                    ],
+                    [
+                        94,
+                        "          }\n"
+                    ],
+                    [
+                        95,
+                        "        }\n"
+                    ],
+                    [
+                        96,
+                        "      },\n"
+                    ],
+                    [
+                        97,
+                        "      {\n"
+                    ],
+                    [
+                        98,
+                        "        Sid       = \"AllowIAMRoleUse\"\n"
+                    ],
+                    [
+                        99,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        100,
+                        "        Principal = { AWS = aws_iam_role.sqs_access_role.arn }\n"
+                    ],
+                    [
+                        101,
+                        "        Action    = [\n"
+                    ],
+                    [
+                        102,
+                        "          \"kms:GenerateDataKey\",\n"
+                    ],
+                    [
+                        103,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        104,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        105,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        106,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        107,
+                        "        ]\n"
+                    ],
+                    [
+                        108,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        109,
+                        "      }\n"
+                    ],
+                    [
+                        110,
+                        "    ]\n"
+                    ],
+                    [
+                        111,
+                        "  })\n"
+                    ],
+                    [
+                        112,
+                        "\n"
+                    ],
+                    [
+                        113,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    59,
+                    114
+                ],
+                "resource": "aws_kms_key.sqs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSRotation",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        124,
+                        "resource \"aws_sqs_queue\" \"dead_letter_queue\" {\n"
+                    ],
+                    [
+                        125,
+                        "  name                      = var.dlq_name\n"
+                    ],
+                    [
+                        126,
+                        "  kms_master_key_id         = aws_kms_key.sqs.arn\n"
+                    ],
+                    [
+                        127,
+                        "  message_retention_seconds = 1209600 # 14 days (max)\n"
+                    ],
+                    [
+                        128,
+                        "\n"
+                    ],
+                    [
+                        129,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        130,
+                        "    Name = var.dlq_name\n"
+                    ],
+                    [
+                        131,
+                        "  })\n"
+                    ],
+                    [
+                        132,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    124,
+                    132
+                ],
+                "resource": "aws_sqs_queue.dead_letter_queue",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        124,
+                        "resource \"aws_sqs_queue\" \"dead_letter_queue\" {\n"
+                    ],
+                    [
+                        125,
+                        "  name                      = var.dlq_name\n"
+                    ],
+                    [
+                        126,
+                        "  kms_master_key_id         = aws_kms_key.sqs.arn\n"
+                    ],
+                    [
+                        127,
+                        "  message_retention_seconds = 1209600 # 14 days (max)\n"
+                    ],
+                    [
+                        128,
+                        "\n"
+                    ],
+                    [
+                        129,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        130,
+                        "    Name = var.dlq_name\n"
+                    ],
+                    [
+                        131,
+                        "  })\n"
+                    ],
+                    [
+                        132,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    124,
+                    132
+                ],
+                "resource": "aws_sqs_queue.dead_letter_queue",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        137,
+                        "resource \"aws_sqs_queue\" \"primary_queue\" {\n"
+                    ],
+                    [
+                        138,
+                        "  name                      = var.queue_name\n"
+                    ],
+                    [
+                        139,
+                        "  kms_master_key_id         = aws_kms_key.sqs.arn\n"
+                    ],
+                    [
+                        140,
+                        "  message_retention_seconds = 345600 # 4 days (default)\n"
+                    ],
+                    [
+                        141,
+                        "\n"
+                    ],
+                    [
+                        142,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        143,
+                        "    deadLetterTargetArn = aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        144,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        145,
+                        "  })\n"
+                    ],
+                    [
+                        146,
+                        "\n"
+                    ],
+                    [
+                        147,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        148,
+                        "    Name = var.queue_name\n"
+                    ],
+                    [
+                        149,
+                        "  })\n"
+                    ],
+                    [
+                        150,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    137,
+                    150
+                ],
+                "resource": "aws_sqs_queue.primary_queue",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        137,
+                        "resource \"aws_sqs_queue\" \"primary_queue\" {\n"
+                    ],
+                    [
+                        138,
+                        "  name                      = var.queue_name\n"
+                    ],
+                    [
+                        139,
+                        "  kms_master_key_id         = aws_kms_key.sqs.arn\n"
+                    ],
+                    [
+                        140,
+                        "  message_retention_seconds = 345600 # 4 days (default)\n"
+                    ],
+                    [
+                        141,
+                        "\n"
+                    ],
+                    [
+                        142,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        143,
+                        "    deadLetterTargetArn = aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        144,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        145,
+                        "  })\n"
+                    ],
+                    [
+                        146,
+                        "\n"
+                    ],
+                    [
+                        147,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        148,
+                        "    Name = var.queue_name\n"
+                    ],
+                    [
+                        149,
+                        "  })\n"
+                    ],
+                    [
+                        150,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    137,
+                    150
+                ],
+                "resource": "aws_sqs_queue.primary_queue",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_393",
+                "bc_check_id": null,
+                "check_name": "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order on IAM role",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "assume_role_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        156,
+                        "resource \"aws_iam_role\" \"sqs_access_role\" {\n"
+                    ],
+                    [
+                        157,
+                        "  name = \"sqs-access-role\"\n"
+                    ],
+                    [
+                        158,
+                        "\n"
+                    ],
+                    [
+                        159,
+                        "  assume_role_policy = jsonencode({\n"
+                    ],
+                    [
+                        160,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        161,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        162,
+                        "      Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        163,
+                        "      Principal = {\n"
+                    ],
+                    [
+                        164,
+                        "        Service = [\n"
+                    ],
+                    [
+                        165,
+                        "          \"ec2.amazonaws.com\",\n"
+                    ],
+                    [
+                        166,
+                        "          \"ecs-tasks.amazonaws.com\",\n"
+                    ],
+                    [
+                        167,
+                        "          \"lambda.amazonaws.com\"\n"
+                    ],
+                    [
+                        168,
+                        "        ]\n"
+                    ],
+                    [
+                        169,
+                        "      }\n"
+                    ],
+                    [
+                        170,
+                        "      Action = \"sts:AssumeRole\"\n"
+                    ],
+                    [
+                        171,
+                        "    }]\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "\n"
+                    ],
+                    [
+                        174,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        175,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    156,
+                    175
+                ],
+                "resource": "aws_iam_role.sqs_access_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.GithubActionsOIDCTrustPolicyOnRole",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_274",
+                "bc_check_id": "BC_AWS_IAM_78",
+                "check_name": "Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        156,
+                        "resource \"aws_iam_role\" \"sqs_access_role\" {\n"
+                    ],
+                    [
+                        157,
+                        "  name = \"sqs-access-role\"\n"
+                    ],
+                    [
+                        158,
+                        "\n"
+                    ],
+                    [
+                        159,
+                        "  assume_role_policy = jsonencode({\n"
+                    ],
+                    [
+                        160,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        161,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        162,
+                        "      Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        163,
+                        "      Principal = {\n"
+                    ],
+                    [
+                        164,
+                        "        Service = [\n"
+                    ],
+                    [
+                        165,
+                        "          \"ec2.amazonaws.com\",\n"
+                    ],
+                    [
+                        166,
+                        "          \"ecs-tasks.amazonaws.com\",\n"
+                    ],
+                    [
+                        167,
+                        "          \"lambda.amazonaws.com\"\n"
+                    ],
+                    [
+                        168,
+                        "        ]\n"
+                    ],
+                    [
+                        169,
+                        "      }\n"
+                    ],
+                    [
+                        170,
+                        "      Action = \"sts:AssumeRole\"\n"
+                    ],
+                    [
+                        171,
+                        "    }]\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "\n"
+                    ],
+                    [
+                        174,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        175,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    156,
+                    175
+                ],
+                "resource": "aws_iam_role.sqs_access_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMManagedAdminPolicy",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-274",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_61",
+                "bc_check_id": "BC_AWS_IAM_45",
+                "check_name": "Ensure AWS IAM policy does not allow assume role permission across all services",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "assume_role_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        156,
+                        "resource \"aws_iam_role\" \"sqs_access_role\" {\n"
+                    ],
+                    [
+                        157,
+                        "  name = \"sqs-access-role\"\n"
+                    ],
+                    [
+                        158,
+                        "\n"
+                    ],
+                    [
+                        159,
+                        "  assume_role_policy = jsonencode({\n"
+                    ],
+                    [
+                        160,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        161,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        162,
+                        "      Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        163,
+                        "      Principal = {\n"
+                    ],
+                    [
+                        164,
+                        "        Service = [\n"
+                    ],
+                    [
+                        165,
+                        "          \"ec2.amazonaws.com\",\n"
+                    ],
+                    [
+                        166,
+                        "          \"ecs-tasks.amazonaws.com\",\n"
+                    ],
+                    [
+                        167,
+                        "          \"lambda.amazonaws.com\"\n"
+                    ],
+                    [
+                        168,
+                        "        ]\n"
+                    ],
+                    [
+                        169,
+                        "      }\n"
+                    ],
+                    [
+                        170,
+                        "      Action = \"sts:AssumeRole\"\n"
+                    ],
+                    [
+                        171,
+                        "    }]\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "\n"
+                    ],
+                    [
+                        174,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        175,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    156,
+                    175
+                ],
+                "resource": "aws_iam_role.sqs_access_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMRoleAllowAssumeFromAccount",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-45",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_60",
+                "bc_check_id": "BC_AWS_IAM_44",
+                "check_name": "Ensure IAM role allows only specific services or principals to assume it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "assume_role_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        156,
+                        "resource \"aws_iam_role\" \"sqs_access_role\" {\n"
+                    ],
+                    [
+                        157,
+                        "  name = \"sqs-access-role\"\n"
+                    ],
+                    [
+                        158,
+                        "\n"
+                    ],
+                    [
+                        159,
+                        "  assume_role_policy = jsonencode({\n"
+                    ],
+                    [
+                        160,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        161,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        162,
+                        "      Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        163,
+                        "      Principal = {\n"
+                    ],
+                    [
+                        164,
+                        "        Service = [\n"
+                    ],
+                    [
+                        165,
+                        "          \"ec2.amazonaws.com\",\n"
+                    ],
+                    [
+                        166,
+                        "          \"ecs-tasks.amazonaws.com\",\n"
+                    ],
+                    [
+                        167,
+                        "          \"lambda.amazonaws.com\"\n"
+                    ],
+                    [
+                        168,
+                        "        ]\n"
+                    ],
+                    [
+                        169,
+                        "      }\n"
+                    ],
+                    [
+                        170,
+                        "      Action = \"sts:AssumeRole\"\n"
+                    ],
+                    [
+                        171,
+                        "    }]\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "\n"
+                    ],
+                    [
+                        174,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        175,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    156,
+                    175
+                ],
+                "resource": "aws_iam_role.sqs_access_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMRoleAllowsPublicAssume",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-44",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_62",
+                "bc_check_id": "BC_AWS_IAM_47",
+                "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        178,
+                        "resource \"aws_iam_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        179,
+                        "  name        = \"SQSAccessPolicy\"\n"
+                    ],
+                    [
+                        180,
+                        "  description = \"Allows send/receive/delete on the primary and dead\u00e2\u20ac\u2018letter queues.\"\n"
+                    ],
+                    [
+                        181,
+                        "\n"
+                    ],
+                    [
+                        182,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        183,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        184,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        185,
+                        "      {\n"
+                    ],
+                    [
+                        186,
+                        "        Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        187,
+                        "        Action   = [\n"
+                    ],
+                    [
+                        188,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        189,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        190,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        191,
+                        "          \"sqs:GetQueueAttributes\",\n"
+                    ],
+                    [
+                        192,
+                        "          \"sqs:GetQueueUrl\",\n"
+                    ],
+                    [
+                        193,
+                        "          \"sqs:ChangeMessageVisibility\"\n"
+                    ],
+                    [
+                        194,
+                        "        ]\n"
+                    ],
+                    [
+                        195,
+                        "        Resource = [\n"
+                    ],
+                    [
+                        196,
+                        "          aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        197,
+                        "          aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        198,
+                        "        ]\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    178,
+                    202
+                ],
+                "resource": "aws_iam_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMAdminPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-45",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_287",
+                "bc_check_id": "BC_AWS_IAM_82",
+                "check_name": "Ensure IAM policies does not allow credentials exposure",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        178,
+                        "resource \"aws_iam_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        179,
+                        "  name        = \"SQSAccessPolicy\"\n"
+                    ],
+                    [
+                        180,
+                        "  description = \"Allows send/receive/delete on the primary and dead\u00e2\u20ac\u2018letter queues.\"\n"
+                    ],
+                    [
+                        181,
+                        "\n"
+                    ],
+                    [
+                        182,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        183,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        184,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        185,
+                        "      {\n"
+                    ],
+                    [
+                        186,
+                        "        Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        187,
+                        "        Action   = [\n"
+                    ],
+                    [
+                        188,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        189,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        190,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        191,
+                        "          \"sqs:GetQueueAttributes\",\n"
+                    ],
+                    [
+                        192,
+                        "          \"sqs:GetQueueUrl\",\n"
+                    ],
+                    [
+                        193,
+                        "          \"sqs:ChangeMessageVisibility\"\n"
+                    ],
+                    [
+                        194,
+                        "        ]\n"
+                    ],
+                    [
+                        195,
+                        "        Resource = [\n"
+                    ],
+                    [
+                        196,
+                        "          aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        197,
+                        "          aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        198,
+                        "        ]\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    178,
+                    202
+                ],
+                "resource": "aws_iam_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMCredentialsExposure",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-287",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_288",
+                "bc_check_id": "BC_AWS_IAM_83",
+                "check_name": "Ensure IAM policies does not allow data exfiltration",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        178,
+                        "resource \"aws_iam_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        179,
+                        "  name        = \"SQSAccessPolicy\"\n"
+                    ],
+                    [
+                        180,
+                        "  description = \"Allows send/receive/delete on the primary and dead\u00e2\u20ac\u2018letter queues.\"\n"
+                    ],
+                    [
+                        181,
+                        "\n"
+                    ],
+                    [
+                        182,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        183,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        184,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        185,
+                        "      {\n"
+                    ],
+                    [
+                        186,
+                        "        Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        187,
+                        "        Action   = [\n"
+                    ],
+                    [
+                        188,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        189,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        190,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        191,
+                        "          \"sqs:GetQueueAttributes\",\n"
+                    ],
+                    [
+                        192,
+                        "          \"sqs:GetQueueUrl\",\n"
+                    ],
+                    [
+                        193,
+                        "          \"sqs:ChangeMessageVisibility\"\n"
+                    ],
+                    [
+                        194,
+                        "        ]\n"
+                    ],
+                    [
+                        195,
+                        "        Resource = [\n"
+                    ],
+                    [
+                        196,
+                        "          aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        197,
+                        "          aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        198,
+                        "        ]\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    178,
+                    202
+                ],
+                "resource": "aws_iam_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMDataExfiltration",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-288",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_289",
+                "bc_check_id": "BC_AWS_IAM_84",
+                "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        178,
+                        "resource \"aws_iam_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        179,
+                        "  name        = \"SQSAccessPolicy\"\n"
+                    ],
+                    [
+                        180,
+                        "  description = \"Allows send/receive/delete on the primary and dead\u00e2\u20ac\u2018letter queues.\"\n"
+                    ],
+                    [
+                        181,
+                        "\n"
+                    ],
+                    [
+                        182,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        183,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        184,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        185,
+                        "      {\n"
+                    ],
+                    [
+                        186,
+                        "        Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        187,
+                        "        Action   = [\n"
+                    ],
+                    [
+                        188,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        189,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        190,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        191,
+                        "          \"sqs:GetQueueAttributes\",\n"
+                    ],
+                    [
+                        192,
+                        "          \"sqs:GetQueueUrl\",\n"
+                    ],
+                    [
+                        193,
+                        "          \"sqs:ChangeMessageVisibility\"\n"
+                    ],
+                    [
+                        194,
+                        "        ]\n"
+                    ],
+                    [
+                        195,
+                        "        Resource = [\n"
+                    ],
+                    [
+                        196,
+                        "          aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        197,
+                        "          aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        198,
+                        "        ]\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    178,
+                    202
+                ],
+                "resource": "aws_iam_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-289",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_286",
+                "bc_check_id": "BC_AWS_IAM_81",
+                "check_name": "Ensure IAM policies does not allow privilege escalation",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        178,
+                        "resource \"aws_iam_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        179,
+                        "  name        = \"SQSAccessPolicy\"\n"
+                    ],
+                    [
+                        180,
+                        "  description = \"Allows send/receive/delete on the primary and dead\u00e2\u20ac\u2018letter queues.\"\n"
+                    ],
+                    [
+                        181,
+                        "\n"
+                    ],
+                    [
+                        182,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        183,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        184,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        185,
+                        "      {\n"
+                    ],
+                    [
+                        186,
+                        "        Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        187,
+                        "        Action   = [\n"
+                    ],
+                    [
+                        188,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        189,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        190,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        191,
+                        "          \"sqs:GetQueueAttributes\",\n"
+                    ],
+                    [
+                        192,
+                        "          \"sqs:GetQueueUrl\",\n"
+                    ],
+                    [
+                        193,
+                        "          \"sqs:ChangeMessageVisibility\"\n"
+                    ],
+                    [
+                        194,
+                        "        ]\n"
+                    ],
+                    [
+                        195,
+                        "        Resource = [\n"
+                    ],
+                    [
+                        196,
+                        "          aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        197,
+                        "          aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        198,
+                        "        ]\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    178,
+                    202
+                ],
+                "resource": "aws_iam_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-286",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_63",
+                "bc_check_id": "BC_AWS_IAM_48",
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        178,
+                        "resource \"aws_iam_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        179,
+                        "  name        = \"SQSAccessPolicy\"\n"
+                    ],
+                    [
+                        180,
+                        "  description = \"Allows send/receive/delete on the primary and dead\u00e2\u20ac\u2018letter queues.\"\n"
+                    ],
+                    [
+                        181,
+                        "\n"
+                    ],
+                    [
+                        182,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        183,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        184,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        185,
+                        "      {\n"
+                    ],
+                    [
+                        186,
+                        "        Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        187,
+                        "        Action   = [\n"
+                    ],
+                    [
+                        188,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        189,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        190,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        191,
+                        "          \"sqs:GetQueueAttributes\",\n"
+                    ],
+                    [
+                        192,
+                        "          \"sqs:GetQueueUrl\",\n"
+                    ],
+                    [
+                        193,
+                        "          \"sqs:ChangeMessageVisibility\"\n"
+                    ],
+                    [
+                        194,
+                        "        ]\n"
+                    ],
+                    [
+                        195,
+                        "        Resource = [\n"
+                    ],
+                    [
+                        196,
+                        "          aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        197,
+                        "          aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        198,
+                        "        ]\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    178,
+                    202
+                ],
+                "resource": "aws_iam_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarActionPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/iam-48",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_355",
+                "bc_check_id": "BC_AWS_IAM_88",
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        178,
+                        "resource \"aws_iam_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        179,
+                        "  name        = \"SQSAccessPolicy\"\n"
+                    ],
+                    [
+                        180,
+                        "  description = \"Allows send/receive/delete on the primary and dead\u00e2\u20ac\u2018letter queues.\"\n"
+                    ],
+                    [
+                        181,
+                        "\n"
+                    ],
+                    [
+                        182,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        183,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        184,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        185,
+                        "      {\n"
+                    ],
+                    [
+                        186,
+                        "        Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        187,
+                        "        Action   = [\n"
+                    ],
+                    [
+                        188,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        189,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        190,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        191,
+                        "          \"sqs:GetQueueAttributes\",\n"
+                    ],
+                    [
+                        192,
+                        "          \"sqs:GetQueueUrl\",\n"
+                    ],
+                    [
+                        193,
+                        "          \"sqs:ChangeMessageVisibility\"\n"
+                    ],
+                    [
+                        194,
+                        "        ]\n"
+                    ],
+                    [
+                        195,
+                        "        Resource = [\n"
+                    ],
+                    [
+                        196,
+                        "          aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        197,
+                        "          aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        198,
+                        "        ]\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    178,
+                    202
+                ],
+                "resource": "aws_iam_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-355",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_290",
+                "bc_check_id": "BC_AWS_IAM_85",
+                "check_name": "Ensure IAM policies does not allow write access without constraints",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        178,
+                        "resource \"aws_iam_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        179,
+                        "  name        = \"SQSAccessPolicy\"\n"
+                    ],
+                    [
+                        180,
+                        "  description = \"Allows send/receive/delete on the primary and dead\u00e2\u20ac\u2018letter queues.\"\n"
+                    ],
+                    [
+                        181,
+                        "\n"
+                    ],
+                    [
+                        182,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        183,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        184,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        185,
+                        "      {\n"
+                    ],
+                    [
+                        186,
+                        "        Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        187,
+                        "        Action   = [\n"
+                    ],
+                    [
+                        188,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        189,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        190,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        191,
+                        "          \"sqs:GetQueueAttributes\",\n"
+                    ],
+                    [
+                        192,
+                        "          \"sqs:GetQueueUrl\",\n"
+                    ],
+                    [
+                        193,
+                        "          \"sqs:ChangeMessageVisibility\"\n"
+                    ],
+                    [
+                        194,
+                        "        ]\n"
+                    ],
+                    [
+                        195,
+                        "        Resource = [\n"
+                    ],
+                    [
+                        196,
+                        "          aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        197,
+                        "          aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        198,
+                        "        ]\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    178,
+                    202
+                ],
+                "resource": "aws_iam_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-290",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_274",
+                "bc_check_id": "BC_AWS_IAM_78",
+                "check_name": "Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        204,
+                        "resource \"aws_iam_role_policy_attachment\" \"attach_sqs_policy\" {\n"
+                    ],
+                    [
+                        205,
+                        "  role       = aws_iam_role.sqs_access_role.name\n"
+                    ],
+                    [
+                        206,
+                        "  policy_arn = aws_iam_policy.sqs_access_policy.arn\n"
+                    ],
+                    [
+                        207,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    204,
+                    207
+                ],
+                "resource": "aws_iam_role_policy_attachment.attach_sqs_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMManagedAdminPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-274",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_56",
+                "bc_check_id": "BC_AWS_IAM_75",
+                "check_name": "Ensure AWS Managed IAMFullAccess IAM policy is not used.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_iam_role": {
+                            "sqs_access_role": {
+                                "__end_line__": 175,
+                                "__start_line__": 156,
+                                "assume_role_policy": [
+                                    {
+                                        "Version": "2012-10-17",
+                                        "Statement": [
+                                            {
+                                                "Effect": "Allow",
+                                                "Principal": {
+                                                    "Service": [
+                                                        "ec2.amazonaws.com",
+                                                        "ecs-tasks.amazonaws.com",
+                                                        "lambda.amazonaws.com"
+                                                    ]
+                                                },
+                                                "Action": "sts:AssumeRole"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "name": [
+                                    "sqs-access-role"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "dev",
+                                        "ManagedBy": "Terraform"
+                                    }
+                                ],
+                                "__address__": "aws_iam_role.sqs_access_role",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "managed_policy_arn",
+                        "name",
+                        "arn",
+                        "policy_arn",
+                        "managed_policy_arns/*"
+                    ]
+                },
+                "code_block": [
+                    [
+                        156,
+                        "resource \"aws_iam_role\" \"sqs_access_role\" {\n"
+                    ],
+                    [
+                        157,
+                        "  name = \"sqs-access-role\"\n"
+                    ],
+                    [
+                        158,
+                        "\n"
+                    ],
+                    [
+                        159,
+                        "  assume_role_policy = jsonencode({\n"
+                    ],
+                    [
+                        160,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        161,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        162,
+                        "      Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        163,
+                        "      Principal = {\n"
+                    ],
+                    [
+                        164,
+                        "        Service = [\n"
+                    ],
+                    [
+                        165,
+                        "          \"ec2.amazonaws.com\",\n"
+                    ],
+                    [
+                        166,
+                        "          \"ecs-tasks.amazonaws.com\",\n"
+                    ],
+                    [
+                        167,
+                        "          \"lambda.amazonaws.com\"\n"
+                    ],
+                    [
+                        168,
+                        "        ]\n"
+                    ],
+                    [
+                        169,
+                        "      }\n"
+                    ],
+                    [
+                        170,
+                        "      Action = \"sts:AssumeRole\"\n"
+                    ],
+                    [
+                        171,
+                        "    }]\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "\n"
+                    ],
+                    [
+                        174,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        175,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    156,
+                    175
+                ],
+                "resource": "aws_iam_role.sqs_access_role",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-56",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_64",
+                "bc_check_id": "BC_AWS_IAM_76",
+                "check_name": "Ensure KMS key Policy is defined",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_kms_key": {
+                            "sqs": {
+                                "__end_line__": 114,
+                                "__start_line__": 59,
+                                "deletion_window_in_days": [
+                                    30
+                                ],
+                                "description": [
+                                    "KMS key for SQS server\u2011side encryption"
+                                ],
+                                "enable_key_rotation": [
+                                    true
+                                ],
+                                "policy": [
+                                    {
+                                        "Version": "2012-10-17",
+                                        "Id": "key-default-1",
+                                        "Statement": [
+                                            {
+                                                "Sid": "AllowRootAccess",
+                                                "Effect": "Allow",
+                                                "Principal": {
+                                                    "AWS": "arn:aws:iam::data.aws_caller_identity.current.account_id:root"
+                                                },
+                                                "Action": "kms:*",
+                                                "Resource": "*"
+                                            },
+                                            {
+                                                "Sid": "AllowSQSUse",
+                                                "Effect": "Allow",
+                                                "Principal": {
+                                                    "Service": "sqs.amazonaws.com"
+                                                },
+                                                "Action": [
+                                                    "kms:GenerateDataKey",
+                                                    "kms:Decrypt",
+                                                    "kms:Encrypt",
+                                                    "kms:ReEncrypt*",
+                                                    "kms:DescribeKey"
+                                                ],
+                                                "Resource": "*",
+                                                "Condition": {
+                                                    "StringEquals": {
+                                                        "aws:SourceArn": [
+                                                            "aws_sqs_queue.primary_queue.arn",
+                                                            "aws_sqs_queue.dead_letter_queue.arn"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "Sid": "AllowIAMRoleUse",
+                                                "Effect": "Allow",
+                                                "Principal": {
+                                                    "AWS": "aws_iam_role.sqs_access_role.arn"
+                                                },
+                                                "Action": [
+                                                    "kms:GenerateDataKey",
+                                                    "kms:Decrypt",
+                                                    "kms:Encrypt",
+                                                    "kms:ReEncrypt*",
+                                                    "kms:DescribeKey"
+                                                ],
+                                                "Resource": "*"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "dev",
+                                        "ManagedBy": "Terraform"
+                                    }
+                                ],
+                                "__address__": "aws_kms_key.sqs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        59,
+                        "resource \"aws_kms_key\" \"sqs\" {\n"
+                    ],
+                    [
+                        60,
+                        "  description             = \"KMS key for SQS server\u00e2\u20ac\u2018side encryption\"\n"
+                    ],
+                    [
+                        61,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        62,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  # Explicit least\u00e2\u20ac\u2018privilege key policy\n"
+                    ],
+                    [
+                        65,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        66,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        67,
+                        "    Id      = \"key-default-1\"\n"
+                    ],
+                    [
+                        68,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        69,
+                        "      {\n"
+                    ],
+                    [
+                        70,
+                        "        Sid       = \"AllowRootAccess\"\n"
+                    ],
+                    [
+                        71,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        72,
+                        "        Principal = { AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\" }\n"
+                    ],
+                    [
+                        73,
+                        "        Action    = \"kms:*\"\n"
+                    ],
+                    [
+                        74,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        75,
+                        "      },\n"
+                    ],
+                    [
+                        76,
+                        "      {\n"
+                    ],
+                    [
+                        77,
+                        "        Sid       = \"AllowSQSUse\"\n"
+                    ],
+                    [
+                        78,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        79,
+                        "        Principal = { Service = \"sqs.amazonaws.com\" }\n"
+                    ],
+                    [
+                        80,
+                        "        Action    = [\n"
+                    ],
+                    [
+                        81,
+                        "          \"kms:GenerateDataKey\",\n"
+                    ],
+                    [
+                        82,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        83,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        84,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        85,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        86,
+                        "        ]\n"
+                    ],
+                    [
+                        87,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        88,
+                        "        Condition = {\n"
+                    ],
+                    [
+                        89,
+                        "          StringEquals = {\n"
+                    ],
+                    [
+                        90,
+                        "            \"aws:SourceArn\" = [\n"
+                    ],
+                    [
+                        91,
+                        "              aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        92,
+                        "              aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        93,
+                        "            ]\n"
+                    ],
+                    [
+                        94,
+                        "          }\n"
+                    ],
+                    [
+                        95,
+                        "        }\n"
+                    ],
+                    [
+                        96,
+                        "      },\n"
+                    ],
+                    [
+                        97,
+                        "      {\n"
+                    ],
+                    [
+                        98,
+                        "        Sid       = \"AllowIAMRoleUse\"\n"
+                    ],
+                    [
+                        99,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        100,
+                        "        Principal = { AWS = aws_iam_role.sqs_access_role.arn }\n"
+                    ],
+                    [
+                        101,
+                        "        Action    = [\n"
+                    ],
+                    [
+                        102,
+                        "          \"kms:GenerateDataKey\",\n"
+                    ],
+                    [
+                        103,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        104,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        105,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        106,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        107,
+                        "        ]\n"
+                    ],
+                    [
+                        108,
+                        "        Resource  = \"*\"\n"
+                    ],
+                    [
+                        109,
+                        "      }\n"
+                    ],
+                    [
+                        110,
+                        "    ]\n"
+                    ],
+                    [
+                        111,
+                        "  })\n"
+                    ],
+                    [
+                        112,
+                        "\n"
+                    ],
+                    [
+                        113,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    59,
+                    114
+                ],
+                "resource": "aws_kms_key.sqs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-64",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_40",
+                "bc_check_id": "BC_AWS_IAM_73",
+                "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_iam_policy": {
+                            "sqs_access_policy": {
+                                "__end_line__": 202,
+                                "__start_line__": 178,
+                                "description": [
+                                    "Allows send/receive/delete on the primary and dead\u2011letter queues."
+                                ],
+                                "name": [
+                                    "SQSAccessPolicy"
+                                ],
+                                "policy": [
+                                    {
+                                        "Version": "2012-10-17",
+                                        "Statement": [
+                                            {
+                                                "Effect": "Allow",
+                                                "Action": [
+                                                    "sqs:SendMessage",
+                                                    "sqs:ReceiveMessage",
+                                                    "sqs:DeleteMessage",
+                                                    "sqs:GetQueueAttributes",
+                                                    "sqs:GetQueueUrl",
+                                                    "sqs:ChangeMessageVisibility"
+                                                ],
+                                                "Resource": [
+                                                    "aws_sqs_queue.primary_queue.arn",
+                                                    "aws_sqs_queue.dead_letter_queue.arn"
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "__address__": "aws_iam_policy.sqs_access_policy",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "policy/Statement[?(@/Effect == Allow)]/Action[*]",
+                        "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]",
+                        "statement[?(@/effect == Allow)]/actions[*]"
+                    ]
+                },
+                "code_block": [
+                    [
+                        178,
+                        "resource \"aws_iam_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        179,
+                        "  name        = \"SQSAccessPolicy\"\n"
+                    ],
+                    [
+                        180,
+                        "  description = \"Allows send/receive/delete on the primary and dead\u00e2\u20ac\u2018letter queues.\"\n"
+                    ],
+                    [
+                        181,
+                        "\n"
+                    ],
+                    [
+                        182,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        183,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        184,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        185,
+                        "      {\n"
+                    ],
+                    [
+                        186,
+                        "        Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        187,
+                        "        Action   = [\n"
+                    ],
+                    [
+                        188,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        189,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        190,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        191,
+                        "          \"sqs:GetQueueAttributes\",\n"
+                    ],
+                    [
+                        192,
+                        "          \"sqs:GetQueueUrl\",\n"
+                    ],
+                    [
+                        193,
+                        "          \"sqs:ChangeMessageVisibility\"\n"
+                    ],
+                    [
+                        194,
+                        "        ]\n"
+                    ],
+                    [
+                        195,
+                        "        Resource = [\n"
+                    ],
+                    [
+                        196,
+                        "          aws_sqs_queue.primary_queue.arn,\n"
+                    ],
+                    [
+                        197,
+                        "          aws_sqs_queue.dead_letter_queue.arn\n"
+                    ],
+                    [
+                        198,
+                        "        ]\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-120b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-120b13_code.tf",
+                "file_line_range": [
+                    178,
+                    202
+                ],
+                "resource": "aws_iam_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-40",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-120b13_code.tf"
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 8,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

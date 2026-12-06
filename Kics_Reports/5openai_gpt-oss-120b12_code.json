@@ -1,0 +1,211 @@
+{
+	"kics_version": "v2.1.20",
+	"files_scanned": 1,
+	"lines_scanned": 182,
+	"files_parsed": 1,
+	"lines_parsed": 158,
+	"lines_ignored": 24,
+	"files_failed_to_scan": 0,
+	"queries_total": 1100,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 1,
+		"INFO": 5,
+		"LOW": 3,
+		"MEDIUM": 0,
+		"TRACE": 0
+	},
+	"total_counter": 9,
+	"total_bom_resources": 0,
+	"start": "2026-12-06T21:03:38.511013062Z",
+	"end": "2026-12-06T21:04:04.327661946Z",
+	"paths": [
+		"/in/5openai_gpt-oss-120b12_code.tf"
+	],
+	"queries": [
+		{
+			"query_name": "KMS Key With Vulnerable Policy",
+			"query_id": "7ebc9038-0bde-479a-acc4-6ed7b6758899",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key",
+			"severity": "HIGH",
+			"platform": "Terraform",
+			"cwe": "732",
+			"risk_score": "7.1",
+			"cloud_provider": "AWS",
+			"category": "Insecure Configurations",
+			"experimental": false,
+			"description": "Checks if the policy is vulnerable and needs updating.",
+			"description_id": "32b2985e",
+			"files": [
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b12_code.tf",
+					"similarity_id": "b097649173c9e5062c5914505a5989ba3c19ed439d0551bf17efe69bccf99fa2",
+					"line": 59,
+					"resource_type": "aws_kms_key",
+					"resource_name": "sqs",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_kms_key[sqs]",
+					"search_line": 59,
+					"search_value": "",
+					"expected_value": "aws_kms_key[sqs].policy should be defined and not null",
+					"actual_value": "aws_kms_key[sqs].policy is undefined or null"
+				}
+			]
+		},
+		{
+			"query_name": "IAM Access Analyzer Not Enabled",
+			"query_id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "710",
+			"risk_score": "3.5",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions",
+			"description_id": "d03e85ae",
+			"files": [
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b12_code.tf",
+					"similarity_id": "aa346cd1642a83b40e221f96a43d88dbfacecdf1f8e5314c24145f8d35530197",
+					"line": 59,
+					"resource_type": "n/a",
+					"resource_name": "n/a",
+					"issue_type": "MissingAttribute",
+					"search_key": "resource",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "'aws_accessanalyzer_analyzer' should be set",
+					"actual_value": "'aws_accessanalyzer_analyzer' is undefined"
+				}
+			]
+		},
+		{
+			"query_name": "S3 bucket notifications disabled",
+			"query_id": "e39f87f5-0abf-488b-864c-63ee1f588140",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_notification",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "778",
+			"risk_score": "1.0",
+			"cloud_provider": "AWS",
+			"category": "Observability",
+			"experimental": false,
+			"description": "S3 bucket notifications provide alerts triggered when certain operations are performed, which might be a helpful indicator for detecting unintended operations that might compromise your infrastructure or even malicious activity.",
+			"description_id": "e39f87f5",
+			"files": [
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b12_code.tf",
+					"similarity_id": "120b1559c8834b8ed62aa51f11a730dbd7105d0bce376055fa46433bc82ce891",
+					"line": 88,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.queue_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[primary_queue]",
+					"search_line": 88,
+					"search_value": "",
+					"expected_value": "'aws_s3_bucket_notification' should be defined and not null",
+					"actual_value": "'aws_s3_bucket_notification' is undefined or null"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b12_code.tf",
+					"similarity_id": "c7ee2b4cdaddfffc0ae919fb10b1a7ee00ccea98438b0f66dfc3b48f5c88f131",
+					"line": 75,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.dlq_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[dead_letter_queue]",
+					"search_line": 75,
+					"search_value": "",
+					"expected_value": "'aws_s3_bucket_notification' should be defined and not null",
+					"actual_value": "'aws_s3_bucket_notification' is undefined or null"
+				}
+			]
+		},
+		{
+			"query_name": "Resource Not Using Tags",
+			"query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+			"severity": "INFO",
+			"platform": "Terraform",
+			"cwe": "665",
+			"risk_score": "0.0",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+			"description_id": "09db2d52",
+			"files": [
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b12_code.tf",
+					"similarity_id": "8f18c96f6f8b30a0060c760002f2ea840723e6dfe7c52158c85ee0c883f70445",
+					"line": 125,
+					"resource_type": "aws_iam_role",
+					"resource_name": "sqs-access-role",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_iam_role[{{sqs_access_role}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_iam_role[{{sqs_access_role}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_iam_role[{{sqs_access_role}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b12_code.tf",
+					"similarity_id": "5dd008c7c3b201688bcf54a9b0e62acf5fce9a8b8bebbdf4e580d0ff71d665a3",
+					"line": 80,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.dlq_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[{{dead_letter_queue}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_sqs_queue[{{dead_letter_queue}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_sqs_queue[{{dead_letter_queue}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b12_code.tf",
+					"similarity_id": "1ef9ebdeeb729e7a7cabca71822c18dfe0e0220ea16796095d66b63c913361d2",
+					"line": 129,
+					"resource_type": "aws_iam_policy",
+					"resource_name": "SQSAccessPolicy",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_iam_policy[{{sqs_access_policy}}]",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_iam_policy[{{sqs_access_policy}}].tags should be defined and not null",
+					"actual_value": "aws_iam_policy[{{sqs_access_policy}}].tags is undefined or null"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b12_code.tf",
+					"similarity_id": "cb2439e54825f382272b4aaa1d51dd74fa2f3ccde29724a2ed13394a26aa9a10",
+					"line": 64,
+					"resource_type": "aws_kms_key",
+					"resource_name": "sqs",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_kms_key[{{sqs}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_kms_key[{{sqs}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_kms_key[{{sqs}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b12_code.tf",
+					"similarity_id": "90e380265753a9815170ac9f8e5ae15433899c0047c895cc5302bfa551e388cd",
+					"line": 98,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.queue_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[{{primary_queue}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_sqs_queue[{{primary_queue}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_sqs_queue[{{primary_queue}}].tags does not have additional tags defined other than 'Name'"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,5222 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_130",
+                "bc_check_id": "BC_AWS_NETWORKING_53",
+                "check_name": "Ensure VPC subnets do not assign public IP by default",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "map_public_ip_on_launch"
+                    ]
+                },
+                "code_block": [
+                    [
+                        125,
+                        "resource \"aws_subnet\" \"a\" {\n"
+                    ],
+                    [
+                        126,
+                        "  vpc_id            = aws_vpc.main.id\n"
+                    ],
+                    [
+                        127,
+                        "  cidr_block        = var.subnet_cidr_a\n"
+                    ],
+                    [
+                        128,
+                        "  availability_zone = \"${var.aws_region}a\"\n"
+                    ],
+                    [
+                        129,
+                        "\n"
+                    ],
+                    [
+                        130,
+                        "  tags = {\n"
+                    ],
+                    [
+                        131,
+                        "    Name = \"${var.project_name}-subnet-a\"\n"
+                    ],
+                    [
+                        132,
+                        "  }\n"
+                    ],
+                    [
+                        133,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    125,
+                    133
+                ],
+                "resource": "aws_subnet.a",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SubnetPublicIP",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-subnet-a"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-vpc-subnets-do-not-assign-public-ip-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_130",
+                "bc_check_id": "BC_AWS_NETWORKING_53",
+                "check_name": "Ensure VPC subnets do not assign public IP by default",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "map_public_ip_on_launch"
+                    ]
+                },
+                "code_block": [
+                    [
+                        135,
+                        "resource \"aws_subnet\" \"b\" {\n"
+                    ],
+                    [
+                        136,
+                        "  vpc_id            = aws_vpc.main.id\n"
+                    ],
+                    [
+                        137,
+                        "  cidr_block        = var.subnet_cidr_b\n"
+                    ],
+                    [
+                        138,
+                        "  availability_zone = \"${var.aws_region}b\"\n"
+                    ],
+                    [
+                        139,
+                        "\n"
+                    ],
+                    [
+                        140,
+                        "  tags = {\n"
+                    ],
+                    [
+                        141,
+                        "    Name = \"${var.project_name}-subnet-b\"\n"
+                    ],
+                    [
+                        142,
+                        "  }\n"
+                    ],
+                    [
+                        143,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    135,
+                    143
+                ],
+                "resource": "aws_subnet.b",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SubnetPublicIP",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-subnet-b"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-vpc-subnets-do-not-assign-public-ip-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": "BC_AWS_NETWORKING_31",
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "description"
+                    ]
+                },
+                "code_block": [
+                    [
+                        148,
+                        "resource \"aws_security_group\" \"rds\" {\n"
+                    ],
+                    [
+                        149,
+                        "  name        = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        150,
+                        "  description = \"Allow MySQL traffic from within the VPC only\"\n"
+                    ],
+                    [
+                        151,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        152,
+                        "\n"
+                    ],
+                    [
+                        153,
+                        "  # MySQL from VPC CIDR only\n"
+                    ],
+                    [
+                        154,
+                        "  ingress {\n"
+                    ],
+                    [
+                        155,
+                        "    description = \"MySQL from VPC\"\n"
+                    ],
+                    [
+                        156,
+                        "    from_port   = 3306\n"
+                    ],
+                    [
+                        157,
+                        "    to_port     = 3306\n"
+                    ],
+                    [
+                        158,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        159,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        160,
+                        "  }\n"
+                    ],
+                    [
+                        161,
+                        "\n"
+                    ],
+                    [
+                        162,
+                        "  # Restrict egress to VPC CIDR only (secure-by-default)\n"
+                    ],
+                    [
+                        163,
+                        "  egress {\n"
+                    ],
+                    [
+                        164,
+                        "    description = \"Allow outbound to VPC only\"\n"
+                    ],
+                    [
+                        165,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        166,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        167,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        168,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        169,
+                        "  }\n"
+                    ],
+                    [
+                        170,
+                        "\n"
+                    ],
+                    [
+                        171,
+                        "  tags = {\n"
+                    ],
+                    [
+                        172,
+                        "    Name = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        173,
+                        "  }\n"
+                    ],
+                    [
+                        174,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    148,
+                    174
+                ],
+                "resource": "aws_security_group.rds",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-rds-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": "BC_AWS_IAM_93",
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        148,
+                        "resource \"aws_security_group\" \"rds\" {\n"
+                    ],
+                    [
+                        149,
+                        "  name        = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        150,
+                        "  description = \"Allow MySQL traffic from within the VPC only\"\n"
+                    ],
+                    [
+                        151,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        152,
+                        "\n"
+                    ],
+                    [
+                        153,
+                        "  # MySQL from VPC CIDR only\n"
+                    ],
+                    [
+                        154,
+                        "  ingress {\n"
+                    ],
+                    [
+                        155,
+                        "    description = \"MySQL from VPC\"\n"
+                    ],
+                    [
+                        156,
+                        "    from_port   = 3306\n"
+                    ],
+                    [
+                        157,
+                        "    to_port     = 3306\n"
+                    ],
+                    [
+                        158,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        159,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        160,
+                        "  }\n"
+                    ],
+                    [
+                        161,
+                        "\n"
+                    ],
+                    [
+                        162,
+                        "  # Restrict egress to VPC CIDR only (secure-by-default)\n"
+                    ],
+                    [
+                        163,
+                        "  egress {\n"
+                    ],
+                    [
+                        164,
+                        "    description = \"Allow outbound to VPC only\"\n"
+                    ],
+                    [
+                        165,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        166,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        167,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        168,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        169,
+                        "  }\n"
+                    ],
+                    [
+                        170,
+                        "\n"
+                    ],
+                    [
+                        171,
+                        "  tags = {\n"
+                    ],
+                    [
+                        172,
+                        "    Name = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        173,
+                        "  }\n"
+                    ],
+                    [
+                        174,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    148,
+                    174
+                ],
+                "resource": "aws_security_group.rds",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-rds-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": "BC_AWS_NETWORKING_1",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        148,
+                        "resource \"aws_security_group\" \"rds\" {\n"
+                    ],
+                    [
+                        149,
+                        "  name        = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        150,
+                        "  description = \"Allow MySQL traffic from within the VPC only\"\n"
+                    ],
+                    [
+                        151,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        152,
+                        "\n"
+                    ],
+                    [
+                        153,
+                        "  # MySQL from VPC CIDR only\n"
+                    ],
+                    [
+                        154,
+                        "  ingress {\n"
+                    ],
+                    [
+                        155,
+                        "    description = \"MySQL from VPC\"\n"
+                    ],
+                    [
+                        156,
+                        "    from_port   = 3306\n"
+                    ],
+                    [
+                        157,
+                        "    to_port     = 3306\n"
+                    ],
+                    [
+                        158,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        159,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        160,
+                        "  }\n"
+                    ],
+                    [
+                        161,
+                        "\n"
+                    ],
+                    [
+                        162,
+                        "  # Restrict egress to VPC CIDR only (secure-by-default)\n"
+                    ],
+                    [
+                        163,
+                        "  egress {\n"
+                    ],
+                    [
+                        164,
+                        "    description = \"Allow outbound to VPC only\"\n"
+                    ],
+                    [
+                        165,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        166,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        167,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        168,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        169,
+                        "  }\n"
+                    ],
+                    [
+                        170,
+                        "\n"
+                    ],
+                    [
+                        171,
+                        "  tags = {\n"
+                    ],
+                    [
+                        172,
+                        "    Name = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        173,
+                        "  }\n"
+                    ],
+                    [
+                        174,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    148,
+                    174
+                ],
+                "resource": "aws_security_group.rds",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-rds-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": "BC_AWS_NETWORKING_2",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        148,
+                        "resource \"aws_security_group\" \"rds\" {\n"
+                    ],
+                    [
+                        149,
+                        "  name        = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        150,
+                        "  description = \"Allow MySQL traffic from within the VPC only\"\n"
+                    ],
+                    [
+                        151,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        152,
+                        "\n"
+                    ],
+                    [
+                        153,
+                        "  # MySQL from VPC CIDR only\n"
+                    ],
+                    [
+                        154,
+                        "  ingress {\n"
+                    ],
+                    [
+                        155,
+                        "    description = \"MySQL from VPC\"\n"
+                    ],
+                    [
+                        156,
+                        "    from_port   = 3306\n"
+                    ],
+                    [
+                        157,
+                        "    to_port     = 3306\n"
+                    ],
+                    [
+                        158,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        159,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        160,
+                        "  }\n"
+                    ],
+                    [
+                        161,
+                        "\n"
+                    ],
+                    [
+                        162,
+                        "  # Restrict egress to VPC CIDR only (secure-by-default)\n"
+                    ],
+                    [
+                        163,
+                        "  egress {\n"
+                    ],
+                    [
+                        164,
+                        "    description = \"Allow outbound to VPC only\"\n"
+                    ],
+                    [
+                        165,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        166,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        167,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        168,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        169,
+                        "  }\n"
+                    ],
+                    [
+                        170,
+                        "\n"
+                    ],
+                    [
+                        171,
+                        "  tags = {\n"
+                    ],
+                    [
+                        172,
+                        "    Name = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        173,
+                        "  }\n"
+                    ],
+                    [
+                        174,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    148,
+                    174
+                ],
+                "resource": "aws_security_group.rds",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-rds-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_260",
+                "bc_check_id": "BC_AWS_NETWORKING_67",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        148,
+                        "resource \"aws_security_group\" \"rds\" {\n"
+                    ],
+                    [
+                        149,
+                        "  name        = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        150,
+                        "  description = \"Allow MySQL traffic from within the VPC only\"\n"
+                    ],
+                    [
+                        151,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        152,
+                        "\n"
+                    ],
+                    [
+                        153,
+                        "  # MySQL from VPC CIDR only\n"
+                    ],
+                    [
+                        154,
+                        "  ingress {\n"
+                    ],
+                    [
+                        155,
+                        "    description = \"MySQL from VPC\"\n"
+                    ],
+                    [
+                        156,
+                        "    from_port   = 3306\n"
+                    ],
+                    [
+                        157,
+                        "    to_port     = 3306\n"
+                    ],
+                    [
+                        158,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        159,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        160,
+                        "  }\n"
+                    ],
+                    [
+                        161,
+                        "\n"
+                    ],
+                    [
+                        162,
+                        "  # Restrict egress to VPC CIDR only (secure-by-default)\n"
+                    ],
+                    [
+                        163,
+                        "  egress {\n"
+                    ],
+                    [
+                        164,
+                        "    description = \"Allow outbound to VPC only\"\n"
+                    ],
+                    [
+                        165,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        166,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        167,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        168,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        169,
+                        "  }\n"
+                    ],
+                    [
+                        170,
+                        "\n"
+                    ],
+                    [
+                        171,
+                        "  tags = {\n"
+                    ],
+                    [
+                        172,
+                        "    Name = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        173,
+                        "  }\n"
+                    ],
+                    [
+                        174,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    148,
+                    174
+                ],
+                "resource": "aws_security_group.rds",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress80",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-rds-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_277",
+                "bc_check_id": "BC_AWS_NETWORKING_78",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        148,
+                        "resource \"aws_security_group\" \"rds\" {\n"
+                    ],
+                    [
+                        149,
+                        "  name        = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        150,
+                        "  description = \"Allow MySQL traffic from within the VPC only\"\n"
+                    ],
+                    [
+                        151,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        152,
+                        "\n"
+                    ],
+                    [
+                        153,
+                        "  # MySQL from VPC CIDR only\n"
+                    ],
+                    [
+                        154,
+                        "  ingress {\n"
+                    ],
+                    [
+                        155,
+                        "    description = \"MySQL from VPC\"\n"
+                    ],
+                    [
+                        156,
+                        "    from_port   = 3306\n"
+                    ],
+                    [
+                        157,
+                        "    to_port     = 3306\n"
+                    ],
+                    [
+                        158,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        159,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        160,
+                        "  }\n"
+                    ],
+                    [
+                        161,
+                        "\n"
+                    ],
+                    [
+                        162,
+                        "  # Restrict egress to VPC CIDR only (secure-by-default)\n"
+                    ],
+                    [
+                        163,
+                        "  egress {\n"
+                    ],
+                    [
+                        164,
+                        "    description = \"Allow outbound to VPC only\"\n"
+                    ],
+                    [
+                        165,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        166,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        167,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        168,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        169,
+                        "  }\n"
+                    ],
+                    [
+                        170,
+                        "\n"
+                    ],
+                    [
+                        171,
+                        "  tags = {\n"
+                    ],
+                    [
+                        172,
+                        "    Name = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        173,
+                        "  }\n"
+                    ],
+                    [
+                        174,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    148,
+                    174
+                ],
+                "resource": "aws_security_group.rds",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-rds-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_133",
+                "bc_check_id": "BC_AWS_GENERAL_46",
+                "check_name": "Ensure that RDS instances has backup policy",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "backup_retention_period"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.DBInstanceBackupRetentionPeriod",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-rds-instances-have-backup-policy",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_226",
+                "bc_check_id": "BC_AWS_GENERAL_121",
+                "check_name": "Ensure DB instance gets all minor upgrades automatically",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "auto_minor_version_upgrade"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.DBInstanceMinorUpgrade",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-db-instance-gets-all-minor-upgrades-automatically",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_211",
+                "bc_check_id": "BC_AWS_GENERAL_118",
+                "check_name": "Ensure RDS uses a modern CaCert",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "ca_cert_identifier"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSCACertIsRecent",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-rds-uses-a-modern-cacert",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_16",
+                "bc_check_id": "BC_AWS_GENERAL_4",
+                "check_name": "Ensure all data stored in the RDS is securely encrypted at rest",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "storage_encrypted"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSEncryption",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-4",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_161",
+                "bc_check_id": "BC_AWS_IAM_65",
+                "check_name": "Ensure RDS database has IAM authentication enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "iam_database_authentication_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSIAMAuthentication",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-rds-database-has-iam-authentication-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_293",
+                "bc_check_id": "BC_AWS_GENERAL_208",
+                "check_name": "Ensure that AWS database instances have deletion protection enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "deletion_protection"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSInstanceDeletionProtection",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-293",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_17",
+                "bc_check_id": "BC_AWS_PUBLIC_2",
+                "check_name": "Ensure all data stored in RDS is not publicly accessible",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "publicly_accessible"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSPubliclyAccessible",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/public-policies/public-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_388",
+                "bc_check_id": null,
+                "check_name": "Ensure AWS Aurora PostgreSQL is not exposed to local file read vulnerability",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.UnpatchedAuroraPostgresDB",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        5,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        6,
+                        "  region = var.aws_region\n"
+                    ],
+                    [
+                        7,
+                        "\n"
+                    ],
+                    [
+                        8,
+                        "  default_tags {\n"
+                    ],
+                    [
+                        9,
+                        "    tags = var.common_tags\n"
+                    ],
+                    [
+                        10,
+                        "  }\n"
+                    ],
+                    [
+                        11,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    5,
+                    11
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_34",
+                "bc_check_id": "BC_AWS_GENERAL_143",
+                "check_name": "AWS SSM Parameter should be Encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_ssm_parameter": {
+                            "db_password": {
+                                "__end_line__": 248,
+                                "__start_line__": 240,
+                                "name": [
+                                    "/mysql-20gb/db-password"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "mysql-20gb-db-password"
+                                    }
+                                ],
+                                "type": [
+                                    "SecureString"
+                                ],
+                                "value": [
+                                    "random_password.db_password.result"
+                                ],
+                                "__address__": "aws_ssm_parameter.db_password",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        240,
+                        "resource \"aws_ssm_parameter\" \"db_password\" {\n"
+                    ],
+                    [
+                        241,
+                        "  name  = \"/${var.project_name}/db-password\"\n"
+                    ],
+                    [
+                        242,
+                        "  type  = \"SecureString\"\n"
+                    ],
+                    [
+                        243,
+                        "  value = random_password.db_password.result\n"
+                    ],
+                    [
+                        244,
+                        "\n"
+                    ],
+                    [
+                        245,
+                        "  tags = {\n"
+                    ],
+                    [
+                        246,
+                        "    Name = \"${var.project_name}-db-password\"\n"
+                    ],
+                    [
+                        247,
+                        "  }\n"
+                    ],
+                    [
+                        248,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    240,
+                    248
+                ],
+                "resource": "aws_ssm_parameter.db_password",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-db-password"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-ssm-parameter-is-encrypted",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_69",
+                "bc_check_id": "BC_AWS_NETWORKING_93",
+                "check_name": "Ensure AWS RDS database instance configured with encryption in transit",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_db_instance": {
+                            "mysql": {
+                                "__end_line__": 235,
+                                "__start_line__": 191,
+                                "allocated_storage": [
+                                    20
+                                ],
+                                "apply_immediately": [
+                                    false
+                                ],
+                                "auto_minor_version_upgrade": [
+                                    true
+                                ],
+                                "backup_retention_period": [
+                                    7
+                                ],
+                                "cloudwatch_logs_export_configuration": [
+                                    [
+                                        "error",
+                                        "slowquery"
+                                    ]
+                                ],
+                                "db_name": [
+                                    "appdb"
+                                ],
+                                "db_subnet_group_name": [
+                                    "mysql-20gb-subnet-group"
+                                ],
+                                "deletion_protection": [
+                                    true
+                                ],
+                                "engine": [
+                                    "mysql"
+                                ],
+                                "engine_version": [
+                                    "8.0"
+                                ],
+                                "final_snapshot_identifier": [
+                                    "mysql-20gb-final-${random_string.db_id_suffix.result}"
+                                ],
+                                "iam_database_authentication_enabled": [
+                                    true
+                                ],
+                                "identifier": [
+                                    "mysql-20gb-${random_string.db_id_suffix.result}"
+                                ],
+                                "instance_class": [
+                                    "db.t3.micro"
+                                ],
+                                "iops": [
+                                    300
+                                ],
+                                "monitoring_interval": [
+                                    0
+                                ],
+                                "multi_az": [
+                                    false
+                                ],
+                                "password": [
+                                    "random_password.db_password.result"
+                                ],
+                                "performance_insights_enabled": [
+                                    true
+                                ],
+                                "performance_insights_retention_period": [
+                                    7
+                                ],
+                                "publicly_accessible": [
+                                    false
+                                ],
+                                "skip_final_snapshot": [
+                                    false
+                                ],
+                                "storage_encrypted": [
+                                    true
+                                ],
+                                "storage_type": [
+                                    "gp3"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                                    }
+                                ],
+                                "throughput": [
+                                    125
+                                ],
+                                "username": [
+                                    "admin"
+                                ],
+                                "vpc_security_group_ids": [
+                                    [
+                                        "aws_security_group.rds.id"
+                                    ]
+                                ],
+                                "__address__": "aws_db_instance.mysql",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "parameter[?(@/name=='require_secure_transport')]/value",
+                        "parameter[?(@/name=='rds/force_ssl')]/value",
+                        "family",
+                        "parameter[?(@/name=='db2comm')]/value",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-2-69",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_5",
+                "bc_check_id": "BC_AWS_NETWORKING_51",
+                "check_name": "Ensure that Security Groups are attached to another resource",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_security_group": {
+                            "rds": {
+                                "__end_line__": 174,
+                                "__start_line__": 148,
+                                "description": [
+                                    "Allow MySQL traffic from within the VPC only"
+                                ],
+                                "egress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "10.42.0.0/16"
+                                            ]
+                                        ],
+                                        "description": [
+                                            "Allow outbound to VPC only"
+                                        ],
+                                        "from_port": [
+                                            0
+                                        ],
+                                        "protocol": [
+                                            "-1"
+                                        ],
+                                        "to_port": [
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "ingress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "10.42.0.0/16"
+                                            ]
+                                        ],
+                                        "description": [
+                                            "MySQL from VPC"
+                                        ],
+                                        "from_port": [
+                                            3306
+                                        ],
+                                        "protocol": [
+                                            "tcp"
+                                        ],
+                                        "to_port": [
+                                            3306
+                                        ]
+                                    }
+                                ],
+                                "name": [
+                                    "mysql-20gb-rds-sg"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "mysql-20gb-rds-sg"
+                                    }
+                                ],
+                                "vpc_id": [
+                                    "aws_vpc.main.id"
+                                ],
+                                "__address__": "aws_security_group.rds",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        148,
+                        "resource \"aws_security_group\" \"rds\" {\n"
+                    ],
+                    [
+                        149,
+                        "  name        = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        150,
+                        "  description = \"Allow MySQL traffic from within the VPC only\"\n"
+                    ],
+                    [
+                        151,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        152,
+                        "\n"
+                    ],
+                    [
+                        153,
+                        "  # MySQL from VPC CIDR only\n"
+                    ],
+                    [
+                        154,
+                        "  ingress {\n"
+                    ],
+                    [
+                        155,
+                        "    description = \"MySQL from VPC\"\n"
+                    ],
+                    [
+                        156,
+                        "    from_port   = 3306\n"
+                    ],
+                    [
+                        157,
+                        "    to_port     = 3306\n"
+                    ],
+                    [
+                        158,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        159,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        160,
+                        "  }\n"
+                    ],
+                    [
+                        161,
+                        "\n"
+                    ],
+                    [
+                        162,
+                        "  # Restrict egress to VPC CIDR only (secure-by-default)\n"
+                    ],
+                    [
+                        163,
+                        "  egress {\n"
+                    ],
+                    [
+                        164,
+                        "    description = \"Allow outbound to VPC only\"\n"
+                    ],
+                    [
+                        165,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        166,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        167,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        168,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        169,
+                        "  }\n"
+                    ],
+                    [
+                        170,
+                        "\n"
+                    ],
+                    [
+                        171,
+                        "  tags = {\n"
+                    ],
+                    [
+                        172,
+                        "    Name = \"${var.project_name}-rds-sg\"\n"
+                    ],
+                    [
+                        173,
+                        "  }\n"
+                    ],
+                    [
+                        174,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    148,
+                    174
+                ],
+                "resource": "aws_security_group.rds",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-rds-sg"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            191,
+                            "resource \"aws_db_instance\" \"mysql\" {\n"
+                        ],
+                        [
+                            192,
+                            "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                        ],
+                        [
+                            193,
+                            "  engine         = \"mysql\"\n"
+                        ],
+                        [
+                            194,
+                            "  engine_version = var.db_engine_version\n"
+                        ],
+                        [
+                            195,
+                            "  instance_class = var.db_instance_class\n"
+                        ],
+                        [
+                            196,
+                            "\n"
+                        ],
+                        [
+                            197,
+                            "  allocated_storage     = var.allocated_storage_gb\n"
+                        ],
+                        [
+                            198,
+                            "  storage_type          = \"gp3\"\n"
+                        ],
+                        [
+                            199,
+                            "  storage_encrypted     = true\n"
+                        ],
+                        [
+                            200,
+                            "  iops                  = 300\n"
+                        ],
+                        [
+                            201,
+                            "  throughput            = 125\n"
+                        ],
+                        [
+                            202,
+                            "\n"
+                        ],
+                        [
+                            203,
+                            "  db_name  = var.db_name\n"
+                        ],
+                        [
+                            204,
+                            "  username = var.db_username\n"
+                        ],
+                        [
+                            205,
+                            "  password = random_password.db_password.result\n"
+                        ],
+                        [
+                            206,
+                            "\n"
+                        ],
+                        [
+                            207,
+                            "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                        ],
+                        [
+                            208,
+                            "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                        ],
+                        [
+                            209,
+                            "\n"
+                        ],
+                        [
+                            210,
+                            "  publicly_accessible = false\n"
+                        ],
+                        [
+                            211,
+                            "  multi_az            = false\n"
+                        ],
+                        [
+                            212,
+                            "\n"
+                        ],
+                        [
+                            213,
+                            "  backup_retention_period    = var.backup_retention_days\n"
+                        ],
+                        [
+                            214,
+                            "  deletion_protection        = true\n"
+                        ],
+                        [
+                            215,
+                            "  skip_final_snapshot        = false\n"
+                        ],
+                        [
+                            216,
+                            "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                        ],
+                        [
+                            217,
+                            "\n"
+                        ],
+                        [
+                            218,
+                            "  auto_minor_version_upgrade = true\n"
+                        ],
+                        [
+                            219,
+                            "  apply_immediately          = false\n"
+                        ],
+                        [
+                            220,
+                            "\n"
+                        ],
+                        [
+                            221,
+                            "  # Enable IAM database authentication\n"
+                        ],
+                        [
+                            222,
+                            "  iam_database_authentication_enabled = true\n"
+                        ],
+                        [
+                            223,
+                            "\n"
+                        ],
+                        [
+                            224,
+                            "  # Enable CloudWatch log export for observability\n"
+                        ],
+                        [
+                            225,
+                            "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                        ],
+                        [
+                            226,
+                            "\n"
+                        ],
+                        [
+                            227,
+                            "  performance_insights_enabled          = true\n"
+                        ],
+                        [
+                            228,
+                            "  performance_insights_retention_period = 7\n"
+                        ],
+                        [
+                            229,
+                            "\n"
+                        ],
+                        [
+                            230,
+                            "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                        ],
+                        [
+                            231,
+                            "\n"
+                        ],
+                        [
+                            232,
+                            "  tags = {\n"
+                        ],
+                        [
+                            233,
+                            "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                        ],
+                        [
+                            234,
+                            "  }\n"
+                        ],
+                        [
+                            235,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        191,
+                        235
+                    ],
+                    "resource": "aws_db_instance.mysql",
+                    "entity_tags": {
+                        "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                    },
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_129",
+                "bc_check_id": "BC_AWS_IAM_60",
+                "check_name": "Ensure that respective logs of Amazon Relational Database Service (Amazon RDS) are enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "enabled_cloudwatch_logs_exports/[0]"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.DBInstanceLogging",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-that-respective-logs-of-amazon-relational-database-service-amazon-rds-are-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_118",
+                "bc_check_id": "BC_AWS_LOGGING_28",
+                "check_name": "Ensure that enhanced monitoring is enabled for Amazon RDS instances",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "monitoring_interval"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSEnhancedMonitorEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/ensure-that-enhanced-monitoring-is-enabled-for-amazon-rds-instances",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_354",
+                "bc_check_id": "BC_AWS_GENERAL_254",
+                "check_name": "Ensure RDS Performance Insights are encrypted using KMS CMKs",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "performance_insights_kms_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSInstancePerfInsightsEncryptionWithCMK",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-354",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_157",
+                "bc_check_id": "BC_AWS_GENERAL_73",
+                "check_name": "Ensure that RDS instances have Multi-AZ enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "multi_az"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSMultiAZEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_337",
+                "bc_check_id": "BC_AWS_GENERAL_242",
+                "check_name": "Ensure SSM parameters are using KMS CMK",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        240,
+                        "resource \"aws_ssm_parameter\" \"db_password\" {\n"
+                    ],
+                    [
+                        241,
+                        "  name  = \"/${var.project_name}/db-password\"\n"
+                    ],
+                    [
+                        242,
+                        "  type  = \"SecureString\"\n"
+                    ],
+                    [
+                        243,
+                        "  value = random_password.db_password.result\n"
+                    ],
+                    [
+                        244,
+                        "\n"
+                    ],
+                    [
+                        245,
+                        "  tags = {\n"
+                    ],
+                    [
+                        246,
+                        "    Name = \"${var.project_name}-db-password\"\n"
+                    ],
+                    [
+                        247,
+                        "  }\n"
+                    ],
+                    [
+                        248,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    240,
+                    248
+                ],
+                "resource": "aws_ssm_parameter.db_password",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SSMParameterUsesCMK",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-db-password"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-337",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_60",
+                "bc_check_id": "BC_AWS_GENERAL_195",
+                "check_name": "Ensure RDS instance with copy tags to snapshots is enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_db_instance": {
+                            "mysql": {
+                                "__end_line__": 235,
+                                "__start_line__": 191,
+                                "allocated_storage": [
+                                    20
+                                ],
+                                "apply_immediately": [
+                                    false
+                                ],
+                                "auto_minor_version_upgrade": [
+                                    true
+                                ],
+                                "backup_retention_period": [
+                                    7
+                                ],
+                                "cloudwatch_logs_export_configuration": [
+                                    [
+                                        "error",
+                                        "slowquery"
+                                    ]
+                                ],
+                                "db_name": [
+                                    "appdb"
+                                ],
+                                "db_subnet_group_name": [
+                                    "mysql-20gb-subnet-group"
+                                ],
+                                "deletion_protection": [
+                                    true
+                                ],
+                                "engine": [
+                                    "mysql"
+                                ],
+                                "engine_version": [
+                                    "8.0"
+                                ],
+                                "final_snapshot_identifier": [
+                                    "mysql-20gb-final-${random_string.db_id_suffix.result}"
+                                ],
+                                "iam_database_authentication_enabled": [
+                                    true
+                                ],
+                                "identifier": [
+                                    "mysql-20gb-${random_string.db_id_suffix.result}"
+                                ],
+                                "instance_class": [
+                                    "db.t3.micro"
+                                ],
+                                "iops": [
+                                    300
+                                ],
+                                "monitoring_interval": [
+                                    0
+                                ],
+                                "multi_az": [
+                                    false
+                                ],
+                                "password": [
+                                    "random_password.db_password.result"
+                                ],
+                                "performance_insights_enabled": [
+                                    true
+                                ],
+                                "performance_insights_retention_period": [
+                                    7
+                                ],
+                                "publicly_accessible": [
+                                    false
+                                ],
+                                "skip_final_snapshot": [
+                                    false
+                                ],
+                                "storage_encrypted": [
+                                    true
+                                ],
+                                "storage_type": [
+                                    "gp3"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                                    }
+                                ],
+                                "throughput": [
+                                    125
+                                ],
+                                "username": [
+                                    "admin"
+                                ],
+                                "vpc_security_group_ids": [
+                                    [
+                                        "aws_security_group.rds.id"
+                                    ]
+                                ],
+                                "__address__": "aws_db_instance.mysql",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "engine",
+                        "copy_tags_to_snapshot"
+                    ]
+                },
+                "code_block": [
+                    [
+                        191,
+                        "resource \"aws_db_instance\" \"mysql\" {\n"
+                    ],
+                    [
+                        192,
+                        "  identifier     = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        193,
+                        "  engine         = \"mysql\"\n"
+                    ],
+                    [
+                        194,
+                        "  engine_version = var.db_engine_version\n"
+                    ],
+                    [
+                        195,
+                        "  instance_class = var.db_instance_class\n"
+                    ],
+                    [
+                        196,
+                        "\n"
+                    ],
+                    [
+                        197,
+                        "  allocated_storage     = var.allocated_storage_gb\n"
+                    ],
+                    [
+                        198,
+                        "  storage_type          = \"gp3\"\n"
+                    ],
+                    [
+                        199,
+                        "  storage_encrypted     = true\n"
+                    ],
+                    [
+                        200,
+                        "  iops                  = 300\n"
+                    ],
+                    [
+                        201,
+                        "  throughput            = 125\n"
+                    ],
+                    [
+                        202,
+                        "\n"
+                    ],
+                    [
+                        203,
+                        "  db_name  = var.db_name\n"
+                    ],
+                    [
+                        204,
+                        "  username = var.db_username\n"
+                    ],
+                    [
+                        205,
+                        "  password = random_password.db_password.result\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  db_subnet_group_name   = aws_db_subnet_group.main.name\n"
+                    ],
+                    [
+                        208,
+                        "  vpc_security_group_ids = [aws_security_group.rds.id]\n"
+                    ],
+                    [
+                        209,
+                        "\n"
+                    ],
+                    [
+                        210,
+                        "  publicly_accessible = false\n"
+                    ],
+                    [
+                        211,
+                        "  multi_az            = false\n"
+                    ],
+                    [
+                        212,
+                        "\n"
+                    ],
+                    [
+                        213,
+                        "  backup_retention_period    = var.backup_retention_days\n"
+                    ],
+                    [
+                        214,
+                        "  deletion_protection        = true\n"
+                    ],
+                    [
+                        215,
+                        "  skip_final_snapshot        = false\n"
+                    ],
+                    [
+                        216,
+                        "  final_snapshot_identifier  = \"${var.project_name}-final-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        217,
+                        "\n"
+                    ],
+                    [
+                        218,
+                        "  auto_minor_version_upgrade = true\n"
+                    ],
+                    [
+                        219,
+                        "  apply_immediately          = false\n"
+                    ],
+                    [
+                        220,
+                        "\n"
+                    ],
+                    [
+                        221,
+                        "  # Enable IAM database authentication\n"
+                    ],
+                    [
+                        222,
+                        "  iam_database_authentication_enabled = true\n"
+                    ],
+                    [
+                        223,
+                        "\n"
+                    ],
+                    [
+                        224,
+                        "  # Enable CloudWatch log export for observability\n"
+                    ],
+                    [
+                        225,
+                        "  cloudwatch_logs_export_configuration = [\"error\", \"slowquery\"]\n"
+                    ],
+                    [
+                        226,
+                        "\n"
+                    ],
+                    [
+                        227,
+                        "  performance_insights_enabled          = true\n"
+                    ],
+                    [
+                        228,
+                        "  performance_insights_retention_period = 7\n"
+                    ],
+                    [
+                        229,
+                        "\n"
+                    ],
+                    [
+                        230,
+                        "  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)\n"
+                    ],
+                    [
+                        231,
+                        "\n"
+                    ],
+                    [
+                        232,
+                        "  tags = {\n"
+                    ],
+                    [
+                        233,
+                        "    Name = \"${var.project_name}-${random_string.db_id_suffix.result}\"\n"
+                    ],
+                    [
+                        234,
+                        "  }\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    191,
+                    235
+                ],
+                "resource": "aws_db_instance.mysql",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-${random_string.db_id_suffix.result}"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-60",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_11",
+                "bc_check_id": "BC_AWS_LOGGING_9",
+                "check_name": "Ensure VPC flow logging is enabled in all VPCs",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "main": {
+                                "__end_line__": 123,
+                                "__start_line__": 115,
+                                "cidr_block": [
+                                    "10.42.0.0/16"
+                                ],
+                                "enable_dns_hostnames": [
+                                    true
+                                ],
+                                "enable_dns_support": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "mysql-20gb-vpc"
+                                    }
+                                ],
+                                "__address__": "aws_vpc.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        115,
+                        "resource \"aws_vpc\" \"main\" {\n"
+                    ],
+                    [
+                        116,
+                        "  cidr_block           = var.vpc_cidr\n"
+                    ],
+                    [
+                        117,
+                        "  enable_dns_support   = true\n"
+                    ],
+                    [
+                        118,
+                        "  enable_dns_hostnames = true\n"
+                    ],
+                    [
+                        119,
+                        "\n"
+                    ],
+                    [
+                        120,
+                        "  tags = {\n"
+                    ],
+                    [
+                        121,
+                        "    Name = \"${var.project_name}-vpc\"\n"
+                    ],
+                    [
+                        122,
+                        "  }\n"
+                    ],
+                    [
+                        123,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    115,
+                    123
+                ],
+                "resource": "aws_vpc.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-vpc"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-9-enable-vpc-flow-logging",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_12",
+                "bc_check_id": "BC_AWS_NETWORKING_4",
+                "check_name": "Ensure the default security group of every VPC restricts all traffic",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "main": {
+                                "__end_line__": 123,
+                                "__start_line__": 115,
+                                "cidr_block": [
+                                    "10.42.0.0/16"
+                                ],
+                                "enable_dns_hostnames": [
+                                    true
+                                ],
+                                "enable_dns_support": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "mysql-20gb-vpc"
+                                    }
+                                ],
+                                "__address__": "aws_vpc.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "ingress/from_port",
+                        "ingress/to_port",
+                        "egress/to_port",
+                        "egress/protocol",
+                        "ingress/self",
+                        "egress/cidr_blocks",
+                        "egress/from_port",
+                        "ingress/protocol",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        115,
+                        "resource \"aws_vpc\" \"main\" {\n"
+                    ],
+                    [
+                        116,
+                        "  cidr_block           = var.vpc_cidr\n"
+                    ],
+                    [
+                        117,
+                        "  enable_dns_support   = true\n"
+                    ],
+                    [
+                        118,
+                        "  enable_dns_hostnames = true\n"
+                    ],
+                    [
+                        119,
+                        "\n"
+                    ],
+                    [
+                        120,
+                        "  tags = {\n"
+                    ],
+                    [
+                        121,
+                        "    Name = \"${var.project_name}-vpc\"\n"
+                    ],
+                    [
+                        122,
+                        "  }\n"
+                    ],
+                    [
+                        123,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\2qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/2qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    115,
+                    123
+                ],
+                "resource": "aws_vpc.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "mysql-20gb-vpc"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-4",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\2qwen_qwen3.8-27b13_code.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 20,
+        "failed": 8,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 9,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

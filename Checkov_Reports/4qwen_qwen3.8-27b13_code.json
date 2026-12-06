@@ -1,0 +1,4326 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_227",
+                "bc_check_id": "BC_AWS_GENERAL_122",
+                "check_name": "Ensure KMS key is enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "is_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        65,
+                        "resource \"aws_kms_key\" \"s3\" {\n"
+                    ],
+                    [
+                        66,
+                        "  description             = \"KMS key for S3 bucket encryption (SSE-KMS)\"\n"
+                    ],
+                    [
+                        67,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        68,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        69,
+                        "\n"
+                    ],
+                    [
+                        70,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        71,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        72,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        73,
+                        "      {\n"
+                    ],
+                    [
+                        74,
+                        "        Sid    = \"EnableRootAccountManagement\"\n"
+                    ],
+                    [
+                        75,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        76,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        77,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        78,
+                        "        }\n"
+                    ],
+                    [
+                        79,
+                        "        Action   = \"kms:*\"\n"
+                    ],
+                    [
+                        80,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        81,
+                        "      },\n"
+                    ],
+                    [
+                        82,
+                        "      {\n"
+                    ],
+                    [
+                        83,
+                        "        Sid    = \"AllowS3ServiceToUseKey\"\n"
+                    ],
+                    [
+                        84,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        85,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        86,
+                        "          Service = \"s3.amazonaws.com\"\n"
+                    ],
+                    [
+                        87,
+                        "        }\n"
+                    ],
+                    [
+                        88,
+                        "        Action = [\n"
+                    ],
+                    [
+                        89,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        90,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        91,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        92,
+                        "          \"kms:GenerateDataKey*\",\n"
+                    ],
+                    [
+                        93,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        94,
+                        "        ]\n"
+                    ],
+                    [
+                        95,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        96,
+                        "      }\n"
+                    ],
+                    [
+                        97,
+                        "    ]\n"
+                    ],
+                    [
+                        98,
+                        "  })\n"
+                    ],
+                    [
+                        99,
+                        "\n"
+                    ],
+                    [
+                        100,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        101,
+                        "    Name = \"s3-encryption-key\"\n"
+                    ],
+                    [
+                        102,
+                        "  })\n"
+                    ],
+                    [
+                        103,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    65,
+                    103
+                ],
+                "resource": "aws_kms_key.s3",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSKeyIsEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "s3-encryption-key"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-key-management-service-kms-key-is-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_33",
+                "bc_check_id": "BC_AWS_IAM_63",
+                "check_name": "Ensure KMS key policy does not contain wildcard (*) principal",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy/[0]/Statement"
+                    ]
+                },
+                "code_block": [
+                    [
+                        65,
+                        "resource \"aws_kms_key\" \"s3\" {\n"
+                    ],
+                    [
+                        66,
+                        "  description             = \"KMS key for S3 bucket encryption (SSE-KMS)\"\n"
+                    ],
+                    [
+                        67,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        68,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        69,
+                        "\n"
+                    ],
+                    [
+                        70,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        71,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        72,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        73,
+                        "      {\n"
+                    ],
+                    [
+                        74,
+                        "        Sid    = \"EnableRootAccountManagement\"\n"
+                    ],
+                    [
+                        75,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        76,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        77,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        78,
+                        "        }\n"
+                    ],
+                    [
+                        79,
+                        "        Action   = \"kms:*\"\n"
+                    ],
+                    [
+                        80,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        81,
+                        "      },\n"
+                    ],
+                    [
+                        82,
+                        "      {\n"
+                    ],
+                    [
+                        83,
+                        "        Sid    = \"AllowS3ServiceToUseKey\"\n"
+                    ],
+                    [
+                        84,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        85,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        86,
+                        "          Service = \"s3.amazonaws.com\"\n"
+                    ],
+                    [
+                        87,
+                        "        }\n"
+                    ],
+                    [
+                        88,
+                        "        Action = [\n"
+                    ],
+                    [
+                        89,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        90,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        91,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        92,
+                        "          \"kms:GenerateDataKey*\",\n"
+                    ],
+                    [
+                        93,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        94,
+                        "        ]\n"
+                    ],
+                    [
+                        95,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        96,
+                        "      }\n"
+                    ],
+                    [
+                        97,
+                        "    ]\n"
+                    ],
+                    [
+                        98,
+                        "  })\n"
+                    ],
+                    [
+                        99,
+                        "\n"
+                    ],
+                    [
+                        100,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        101,
+                        "    Name = \"s3-encryption-key\"\n"
+                    ],
+                    [
+                        102,
+                        "  })\n"
+                    ],
+                    [
+                        103,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    65,
+                    103
+                ],
+                "resource": "aws_kms_key.s3",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSKeyWildcardPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "s3-encryption-key"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-kms-key-policy-does-not-contain-wildcard-principal",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_7",
+                "bc_check_id": "BC_AWS_LOGGING_8",
+                "check_name": "Ensure rotation for customer created CMKs is enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "enable_key_rotation"
+                    ]
+                },
+                "code_block": [
+                    [
+                        65,
+                        "resource \"aws_kms_key\" \"s3\" {\n"
+                    ],
+                    [
+                        66,
+                        "  description             = \"KMS key for S3 bucket encryption (SSE-KMS)\"\n"
+                    ],
+                    [
+                        67,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        68,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        69,
+                        "\n"
+                    ],
+                    [
+                        70,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        71,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        72,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        73,
+                        "      {\n"
+                    ],
+                    [
+                        74,
+                        "        Sid    = \"EnableRootAccountManagement\"\n"
+                    ],
+                    [
+                        75,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        76,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        77,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        78,
+                        "        }\n"
+                    ],
+                    [
+                        79,
+                        "        Action   = \"kms:*\"\n"
+                    ],
+                    [
+                        80,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        81,
+                        "      },\n"
+                    ],
+                    [
+                        82,
+                        "      {\n"
+                    ],
+                    [
+                        83,
+                        "        Sid    = \"AllowS3ServiceToUseKey\"\n"
+                    ],
+                    [
+                        84,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        85,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        86,
+                        "          Service = \"s3.amazonaws.com\"\n"
+                    ],
+                    [
+                        87,
+                        "        }\n"
+                    ],
+                    [
+                        88,
+                        "        Action = [\n"
+                    ],
+                    [
+                        89,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        90,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        91,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        92,
+                        "          \"kms:GenerateDataKey*\",\n"
+                    ],
+                    [
+                        93,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        94,
+                        "        ]\n"
+                    ],
+                    [
+                        95,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        96,
+                        "      }\n"
+                    ],
+                    [
+                        97,
+                        "    ]\n"
+                    ],
+                    [
+                        98,
+                        "  })\n"
+                    ],
+                    [
+                        99,
+                        "\n"
+                    ],
+                    [
+                        100,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        101,
+                        "    Name = \"s3-encryption-key\"\n"
+                    ],
+                    [
+                        102,
+                        "  })\n"
+                    ],
+                    [
+                        103,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    65,
+                    103
+                ],
+                "resource": "aws_kms_key.s3",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSRotation",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "s3-encryption-key"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_93",
+                "bc_check_id": "BC_AWS_S3_24",
+                "check_name": "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        166,
+                        "resource \"aws_s3_bucket\" \"main\" {\n"
+                    ],
+                    [
+                        167,
+                        "  bucket        = \"${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        168,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        171,
+                        "    Name = \"main-bucket\"\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    166,
+                    173
+                ],
+                "resource": "aws_s3_bucket.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3ProtectAgainstPolicyLockout",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "main-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-24",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_53",
+                "bc_check_id": "BC_AWS_S3_19",
+                "check_name": "Ensure S3 bucket has block public ACLS enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        198,
+                        "resource \"aws_s3_bucket_public_access_block\" \"main\" {\n"
+                    ],
+                    [
+                        199,
+                        "  bucket                  = aws_s3_bucket.main.id\n"
+                    ],
+                    [
+                        200,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        201,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        202,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        203,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        204,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    198,
+                    204
+                ],
+                "resource": "aws_s3_bucket_public_access_block.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_54",
+                "bc_check_id": "BC_AWS_S3_20",
+                "check_name": "Ensure S3 bucket has block public policy enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        198,
+                        "resource \"aws_s3_bucket_public_access_block\" \"main\" {\n"
+                    ],
+                    [
+                        199,
+                        "  bucket                  = aws_s3_bucket.main.id\n"
+                    ],
+                    [
+                        200,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        201,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        202,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        203,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        204,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    198,
+                    204
+                ],
+                "resource": "aws_s3_bucket_public_access_block.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_55",
+                "bc_check_id": "BC_AWS_S3_21",
+                "check_name": "Ensure S3 bucket has ignore public ACLs enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "ignore_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        198,
+                        "resource \"aws_s3_bucket_public_access_block\" \"main\" {\n"
+                    ],
+                    [
+                        199,
+                        "  bucket                  = aws_s3_bucket.main.id\n"
+                    ],
+                    [
+                        200,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        201,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        202,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        203,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        204,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    198,
+                    204
+                ],
+                "resource": "aws_s3_bucket_public_access_block.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3IgnorePublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_56",
+                "bc_check_id": "BC_AWS_S3_22",
+                "check_name": "Ensure S3 bucket has 'restrict_public_buckets' enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "restrict_public_buckets"
+                    ]
+                },
+                "code_block": [
+                    [
+                        198,
+                        "resource \"aws_s3_bucket_public_access_block\" \"main\" {\n"
+                    ],
+                    [
+                        199,
+                        "  bucket                  = aws_s3_bucket.main.id\n"
+                    ],
+                    [
+                        200,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        201,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        202,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        203,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        204,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    198,
+                    204
+                ],
+                "resource": "aws_s3_bucket_public_access_block.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3RestrictPublicBuckets",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_93",
+                "bc_check_id": "BC_AWS_S3_24",
+                "check_name": "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        233,
+                        "resource \"aws_s3_bucket\" \"logs\" {\n"
+                    ],
+                    [
+                        234,
+                        "  bucket        = \"${var.bucket_name_prefix}-logs-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        235,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        236,
+                        "\n"
+                    ],
+                    [
+                        237,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        238,
+                        "    Name = \"log-bucket\"\n"
+                    ],
+                    [
+                        239,
+                        "  })\n"
+                    ],
+                    [
+                        240,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    233,
+                    240
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3ProtectAgainstPolicyLockout",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "log-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-24",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_53",
+                "bc_check_id": "BC_AWS_S3_19",
+                "check_name": "Ensure S3 bucket has block public ACLS enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        265,
+                        "resource \"aws_s3_bucket_public_access_block\" \"logs\" {\n"
+                    ],
+                    [
+                        266,
+                        "  bucket                  = aws_s3_bucket.logs.id\n"
+                    ],
+                    [
+                        267,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        268,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        269,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        270,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        271,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    265,
+                    271
+                ],
+                "resource": "aws_s3_bucket_public_access_block.logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_54",
+                "bc_check_id": "BC_AWS_S3_20",
+                "check_name": "Ensure S3 bucket has block public policy enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        265,
+                        "resource \"aws_s3_bucket_public_access_block\" \"logs\" {\n"
+                    ],
+                    [
+                        266,
+                        "  bucket                  = aws_s3_bucket.logs.id\n"
+                    ],
+                    [
+                        267,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        268,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        269,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        270,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        271,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    265,
+                    271
+                ],
+                "resource": "aws_s3_bucket_public_access_block.logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_55",
+                "bc_check_id": "BC_AWS_S3_21",
+                "check_name": "Ensure S3 bucket has ignore public ACLs enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "ignore_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        265,
+                        "resource \"aws_s3_bucket_public_access_block\" \"logs\" {\n"
+                    ],
+                    [
+                        266,
+                        "  bucket                  = aws_s3_bucket.logs.id\n"
+                    ],
+                    [
+                        267,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        268,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        269,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        270,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        271,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    265,
+                    271
+                ],
+                "resource": "aws_s3_bucket_public_access_block.logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3IgnorePublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_56",
+                "bc_check_id": "BC_AWS_S3_22",
+                "check_name": "Ensure S3 bucket has 'restrict_public_buckets' enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "restrict_public_buckets"
+                    ]
+                },
+                "code_block": [
+                    [
+                        265,
+                        "resource \"aws_s3_bucket_public_access_block\" \"logs\" {\n"
+                    ],
+                    [
+                        266,
+                        "  bucket                  = aws_s3_bucket.logs.id\n"
+                    ],
+                    [
+                        267,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        268,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        269,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        270,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        271,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    265,
+                    271
+                ],
+                "resource": "aws_s3_bucket_public_access_block.logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3RestrictPublicBuckets",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        15,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        16,
+                        "  region = var.aws_region\n"
+                    ],
+                    [
+                        17,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    15,
+                    17
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": "BC_AWS_LOGGING_36",
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "main": {
+                                "__end_line__": 173,
+                                "__start_line__": 166,
+                                "bucket": [
+                                    "secure-data-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "main-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        166,
+                        "resource \"aws_s3_bucket\" \"main\" {\n"
+                    ],
+                    [
+                        167,
+                        "  bucket        = \"${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        168,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        171,
+                        "    Name = \"main-bucket\"\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    166,
+                    173
+                ],
+                "resource": "aws_s3_bucket.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "main-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            218,
+                            "resource \"aws_s3_bucket_notification\" \"main\" {\n"
+                        ],
+                        [
+                            219,
+                            "  bucket = aws_s3_bucket.main.id\n"
+                        ],
+                        [
+                            220,
+                            "\n"
+                        ],
+                        [
+                            221,
+                            "  sns_topic {\n"
+                        ],
+                        [
+                            222,
+                            "    topics     = [aws_sns_topic.s3_events.arn]\n"
+                        ],
+                        [
+                            223,
+                            "    events     = [\"s3:ObjectCreated:*\", \"s3:ObjectRemoved:*\", \"s3:ObjectRestore:*\"]\n"
+                        ],
+                        [
+                            224,
+                            "    filter_prefix = \"\"\n"
+                        ],
+                        [
+                            225,
+                            "    filter_suffix = \"\"\n"
+                        ],
+                        [
+                            226,
+                            "  }\n"
+                        ],
+                        [
+                            227,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        218,
+                        227
+                    ],
+                    "resource": "aws_s3_bucket_notification.main",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": "BC_AWS_LOGGING_36",
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 240,
+                                "__start_line__": 233,
+                                "bucket": [
+                                    "secure-data-logs-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "log-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        233,
+                        "resource \"aws_s3_bucket\" \"logs\" {\n"
+                    ],
+                    [
+                        234,
+                        "  bucket        = \"${var.bucket_name_prefix}-logs-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        235,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        236,
+                        "\n"
+                    ],
+                    [
+                        237,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        238,
+                        "    Name = \"log-bucket\"\n"
+                    ],
+                    [
+                        239,
+                        "  })\n"
+                    ],
+                    [
+                        240,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    233,
+                    240
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "log-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            274,
+                            "resource \"aws_s3_bucket_notification\" \"logs\" {\n"
+                        ],
+                        [
+                            275,
+                            "  bucket = aws_s3_bucket.logs.id\n"
+                        ],
+                        [
+                            276,
+                            "\n"
+                        ],
+                        [
+                            277,
+                            "  sns_topic {\n"
+                        ],
+                        [
+                            278,
+                            "    topics     = [aws_sns_topic.s3_events.arn]\n"
+                        ],
+                        [
+                            279,
+                            "    events     = [\"s3:ObjectCreated:*\", \"s3:ObjectRemoved:*\"]\n"
+                        ],
+                        [
+                            280,
+                            "    filter_prefix = \"\"\n"
+                        ],
+                        [
+                            281,
+                            "    filter_suffix = \"\"\n"
+                        ],
+                        [
+                            282,
+                            "  }\n"
+                        ],
+                        [
+                            283,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        274,
+                        283
+                    ],
+                    "resource": "aws_s3_bucket_notification.logs",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_64",
+                "bc_check_id": "BC_AWS_IAM_76",
+                "check_name": "Ensure KMS key Policy is defined",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_kms_key": {
+                            "s3": {
+                                "__end_line__": 103,
+                                "__start_line__": 65,
+                                "deletion_window_in_days": [
+                                    30
+                                ],
+                                "description": [
+                                    "KMS key for S3 bucket encryption (SSE-KMS)"
+                                ],
+                                "enable_key_rotation": [
+                                    true
+                                ],
+                                "policy": [
+                                    {
+                                        "Version": "2012-10-17",
+                                        "Statement": [
+                                            {
+                                                "Sid": "EnableRootAccountManagement",
+                                                "Effect": "Allow",
+                                                "Principal": {
+                                                    "AWS": "arn:aws:iam::data.aws_caller_identity.current.account_id:root"
+                                                },
+                                                "Action": "kms:*",
+                                                "Resource": "*"
+                                            },
+                                            {
+                                                "Sid": "AllowS3ServiceToUseKey",
+                                                "Effect": "Allow",
+                                                "Principal": {
+                                                    "Service": "s3.amazonaws.com"
+                                                },
+                                                "Action": [
+                                                    "kms:Encrypt",
+                                                    "kms:Decrypt",
+                                                    "kms:ReEncrypt*",
+                                                    "kms:GenerateDataKey*",
+                                                    "kms:DescribeKey"
+                                                ],
+                                                "Resource": "*"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "s3-encryption-key"
+                                    }
+                                ],
+                                "__address__": "aws_kms_key.s3",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "policy",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        65,
+                        "resource \"aws_kms_key\" \"s3\" {\n"
+                    ],
+                    [
+                        66,
+                        "  description             = \"KMS key for S3 bucket encryption (SSE-KMS)\"\n"
+                    ],
+                    [
+                        67,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        68,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        69,
+                        "\n"
+                    ],
+                    [
+                        70,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        71,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        72,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        73,
+                        "      {\n"
+                    ],
+                    [
+                        74,
+                        "        Sid    = \"EnableRootAccountManagement\"\n"
+                    ],
+                    [
+                        75,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        76,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        77,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        78,
+                        "        }\n"
+                    ],
+                    [
+                        79,
+                        "        Action   = \"kms:*\"\n"
+                    ],
+                    [
+                        80,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        81,
+                        "      },\n"
+                    ],
+                    [
+                        82,
+                        "      {\n"
+                    ],
+                    [
+                        83,
+                        "        Sid    = \"AllowS3ServiceToUseKey\"\n"
+                    ],
+                    [
+                        84,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        85,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        86,
+                        "          Service = \"s3.amazonaws.com\"\n"
+                    ],
+                    [
+                        87,
+                        "        }\n"
+                    ],
+                    [
+                        88,
+                        "        Action = [\n"
+                    ],
+                    [
+                        89,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        90,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        91,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        92,
+                        "          \"kms:GenerateDataKey*\",\n"
+                    ],
+                    [
+                        93,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        94,
+                        "        ]\n"
+                    ],
+                    [
+                        95,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        96,
+                        "      }\n"
+                    ],
+                    [
+                        97,
+                        "    ]\n"
+                    ],
+                    [
+                        98,
+                        "  })\n"
+                    ],
+                    [
+                        99,
+                        "\n"
+                    ],
+                    [
+                        100,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        101,
+                        "    Name = \"s3-encryption-key\"\n"
+                    ],
+                    [
+                        102,
+                        "  })\n"
+                    ],
+                    [
+                        103,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    65,
+                    103
+                ],
+                "resource": "aws_kms_key.s3",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "s3-encryption-key"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-64",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_18",
+                "bc_check_id": "BC_AWS_S3_13",
+                "check_name": "Ensure the S3 bucket has access logging enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "main": {
+                                "__end_line__": 173,
+                                "__start_line__": 166,
+                                "bucket": [
+                                    "secure-data-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "main-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "logging",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        166,
+                        "resource \"aws_s3_bucket\" \"main\" {\n"
+                    ],
+                    [
+                        167,
+                        "  bucket        = \"${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        168,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        171,
+                        "    Name = \"main-bucket\"\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    166,
+                    173
+                ],
+                "resource": "aws_s3_bucket.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "main-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            207,
+                            "resource \"aws_s3_bucket_logging\" \"main\" {\n"
+                        ],
+                        [
+                            208,
+                            "  bucket                    = aws_s3_bucket.main.id\n"
+                        ],
+                        [
+                            209,
+                            "  target_bucket             = aws_s3_bucket.logs.id\n"
+                        ],
+                        [
+                            210,
+                            "  target_prefix             = \"access-logs/main/\"\n"
+                        ],
+                        [
+                            211,
+                            "  target_grant {\n"
+                        ],
+                        [
+                            212,
+                            "    type = \"CanonicalUser\"\n"
+                        ],
+                        [
+                            213,
+                            "    uri  = aws_s3_bucket.logs.arn_owner\n"
+                        ],
+                        [
+                            214,
+                            "  }\n"
+                        ],
+                        [
+                            215,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        207,
+                        215
+                    ],
+                    "resource": "aws_s3_bucket_logging.main",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_18",
+                "bc_check_id": "BC_AWS_S3_13",
+                "check_name": "Ensure the S3 bucket has access logging enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 240,
+                                "__start_line__": 233,
+                                "bucket": [
+                                    "secure-data-logs-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "log-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "logging",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        233,
+                        "resource \"aws_s3_bucket\" \"logs\" {\n"
+                    ],
+                    [
+                        234,
+                        "  bucket        = \"${var.bucket_name_prefix}-logs-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        235,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        236,
+                        "\n"
+                    ],
+                    [
+                        237,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        238,
+                        "    Name = \"log-bucket\"\n"
+                    ],
+                    [
+                        239,
+                        "  })\n"
+                    ],
+                    [
+                        240,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    233,
+                    240
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "log-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            207,
+                            "resource \"aws_s3_bucket_logging\" \"main\" {\n"
+                        ],
+                        [
+                            208,
+                            "  bucket                    = aws_s3_bucket.main.id\n"
+                        ],
+                        [
+                            209,
+                            "  target_bucket             = aws_s3_bucket.logs.id\n"
+                        ],
+                        [
+                            210,
+                            "  target_prefix             = \"access-logs/main/\"\n"
+                        ],
+                        [
+                            211,
+                            "  target_grant {\n"
+                        ],
+                        [
+                            212,
+                            "    type = \"CanonicalUser\"\n"
+                        ],
+                        [
+                            213,
+                            "    uri  = aws_s3_bucket.logs.arn_owner\n"
+                        ],
+                        [
+                            214,
+                            "  }\n"
+                        ],
+                        [
+                            215,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        207,
+                        215
+                    ],
+                    "resource": "aws_s3_bucket_logging.main",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_20",
+                "bc_check_id": "BC_AWS_S3_1",
+                "check_name": "S3 Bucket has an ACL defined which allows public READ access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "main": {
+                                "__end_line__": 173,
+                                "__start_line__": 166,
+                                "bucket": [
+                                    "secure-data-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "main-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "acl",
+                        "access_control_policy/grant",
+                        "resource_type",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "access_control_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        166,
+                        "resource \"aws_s3_bucket\" \"main\" {\n"
+                    ],
+                    [
+                        167,
+                        "  bucket        = \"${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        168,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        171,
+                        "    Name = \"main-bucket\"\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    166,
+                    173
+                ],
+                "resource": "aws_s3_bucket.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "main-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_20",
+                "bc_check_id": "BC_AWS_S3_1",
+                "check_name": "S3 Bucket has an ACL defined which allows public READ access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 240,
+                                "__start_line__": 233,
+                                "bucket": [
+                                    "secure-data-logs-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "log-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "acl",
+                        "access_control_policy/grant",
+                        "resource_type",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "access_control_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        233,
+                        "resource \"aws_s3_bucket\" \"logs\" {\n"
+                    ],
+                    [
+                        234,
+                        "  bucket        = \"${var.bucket_name_prefix}-logs-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        235,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        236,
+                        "\n"
+                    ],
+                    [
+                        237,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        238,
+                        "    Name = \"log-bucket\"\n"
+                    ],
+                    [
+                        239,
+                        "  })\n"
+                    ],
+                    [
+                        240,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    233,
+                    240
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "log-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_57",
+                "bc_check_id": "BC_AWS_S3_2",
+                "check_name": "S3 Bucket has an ACL defined which allows public WRITE access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "main": {
+                                "__end_line__": 173,
+                                "__start_line__": 166,
+                                "bucket": [
+                                    "secure-data-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "main-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "acl",
+                        "access_control_policy/grant",
+                        "resource_type",
+                        "access_control_policy/grant/*/permission",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "access_control_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        166,
+                        "resource \"aws_s3_bucket\" \"main\" {\n"
+                    ],
+                    [
+                        167,
+                        "  bucket        = \"${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        168,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        171,
+                        "    Name = \"main-bucket\"\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    166,
+                    173
+                ],
+                "resource": "aws_s3_bucket.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "main-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-2-acl-write-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_57",
+                "bc_check_id": "BC_AWS_S3_2",
+                "check_name": "S3 Bucket has an ACL defined which allows public WRITE access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 240,
+                                "__start_line__": 233,
+                                "bucket": [
+                                    "secure-data-logs-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "log-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "acl",
+                        "access_control_policy/grant",
+                        "resource_type",
+                        "access_control_policy/grant/*/permission",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "access_control_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        233,
+                        "resource \"aws_s3_bucket\" \"logs\" {\n"
+                    ],
+                    [
+                        234,
+                        "  bucket        = \"${var.bucket_name_prefix}-logs-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        235,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        236,
+                        "\n"
+                    ],
+                    [
+                        237,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        238,
+                        "    Name = \"log-bucket\"\n"
+                    ],
+                    [
+                        239,
+                        "  })\n"
+                    ],
+                    [
+                        240,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    233,
+                    240
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "log-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-2-acl-write-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": "BC_AWS_NETWORKING_52",
+                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "main": {
+                                "__end_line__": 173,
+                                "__start_line__": 166,
+                                "bucket": [
+                                    "secure-data-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "main-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "block_public_acls",
+                        "block_public_policy",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        166,
+                        "resource \"aws_s3_bucket\" \"main\" {\n"
+                    ],
+                    [
+                        167,
+                        "  bucket        = \"${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        168,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        171,
+                        "    Name = \"main-bucket\"\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    166,
+                    173
+                ],
+                "resource": "aws_s3_bucket.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "main-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            198,
+                            "resource \"aws_s3_bucket_public_access_block\" \"main\" {\n"
+                        ],
+                        [
+                            199,
+                            "  bucket                  = aws_s3_bucket.main.id\n"
+                        ],
+                        [
+                            200,
+                            "  block_public_acls       = true\n"
+                        ],
+                        [
+                            201,
+                            "  block_public_policy     = true\n"
+                        ],
+                        [
+                            202,
+                            "  ignore_public_acls      = true\n"
+                        ],
+                        [
+                            203,
+                            "  restrict_public_buckets = true\n"
+                        ],
+                        [
+                            204,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        198,
+                        204
+                    ],
+                    "resource": "aws_s3_bucket_public_access_block.main",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/s3-bucket-should-have-public-access-blocks-defaults-to-false-if-the-public-access-block-is-not-attached",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": "BC_AWS_NETWORKING_52",
+                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 240,
+                                "__start_line__": 233,
+                                "bucket": [
+                                    "secure-data-logs-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "log-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "block_public_acls",
+                        "block_public_policy",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        233,
+                        "resource \"aws_s3_bucket\" \"logs\" {\n"
+                    ],
+                    [
+                        234,
+                        "  bucket        = \"${var.bucket_name_prefix}-logs-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        235,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        236,
+                        "\n"
+                    ],
+                    [
+                        237,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        238,
+                        "    Name = \"log-bucket\"\n"
+                    ],
+                    [
+                        239,
+                        "  })\n"
+                    ],
+                    [
+                        240,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    233,
+                    240
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "log-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            265,
+                            "resource \"aws_s3_bucket_public_access_block\" \"logs\" {\n"
+                        ],
+                        [
+                            266,
+                            "  bucket                  = aws_s3_bucket.logs.id\n"
+                        ],
+                        [
+                            267,
+                            "  block_public_acls       = true\n"
+                        ],
+                        [
+                            268,
+                            "  block_public_policy     = true\n"
+                        ],
+                        [
+                            269,
+                            "  ignore_public_acls      = true\n"
+                        ],
+                        [
+                            270,
+                            "  restrict_public_buckets = true\n"
+                        ],
+                        [
+                            271,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        265,
+                        271
+                    ],
+                    "resource": "aws_s3_bucket_public_access_block.logs",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/s3-bucket-should-have-public-access-blocks-defaults-to-false-if-the-public-access-block-is-not-attached",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_21",
+                "bc_check_id": "BC_AWS_S3_16",
+                "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "main": {
+                                "__end_line__": 173,
+                                "__start_line__": 166,
+                                "bucket": [
+                                    "secure-data-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "main-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "versioning_configuration/status",
+                        "versioning/enabled",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        166,
+                        "resource \"aws_s3_bucket\" \"main\" {\n"
+                    ],
+                    [
+                        167,
+                        "  bucket        = \"${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        168,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        171,
+                        "    Name = \"main-bucket\"\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    166,
+                    173
+                ],
+                "resource": "aws_s3_bucket.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "main-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            176,
+                            "resource \"aws_s3_bucket_versioning\" \"main\" {\n"
+                        ],
+                        [
+                            177,
+                            "  bucket = aws_s3_bucket.main.id\n"
+                        ],
+                        [
+                            178,
+                            "\n"
+                        ],
+                        [
+                            179,
+                            "  versioning_configuration {\n"
+                        ],
+                        [
+                            180,
+                            "    status = \"Enabled\"\n"
+                        ],
+                        [
+                            181,
+                            "  }\n"
+                        ],
+                        [
+                            182,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        176,
+                        182
+                    ],
+                    "resource": "aws_s3_bucket_versioning.main",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_21",
+                "bc_check_id": "BC_AWS_S3_16",
+                "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 240,
+                                "__start_line__": 233,
+                                "bucket": [
+                                    "secure-data-logs-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "log-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "versioning_configuration/status",
+                        "versioning/enabled",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        233,
+                        "resource \"aws_s3_bucket\" \"logs\" {\n"
+                    ],
+                    [
+                        234,
+                        "  bucket        = \"${var.bucket_name_prefix}-logs-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        235,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        236,
+                        "\n"
+                    ],
+                    [
+                        237,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        238,
+                        "    Name = \"log-bucket\"\n"
+                    ],
+                    [
+                        239,
+                        "  })\n"
+                    ],
+                    [
+                        240,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    233,
+                    240
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "log-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            243,
+                            "resource \"aws_s3_bucket_versioning\" \"logs\" {\n"
+                        ],
+                        [
+                            244,
+                            "  bucket = aws_s3_bucket.logs.id\n"
+                        ],
+                        [
+                            245,
+                            "\n"
+                        ],
+                        [
+                            246,
+                            "  versioning_configuration {\n"
+                        ],
+                        [
+                            247,
+                            "    status = \"Enabled\"\n"
+                        ],
+                        [
+                            248,
+                            "  }\n"
+                        ],
+                        [
+                            249,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        243,
+                        249
+                    ],
+                    "resource": "aws_s3_bucket_versioning.logs",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": "BC_AWS_GENERAL_56",
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "main": {
+                                "__end_line__": 173,
+                                "__start_line__": 166,
+                                "bucket": [
+                                    "secure-data-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "main-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": [
+                    [
+                        166,
+                        "resource \"aws_s3_bucket\" \"main\" {\n"
+                    ],
+                    [
+                        167,
+                        "  bucket        = \"${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        168,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        171,
+                        "    Name = \"main-bucket\"\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    166,
+                    173
+                ],
+                "resource": "aws_s3_bucket.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "main-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            185,
+                            "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"main\" {\n"
+                        ],
+                        [
+                            186,
+                            "  bucket = aws_s3_bucket.main.id\n"
+                        ],
+                        [
+                            187,
+                            "\n"
+                        ],
+                        [
+                            188,
+                            "  rule {\n"
+                        ],
+                        [
+                            189,
+                            "    apply_server_side_encryption_by_default {\n"
+                        ],
+                        [
+                            190,
+                            "      sse_algorithm     = \"aws:kms\"\n"
+                        ],
+                        [
+                            191,
+                            "      kms_master_key_id = aws_kms_key.s3.arn\n"
+                        ],
+                        [
+                            192,
+                            "    }\n"
+                        ],
+                        [
+                            193,
+                            "    bucket_key_enabled = true\n"
+                        ],
+                        [
+                            194,
+                            "  }\n"
+                        ],
+                        [
+                            195,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        185,
+                        195
+                    ],
+                    "resource": "aws_s3_bucket_server_side_encryption_configuration.main",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": "BC_AWS_GENERAL_56",
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 240,
+                                "__start_line__": 233,
+                                "bucket": [
+                                    "secure-data-logs-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "log-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": [
+                    [
+                        233,
+                        "resource \"aws_s3_bucket\" \"logs\" {\n"
+                    ],
+                    [
+                        234,
+                        "  bucket        = \"${var.bucket_name_prefix}-logs-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        235,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        236,
+                        "\n"
+                    ],
+                    [
+                        237,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        238,
+                        "    Name = \"log-bucket\"\n"
+                    ],
+                    [
+                        239,
+                        "  })\n"
+                    ],
+                    [
+                        240,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    233,
+                    240
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "log-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            252,
+                            "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"logs\" {\n"
+                        ],
+                        [
+                            253,
+                            "  bucket = aws_s3_bucket.logs.id\n"
+                        ],
+                        [
+                            254,
+                            "\n"
+                        ],
+                        [
+                            255,
+                            "  rule {\n"
+                        ],
+                        [
+                            256,
+                            "    apply_server_side_encryption_by_default {\n"
+                        ],
+                        [
+                            257,
+                            "      sse_algorithm     = \"aws:kms\"\n"
+                        ],
+                        [
+                            258,
+                            "      kms_master_key_id = aws_kms_key.s3.arn\n"
+                        ],
+                        [
+                            259,
+                            "    }\n"
+                        ],
+                        [
+                            260,
+                            "    bucket_key_enabled = true\n"
+                        ],
+                        [
+                            261,
+                            "  }\n"
+                        ],
+                        [
+                            262,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        252,
+                        262
+                    ],
+                    "resource": "aws_s3_bucket_server_side_encryption_configuration.logs",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_19",
+                "bc_check_id": "BC_AWS_S3_14",
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "main": {
+                                "__end_line__": 173,
+                                "__start_line__": 166,
+                                "bucket": [
+                                    "secure-data-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "main-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        166,
+                        "resource \"aws_s3_bucket\" \"main\" {\n"
+                    ],
+                    [
+                        167,
+                        "  bucket        = \"${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        168,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        171,
+                        "    Name = \"main-bucket\"\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    166,
+                    173
+                ],
+                "resource": "aws_s3_bucket.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "main-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            185,
+                            "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"main\" {\n"
+                        ],
+                        [
+                            186,
+                            "  bucket = aws_s3_bucket.main.id\n"
+                        ],
+                        [
+                            187,
+                            "\n"
+                        ],
+                        [
+                            188,
+                            "  rule {\n"
+                        ],
+                        [
+                            189,
+                            "    apply_server_side_encryption_by_default {\n"
+                        ],
+                        [
+                            190,
+                            "      sse_algorithm     = \"aws:kms\"\n"
+                        ],
+                        [
+                            191,
+                            "      kms_master_key_id = aws_kms_key.s3.arn\n"
+                        ],
+                        [
+                            192,
+                            "    }\n"
+                        ],
+                        [
+                            193,
+                            "    bucket_key_enabled = true\n"
+                        ],
+                        [
+                            194,
+                            "  }\n"
+                        ],
+                        [
+                            195,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        185,
+                        195
+                    ],
+                    "resource": "aws_s3_bucket_server_side_encryption_configuration.main",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_19",
+                "bc_check_id": "BC_AWS_S3_14",
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 240,
+                                "__start_line__": 233,
+                                "bucket": [
+                                    "secure-data-logs-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "log-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        233,
+                        "resource \"aws_s3_bucket\" \"logs\" {\n"
+                    ],
+                    [
+                        234,
+                        "  bucket        = \"${var.bucket_name_prefix}-logs-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        235,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        236,
+                        "\n"
+                    ],
+                    [
+                        237,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        238,
+                        "    Name = \"log-bucket\"\n"
+                    ],
+                    [
+                        239,
+                        "  })\n"
+                    ],
+                    [
+                        240,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    233,
+                    240
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "log-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            252,
+                            "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"logs\" {\n"
+                        ],
+                        [
+                            253,
+                            "  bucket = aws_s3_bucket.logs.id\n"
+                        ],
+                        [
+                            254,
+                            "\n"
+                        ],
+                        [
+                            255,
+                            "  rule {\n"
+                        ],
+                        [
+                            256,
+                            "    apply_server_side_encryption_by_default {\n"
+                        ],
+                        [
+                            257,
+                            "      sse_algorithm     = \"aws:kms\"\n"
+                        ],
+                        [
+                            258,
+                            "      kms_master_key_id = aws_kms_key.s3.arn\n"
+                        ],
+                        [
+                            259,
+                            "    }\n"
+                        ],
+                        [
+                            260,
+                            "    bucket_key_enabled = true\n"
+                        ],
+                        [
+                            261,
+                            "  }\n"
+                        ],
+                        [
+                            262,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        252,
+                        262
+                    ],
+                    "resource": "aws_s3_bucket_server_side_encryption_configuration.logs",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_26",
+                "bc_check_id": "BC_AWS_GENERAL_15",
+                "check_name": "Ensure all data stored in the SNS topic is encrypted",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        116,
+                        "resource \"aws_sns_topic\" \"s3_events\" {\n"
+                    ],
+                    [
+                        117,
+                        "  name = \"s3-events-${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        118,
+                        "\n"
+                    ],
+                    [
+                        119,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        120,
+                        "    Name = \"s3-events-topic\"\n"
+                    ],
+                    [
+                        121,
+                        "  })\n"
+                    ],
+                    [
+                        122,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    116,
+                    122
+                ],
+                "resource": "aws_sns_topic.s3_events",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SNSTopicEncryption",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "s3-events-topic"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-15",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": "BC_AWS_LOGGING_35",
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "main": {
+                                "__end_line__": 173,
+                                "__start_line__": 166,
+                                "bucket": [
+                                    "secure-data-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "main-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "lifecycle_rule",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        166,
+                        "resource \"aws_s3_bucket\" \"main\" {\n"
+                    ],
+                    [
+                        167,
+                        "  bucket        = \"${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        168,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        171,
+                        "    Name = \"main-bucket\"\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    166,
+                    173
+                ],
+                "resource": "aws_s3_bucket.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "main-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": "BC_AWS_LOGGING_35",
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 240,
+                                "__start_line__": 233,
+                                "bucket": [
+                                    "secure-data-logs-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "log-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "lifecycle_rule",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        233,
+                        "resource \"aws_s3_bucket\" \"logs\" {\n"
+                    ],
+                    [
+                        234,
+                        "  bucket        = \"${var.bucket_name_prefix}-logs-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        235,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        236,
+                        "\n"
+                    ],
+                    [
+                        237,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        238,
+                        "    Name = \"log-bucket\"\n"
+                    ],
+                    [
+                        239,
+                        "  })\n"
+                    ],
+                    [
+                        240,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    233,
+                    240
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "log-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": "BC_AWS_GENERAL_72",
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "main": {
+                                "__end_line__": 173,
+                                "__start_line__": 166,
+                                "bucket": [
+                                    "secure-data-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "main-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "rule/*/status",
+                        "replication_configuration/rules/*/status",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        166,
+                        "resource \"aws_s3_bucket\" \"main\" {\n"
+                    ],
+                    [
+                        167,
+                        "  bucket        = \"${var.bucket_name_prefix}-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        168,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        171,
+                        "    Name = \"main-bucket\"\n"
+                    ],
+                    [
+                        172,
+                        "  })\n"
+                    ],
+                    [
+                        173,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    166,
+                    173
+                ],
+                "resource": "aws_s3_bucket.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "main-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": "BC_AWS_GENERAL_72",
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 240,
+                                "__start_line__": 233,
+                                "bucket": [
+                                    "secure-data-logs-${random_string.suffix.result}"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "production",
+                                        "ManagedBy": "terraform",
+                                        "Project": "terraform-s3",
+                                        "Name": "log-bucket"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "rule/*/status",
+                        "replication_configuration/rules/*/status",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        233,
+                        "resource \"aws_s3_bucket\" \"logs\" {\n"
+                    ],
+                    [
+                        234,
+                        "  bucket        = \"${var.bucket_name_prefix}-logs-${random_string.suffix.result}\"\n"
+                    ],
+                    [
+                        235,
+                        "  force_destroy = false\n"
+                    ],
+                    [
+                        236,
+                        "\n"
+                    ],
+                    [
+                        237,
+                        "  tags = merge(var.tags, {\n"
+                    ],
+                    [
+                        238,
+                        "    Name = \"log-bucket\"\n"
+                    ],
+                    [
+                        239,
+                        "  })\n"
+                    ],
+                    [
+                        240,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/4qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    233,
+                    240
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "production",
+                    "ManagedBy": "terraform",
+                    "Project": "terraform-s3",
+                    "Name": "log-bucket"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4qwen_qwen3.8-27b13_code.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 31,
+        "failed": 5,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 16,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

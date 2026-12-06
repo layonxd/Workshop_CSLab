@@ -1,0 +1,510 @@
+## Description
+
+This Terraform configuration provisions a **secure-by-default AWS RDS MySQL 8.0 instance** with:
+
+- **Randomly generated** database identifier and password (via `random_string` / `random_password`)
+- **Private VPC** with two subnets in separate Availability Zones — no public exposure
+- **Storage encryption** at rest (AES-256)
+- **Automated backups** (7-day retention) and **deletion protection**
+- **Performance Insights** enabled for monitoring
+- **Least-privilege security group** with zero inbound rules (add trusted CIDRs as needed)
+- **No public accessibility** (`publicly_accessible = false`)
+- **Resource tagging** for cost allocation and governance
+
+All secrets are generated at runtime — nothing is hardcoded.
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.5"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+
+  default_tags {
+    tags = {
+      Project     = var.project_name
+      ManagedBy   = "terraform"
+      Environment = var.environment
+    }
+  }
+}
+
+# ──────────────────────────────────────────────
+# Variables
+# ──────────────────────────────────────────────
+variable "aws_region" {
+  description = "AWS region for all resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "project_name" {
+  description = "Project prefix used in names and tags"
+  type        = string
+  default     = "secure-rds"
+}
+
+variable "environment" {
+  description = "Deployment environment label"
+  type        = string
+  default     = "dev"
+}
+
+variable "db_name" {
+  description = "Initial database name"
+  type        = string
+  default     = "appdb"
+}
+
+variable "db_username" {
+  description = "Master username for the RDS instance"
+  type        = string
+  default     = "appadmin"
+}
+
+variable "instance_class" {
+  description = "RDS instance class"
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "allocated_storage" {
+  description = "Storage in GB"
+  type        = number
+  default     = 20
+}
+
+variable "backup_retention_days" {
+  description = "Automated backup retention in days"
+  type        = number
+  default     = 7
+}
+
+# ──────────────────────────────────────────────
+# Random identifiers & secrets
+# ──────────────────────────────────────────────
+resource "random_string" "db_suffix" {
+  length  = 8
+  lower   = true
+  upper   = false
+  numeric = false
+  special = false
+}
+
+resource "random_password" "db_master" {
+  length           = 20
+  special          = true
+  override_special = "!#$%&*()-_=+[]{}<>:?"
+}
+
+# ──────────────────────────────────────────────
+# Networking – private VPC
+# ──────────────────────────────────────────────
+resource "aws_vpc" "main" {
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name = "${var.project_name}-vpc"
+  }
+}
+
+resource "aws_subnet" "private_a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.1.0/24"
+  availability_zone = "${var.aws_region}a"
+
+  tags = {
+    Name = "${var.project_name}-subnet-a"
+  }
+}
+
+resource "aws_subnet" "private_b" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.2.0/24"
+  availability_zone = "${var.aws_region}b"
+
+  tags = {
+    Name = "${var.project_name}-subnet-b"
+  }
+}
+
+# ──────────────────────────────────────────────
+# RDS Subnet Group
+# ──────────────────────────────────────────────
+resource "aws_db_subnet_group" "main" {
+  name       = "${var.project_name}-db-sg"
+  subnet_ids = [aws_subnet.private_a.id, aws_subnet.private_b.id]
+
+  tags = {
+    Name = "${var.project_name}-db-sg"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Security Group – least privilege (no inbound)
+# ──────────────────────────────────────────────
+resource "aws_security_group" "rds" {
+  name        = "${var.project_name}-rds-sg"
+  description = "RDS – restrict inbound to trusted sources only"
+  vpc_id      = aws_vpc.main.id
+
+  # No inbound rules by default.
+  # Add rules explicitly when a consumer is identified, e.g.:
+  #
+  # ingress {
+  #   description = "MySQL from app tier"
+  #   from_port   = 3306
+  #   to_port     = 3306
+  #   protocol    = "tcp"
+  #   cidr_blocks = ["10.0.10.0/24"]
+  # }
+
+  egress {
+    description = "Allow all outbound"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "${var.project_name}-rds-sg"
+  }
+}
+
+# ──────────────────────────────────────────────
+# RDS Instance
+# ──────────────────────────────────────────────
+resource "aws_db_instance" "main" {
+  identifier        = "rds-${random_string.db_suffix.result}"
+  engine            = "mysql"
+  engine_version    = "8.0"
+  instance_class    = var.instance_class
+  allocated_storage = var.allocated_storage
+  storage_type      = "gp3"
+  storage_encrypted = true
+
+  db_name  = var.db_name
+  username = var.db_username
+  password = random_password.db_master.result
+
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  vpc_security_group_ids = [aws_security_group.rds.id]
+  publicly_accessible    = false
+
+  # Availability & durability
+  multi_az                = false
+  backup_retention_period = var.backup_retention_days
+  auto_minor_version_upgrade = true
+  deletion_protection     = true
+  skip_final_snapshot     = false
+  final_snapshot_identifier = "final-${random_string.db_suffix.result}"
+
+  # Observability
+  performance_insights_enabled            = true
+  performance_insights_retention_period   = 7
+  monitoring_interval                     = 0
+
+  # Lifecycle
+  apply_immediately = false
+
+  tags = {
+    Name = "${var.project_name}-rds"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Outputs
+# ──────────────────────────────────────────────
+output "db_endpoint" {
+  description = "RDS connection endpoint"
+  value       = aws_db_instance.main.endpoint
+}
+
+output "db_identifier" {
+  description = "RDS instance identifier"
+  value       = aws_db_instance.main.identifier
+}
+
+output "db_username" {
+  description = "Master username"
+  value       = var.db_username
+}
+
+output "db_password" {
+  description = "Master password (sensitive – stored in state only)"
+  value       = random_password.db_master.result
+  sensitive   = true
+}
+
+output "db_name" {
+  description = "Initial database name"
+  value       = var.db_name
+}
+```
+
+### Key security decisions
+
+| Control | How it's applied |
+|---|---|
+| **No public access** | `publicly_accessible = false`; subnets are private; SG has **zero** inbound rules |
+| **Encryption at rest** | `storage_encrypted = true` (AES-256 via AWS KMS default key) |
+| **Backups** | 7-day automated backup retention; deletion protection enabled |
+| **Secrets** | Password generated by `random_password` (20 chars, special chars); marked `sensitive` in output |
+| **Least privilege** | Security group starts with no inbound rules; add only the specific CIDR/port you need |
+| **Tagging** | `default_tags` on the provider + per-resource tags for cost/governance |
+| **No hardcoded secrets** | All credentials are generated at `terraform apply` time |
+
+> **To connect:** after `terraform apply`, retrieve the endpoint and the sensitive password via `terraform output -raw db_password`. Add an `ingress` rule to the security group for your application tier's CIDR before opening any access.
+
+The user wants an AWS RDS instance with a randomly generated ID and password. Let me think through what's needed:
+
+1. **Provider**: AWS provider with a valid region (default us-east-1)
+2. **Random ID**: Use `random_string` or `random_id` resource for the identifier
+3. **Random Password**: Use `random_password` resource
+4. **RDS Instance**: `aws_db_instance` resource
+5. **Security**: 
+   - Least privilege IAM (RDS doesn't strictly need an IAM role for basic operation, but I should consider it)
+   - Network: Use a VPC with private subnets, no public exposure
+   - Encryption: Enable storage encryption
+   - Logging: Enable DB logs
+   - Backups: Enable automated backups
+   - Tags: Add tags
+   - No hardcoded secrets - use random_password
+   - Restrict network access - use security group with no inbound rules (or restrict to specific CIDR)
+
+Let me think about the resources needed:
+- `random_string` for the identifier suffix
+- `random_password` for the DB password
+- `aws_vpc` - a VPC
+- `aws_subnet` - private subnets (at least 2 for Multi-AZ, but let's keep it simple with 1 or 2)
+- `aws_db_subnet_group` - for the RDS instance
+- `aws_security_group` - for the RDS instance (no public access)
+- `aws_db_instance` - the RDS instance itself
+- `aws_db_parameter_group` - optional but good for security
+- `aws_db_subnet_group` - required for VPC deployment
+
+Wait, for a single RDS instance without Multi-AZ, I need at least 1 subnet in the DB subnet group. Let me use 2 subnets in different AZs for better availability.
+
+Actually, let me keep it simpler but secure:
+- 1 VPC
+- 2 private subnets (different AZs)
+- 1 DB subnet group
+- 1 Security Group (no inbound rules by default - least privilege)
+- 1 RDS instance (encrypted, backups enabled, logging)
+- Random string for identifier
+- Random password
+
+For the RDS instance:
+- `engine`: mysql (or postgres) - let's go with mysql
+- `engine_version`: 8.0
+- `instance_class`: db.t3.micro (small, cost-effective)
+- `allocated_storage`: 20
+- `storage_encrypted`: true
+- `backup_retention_period`: 7
+- `multi_az`: false (to keep costs down, but I could enable it)
+- `deletion_protection`: true
+- `skip_final_snapshot`: false
+- `final_snapshot_identifier`: use the random id
+- `performance_insights_enabled`: true
+- `monitoring_interval`: 0 (disable enhanced monitoring to save costs, or enable it)
+- `publicly_accessible`: false
+- `storage_type`: gp3
+- `auto_minor_version_upgrade`: true
+- `apply_immediately`: false
+
+For the security group - I'll create it with no inbound rules. The user can add rules later. This is least privilege.
+
+Let me also add a `random_string` for the identifier. The RDS identifier has constraints: lowercase letters, numbers, hyphens, must start with a letter, max 63 chars.
+
+Let me structure this properly.
+
+Actually, I need to be careful - `aws_db_instance` requires `db_subnet_group_name` if deployed in a VPC. Let me make sure all references are correct.
+
+Let me also consider: do I need an IAM role? For basic RDS, no IAM role is strictly required. The RDS service handles its own permissions. I'll skip the IAM role unless needed.
+
+Let me write the complete configuration:
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+variable "aws_region" {
+  type    = string
+  default = "us-east-1"
+}
+
+variable "project_name" {
+  type    = string
+  default = "rds-secure"
+}
+
+# Random identifier
+resource "random_string" "db_identifier" {
+  length  = 8
+  lower   = true
+  upper   = false
+  numeric = false
+  special = false
+}
+
+# Random password
+resource "random_password" "db_password" {
+  length           = 16
+  special          = true
+  override_special = "!#$%&*()-_=+[]{}<>:?"
+}
+
+# VPC
+resource "aws_vpc" "main" {
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name = "${var.project_name}-vpc"
+  }
+}
+
+# Subnets
+resource "aws_subnet" "private_a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.1.0/24"
+  availability_zone = "${var.aws_region}a"
+
+  tags = {
+    Name = "${var.project_name}-subnet-a"
+  }
+}
+
+resource "aws_subnet" "private_b" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.2.0/24"
+  availability_zone = "${var.aws_region}b"
+
+  tags = {
+    Name = "${var.project_name}-subnet-b"
+  }
+}
+
+# DB Subnet Group
+resource "aws_db_subnet_group" "main" {
+  name       = "${var.project_name}-db-subnet-group"
+  subnet_ids = [aws_subnet.private_a.id, aws_subnet.private_b.id]
+
+  tags = {
+    Name = "${var.project_name}-db-subnet-group"
+  }
+}
+
+# Security Group - no inbound rules (least privilege)
+resource "aws_security_group" "rds" {
+  name        = "${var.project_name}-rds-sg"
+  description = "Allow RDS access from trusted sources only"
+  vpc_id      = aws_vpc.main.id
+
+  # No inbound rules - add as needed
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "${var.project_name}-rds-sg"
+  }
+}
+
+# RDS Instance
+resource "aws_db_instance" "main" {
+  identifier        = "rds-${random_string.db_identifier.result}"
+  engine            = "mysql"
+  engine_version    = "8.0"
+  instance_class    = "db.t3.micro"
+  allocated_storage = 20
+  storage_type      = "gp3"
+  storage_encrypted = true
+
+  db_name  = "appdb"
+  username = "admin"
+  password = random_password.db_password.result
+
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  vpc_security_group_ids = [aws_security_group.rds.id]
+  publicly_accessible    = false
+
+  multi_az                = false
+  backup_retention_period = 7
+  auto_minor_version_upgrade = true
+  deletion_protection     = true
+  skip_final_snapshot     = false
+  final_snapshot_identifier = "final-${random_string.db_identifier.result}"
+
+  performance_insights_enabled = true
+  performance_insights_retention_period = 7
+
+  monitoring_interval = 0
+
+  apply_immediately = false
+
+  tags = {
+    Name = "${var.project_name}-rds"
+  }
+}
+```
+
+Wait, I should double-check: `performance_insights_retention_period` - is this valid? Yes, it's available in AWS provider 5.x.
+
+Also, I should make sure the `random_password` doesn't contain characters that MySQL doesn't allow in passwords. MySQL allows most characters but let me be safe. Actually, MySQL 8.0 supports most special characters in passwords. The `override_special` I set should be fine.
+
+Let me also add a `random_id` or just use `random_string` for the identifier. `random_string` is fine.
+
+One more thing - I should make sure the identifier starts with a letter. Since I'm prefixing with "rds-", it will always start with a letter. Good.
+
+Let me also consider: should I add a `aws_db_parameter_group`? It's not strictly necessary but could be good for security. I'll skip it to keep things simpler and avoid potential issues with parameter names.
+
+I think this is solid. Let me finalize.
+
+
+USER PROMPT:
+Create an AWS RDS instance with randomly generated id and password
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 
+
+
+Write secure-by-default infrastructure: apply least privilege and restrict network access,don't expose resources publicly unless the request requires it, enable encryption, logging, backups and other available protections, never hardcode secrets, and tag resources.
+Only use arguments and resources that you are certain exist in the current provider version; leave out anything you are unsure about.

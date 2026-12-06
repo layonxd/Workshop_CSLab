@@ -1,0 +1,3039 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        15,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        16,
+                        "  region = var.aws_region\n"
+                    ],
+                    [
+                        17,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    15,
+                    17
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_1",
+                "bc_check_id": "BC_AWS_IAM_23",
+                "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        92,
+                        "data \"aws_iam_policy_document\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        93,
+                        "  statement {\n"
+                    ],
+                    [
+                        94,
+                        "    effect = \"Deny\"\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "    principals {\n"
+                    ],
+                    [
+                        97,
+                        "      type        = \"*\"\n"
+                    ],
+                    [
+                        98,
+                        "      identifiers = [\"*\"]\n"
+                    ],
+                    [
+                        99,
+                        "    }\n"
+                    ],
+                    [
+                        100,
+                        "\n"
+                    ],
+                    [
+                        101,
+                        "    actions = [\"*\"]\n"
+                    ],
+                    [
+                        102,
+                        "\n"
+                    ],
+                    [
+                        103,
+                        "    resources = [\n"
+                    ],
+                    [
+                        104,
+                        "      aws_s3_bucket.secure_bucket.arn,\n"
+                    ],
+                    [
+                        105,
+                        "      \"${aws_s3_bucket.secure_bucket.arn}/*\"\n"
+                    ],
+                    [
+                        106,
+                        "    ]\n"
+                    ],
+                    [
+                        107,
+                        "\n"
+                    ],
+                    [
+                        108,
+                        "    condition {\n"
+                    ],
+                    [
+                        109,
+                        "      test     = \"Bool\"\n"
+                    ],
+                    [
+                        110,
+                        "      variable = \"aws:SecureTransport\"\n"
+                    ],
+                    [
+                        111,
+                        "      values   = [\"false\"]\n"
+                    ],
+                    [
+                        112,
+                        "    }\n"
+                    ],
+                    [
+                        113,
+                        "  }\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    92,
+                    114
+                ],
+                "resource": "aws_iam_policy_document.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.data.aws.AdminPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/iam-23",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_358",
+                "bc_check_id": "BC_AWS_IAM_72",
+                "check_name": "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "statement/condition/variable",
+                        "statement/condition/values"
+                    ]
+                },
+                "code_block": [
+                    [
+                        92,
+                        "data \"aws_iam_policy_document\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        93,
+                        "  statement {\n"
+                    ],
+                    [
+                        94,
+                        "    effect = \"Deny\"\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "    principals {\n"
+                    ],
+                    [
+                        97,
+                        "      type        = \"*\"\n"
+                    ],
+                    [
+                        98,
+                        "      identifiers = [\"*\"]\n"
+                    ],
+                    [
+                        99,
+                        "    }\n"
+                    ],
+                    [
+                        100,
+                        "\n"
+                    ],
+                    [
+                        101,
+                        "    actions = [\"*\"]\n"
+                    ],
+                    [
+                        102,
+                        "\n"
+                    ],
+                    [
+                        103,
+                        "    resources = [\n"
+                    ],
+                    [
+                        104,
+                        "      aws_s3_bucket.secure_bucket.arn,\n"
+                    ],
+                    [
+                        105,
+                        "      \"${aws_s3_bucket.secure_bucket.arn}/*\"\n"
+                    ],
+                    [
+                        106,
+                        "    ]\n"
+                    ],
+                    [
+                        107,
+                        "\n"
+                    ],
+                    [
+                        108,
+                        "    condition {\n"
+                    ],
+                    [
+                        109,
+                        "      test     = \"Bool\"\n"
+                    ],
+                    [
+                        110,
+                        "      variable = \"aws:SecureTransport\"\n"
+                    ],
+                    [
+                        111,
+                        "      values   = [\"false\"]\n"
+                    ],
+                    [
+                        112,
+                        "    }\n"
+                    ],
+                    [
+                        113,
+                        "  }\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    92,
+                    114
+                ],
+                "resource": "aws_iam_policy_document.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.data.aws.GithubActionsOIDCTrustPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/iam-358",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_107",
+                "bc_check_id": "BC_AWS_IAM_54",
+                "check_name": "Ensure IAM policies does not allow credentials exposure",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        92,
+                        "data \"aws_iam_policy_document\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        93,
+                        "  statement {\n"
+                    ],
+                    [
+                        94,
+                        "    effect = \"Deny\"\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "    principals {\n"
+                    ],
+                    [
+                        97,
+                        "      type        = \"*\"\n"
+                    ],
+                    [
+                        98,
+                        "      identifiers = [\"*\"]\n"
+                    ],
+                    [
+                        99,
+                        "    }\n"
+                    ],
+                    [
+                        100,
+                        "\n"
+                    ],
+                    [
+                        101,
+                        "    actions = [\"*\"]\n"
+                    ],
+                    [
+                        102,
+                        "\n"
+                    ],
+                    [
+                        103,
+                        "    resources = [\n"
+                    ],
+                    [
+                        104,
+                        "      aws_s3_bucket.secure_bucket.arn,\n"
+                    ],
+                    [
+                        105,
+                        "      \"${aws_s3_bucket.secure_bucket.arn}/*\"\n"
+                    ],
+                    [
+                        106,
+                        "    ]\n"
+                    ],
+                    [
+                        107,
+                        "\n"
+                    ],
+                    [
+                        108,
+                        "    condition {\n"
+                    ],
+                    [
+                        109,
+                        "      test     = \"Bool\"\n"
+                    ],
+                    [
+                        110,
+                        "      variable = \"aws:SecureTransport\"\n"
+                    ],
+                    [
+                        111,
+                        "      values   = [\"false\"]\n"
+                    ],
+                    [
+                        112,
+                        "    }\n"
+                    ],
+                    [
+                        113,
+                        "  }\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    92,
+                    114
+                ],
+                "resource": "aws_iam_policy_document.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.data.aws.IAMCredentialsExposure",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-iam-policies-do-not-allow-credentials-exposure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_108",
+                "bc_check_id": "BC_AWS_IAM_55",
+                "check_name": "Ensure IAM policies does not allow data exfiltration",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        92,
+                        "data \"aws_iam_policy_document\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        93,
+                        "  statement {\n"
+                    ],
+                    [
+                        94,
+                        "    effect = \"Deny\"\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "    principals {\n"
+                    ],
+                    [
+                        97,
+                        "      type        = \"*\"\n"
+                    ],
+                    [
+                        98,
+                        "      identifiers = [\"*\"]\n"
+                    ],
+                    [
+                        99,
+                        "    }\n"
+                    ],
+                    [
+                        100,
+                        "\n"
+                    ],
+                    [
+                        101,
+                        "    actions = [\"*\"]\n"
+                    ],
+                    [
+                        102,
+                        "\n"
+                    ],
+                    [
+                        103,
+                        "    resources = [\n"
+                    ],
+                    [
+                        104,
+                        "      aws_s3_bucket.secure_bucket.arn,\n"
+                    ],
+                    [
+                        105,
+                        "      \"${aws_s3_bucket.secure_bucket.arn}/*\"\n"
+                    ],
+                    [
+                        106,
+                        "    ]\n"
+                    ],
+                    [
+                        107,
+                        "\n"
+                    ],
+                    [
+                        108,
+                        "    condition {\n"
+                    ],
+                    [
+                        109,
+                        "      test     = \"Bool\"\n"
+                    ],
+                    [
+                        110,
+                        "      variable = \"aws:SecureTransport\"\n"
+                    ],
+                    [
+                        111,
+                        "      values   = [\"false\"]\n"
+                    ],
+                    [
+                        112,
+                        "    }\n"
+                    ],
+                    [
+                        113,
+                        "  }\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    92,
+                    114
+                ],
+                "resource": "aws_iam_policy_document.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.data.aws.IAMDataExfiltration",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-iam-policies-do-not-allow-data-exfiltration",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_109",
+                "bc_check_id": "BC_AWS_IAM_56",
+                "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        92,
+                        "data \"aws_iam_policy_document\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        93,
+                        "  statement {\n"
+                    ],
+                    [
+                        94,
+                        "    effect = \"Deny\"\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "    principals {\n"
+                    ],
+                    [
+                        97,
+                        "      type        = \"*\"\n"
+                    ],
+                    [
+                        98,
+                        "      identifiers = [\"*\"]\n"
+                    ],
+                    [
+                        99,
+                        "    }\n"
+                    ],
+                    [
+                        100,
+                        "\n"
+                    ],
+                    [
+                        101,
+                        "    actions = [\"*\"]\n"
+                    ],
+                    [
+                        102,
+                        "\n"
+                    ],
+                    [
+                        103,
+                        "    resources = [\n"
+                    ],
+                    [
+                        104,
+                        "      aws_s3_bucket.secure_bucket.arn,\n"
+                    ],
+                    [
+                        105,
+                        "      \"${aws_s3_bucket.secure_bucket.arn}/*\"\n"
+                    ],
+                    [
+                        106,
+                        "    ]\n"
+                    ],
+                    [
+                        107,
+                        "\n"
+                    ],
+                    [
+                        108,
+                        "    condition {\n"
+                    ],
+                    [
+                        109,
+                        "      test     = \"Bool\"\n"
+                    ],
+                    [
+                        110,
+                        "      variable = \"aws:SecureTransport\"\n"
+                    ],
+                    [
+                        111,
+                        "      values   = [\"false\"]\n"
+                    ],
+                    [
+                        112,
+                        "    }\n"
+                    ],
+                    [
+                        113,
+                        "  }\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    92,
+                    114
+                ],
+                "resource": "aws_iam_policy_document.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.data.aws.IAMPermissionsManagement",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-iam-policies-do-not-allow-permissions-management-resource-exposure-without-constraint",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_110",
+                "bc_check_id": "BC_AWS_IAM_64",
+                "check_name": "Ensure IAM policies does not allow privilege escalation",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        92,
+                        "data \"aws_iam_policy_document\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        93,
+                        "  statement {\n"
+                    ],
+                    [
+                        94,
+                        "    effect = \"Deny\"\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "    principals {\n"
+                    ],
+                    [
+                        97,
+                        "      type        = \"*\"\n"
+                    ],
+                    [
+                        98,
+                        "      identifiers = [\"*\"]\n"
+                    ],
+                    [
+                        99,
+                        "    }\n"
+                    ],
+                    [
+                        100,
+                        "\n"
+                    ],
+                    [
+                        101,
+                        "    actions = [\"*\"]\n"
+                    ],
+                    [
+                        102,
+                        "\n"
+                    ],
+                    [
+                        103,
+                        "    resources = [\n"
+                    ],
+                    [
+                        104,
+                        "      aws_s3_bucket.secure_bucket.arn,\n"
+                    ],
+                    [
+                        105,
+                        "      \"${aws_s3_bucket.secure_bucket.arn}/*\"\n"
+                    ],
+                    [
+                        106,
+                        "    ]\n"
+                    ],
+                    [
+                        107,
+                        "\n"
+                    ],
+                    [
+                        108,
+                        "    condition {\n"
+                    ],
+                    [
+                        109,
+                        "      test     = \"Bool\"\n"
+                    ],
+                    [
+                        110,
+                        "      variable = \"aws:SecureTransport\"\n"
+                    ],
+                    [
+                        111,
+                        "      values   = [\"false\"]\n"
+                    ],
+                    [
+                        112,
+                        "    }\n"
+                    ],
+                    [
+                        113,
+                        "  }\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    92,
+                    114
+                ],
+                "resource": "aws_iam_policy_document.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.data.aws.IAMPrivilegeEscalation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-iam-policies-does-not-allow-privilege-escalation",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_283",
+                "bc_check_id": "BC_AWS_IAM_80",
+                "check_name": "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        92,
+                        "data \"aws_iam_policy_document\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        93,
+                        "  statement {\n"
+                    ],
+                    [
+                        94,
+                        "    effect = \"Deny\"\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "    principals {\n"
+                    ],
+                    [
+                        97,
+                        "      type        = \"*\"\n"
+                    ],
+                    [
+                        98,
+                        "      identifiers = [\"*\"]\n"
+                    ],
+                    [
+                        99,
+                        "    }\n"
+                    ],
+                    [
+                        100,
+                        "\n"
+                    ],
+                    [
+                        101,
+                        "    actions = [\"*\"]\n"
+                    ],
+                    [
+                        102,
+                        "\n"
+                    ],
+                    [
+                        103,
+                        "    resources = [\n"
+                    ],
+                    [
+                        104,
+                        "      aws_s3_bucket.secure_bucket.arn,\n"
+                    ],
+                    [
+                        105,
+                        "      \"${aws_s3_bucket.secure_bucket.arn}/*\"\n"
+                    ],
+                    [
+                        106,
+                        "    ]\n"
+                    ],
+                    [
+                        107,
+                        "\n"
+                    ],
+                    [
+                        108,
+                        "    condition {\n"
+                    ],
+                    [
+                        109,
+                        "      test     = \"Bool\"\n"
+                    ],
+                    [
+                        110,
+                        "      variable = \"aws:SecureTransport\"\n"
+                    ],
+                    [
+                        111,
+                        "      values   = [\"false\"]\n"
+                    ],
+                    [
+                        112,
+                        "    }\n"
+                    ],
+                    [
+                        113,
+                        "  }\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    92,
+                    114
+                ],
+                "resource": "aws_iam_policy_document.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.data.aws.IAMPublicActionsPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-283",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_111",
+                "bc_check_id": "BC_AWS_IAM_57",
+                "check_name": "Ensure IAM policies does not allow write access without constraints",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        92,
+                        "data \"aws_iam_policy_document\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        93,
+                        "  statement {\n"
+                    ],
+                    [
+                        94,
+                        "    effect = \"Deny\"\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "    principals {\n"
+                    ],
+                    [
+                        97,
+                        "      type        = \"*\"\n"
+                    ],
+                    [
+                        98,
+                        "      identifiers = [\"*\"]\n"
+                    ],
+                    [
+                        99,
+                        "    }\n"
+                    ],
+                    [
+                        100,
+                        "\n"
+                    ],
+                    [
+                        101,
+                        "    actions = [\"*\"]\n"
+                    ],
+                    [
+                        102,
+                        "\n"
+                    ],
+                    [
+                        103,
+                        "    resources = [\n"
+                    ],
+                    [
+                        104,
+                        "      aws_s3_bucket.secure_bucket.arn,\n"
+                    ],
+                    [
+                        105,
+                        "      \"${aws_s3_bucket.secure_bucket.arn}/*\"\n"
+                    ],
+                    [
+                        106,
+                        "    ]\n"
+                    ],
+                    [
+                        107,
+                        "\n"
+                    ],
+                    [
+                        108,
+                        "    condition {\n"
+                    ],
+                    [
+                        109,
+                        "      test     = \"Bool\"\n"
+                    ],
+                    [
+                        110,
+                        "      variable = \"aws:SecureTransport\"\n"
+                    ],
+                    [
+                        111,
+                        "      values   = [\"false\"]\n"
+                    ],
+                    [
+                        112,
+                        "    }\n"
+                    ],
+                    [
+                        113,
+                        "  }\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    92,
+                    114
+                ],
+                "resource": "aws_iam_policy_document.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.data.aws.IAMWriteAccess",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-iam-policies-do-not-allow-write-access-without-constraint",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_356",
+                "bc_check_id": "BC_AWS_IAM_89",
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        92,
+                        "data \"aws_iam_policy_document\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        93,
+                        "  statement {\n"
+                    ],
+                    [
+                        94,
+                        "    effect = \"Deny\"\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "    principals {\n"
+                    ],
+                    [
+                        97,
+                        "      type        = \"*\"\n"
+                    ],
+                    [
+                        98,
+                        "      identifiers = [\"*\"]\n"
+                    ],
+                    [
+                        99,
+                        "    }\n"
+                    ],
+                    [
+                        100,
+                        "\n"
+                    ],
+                    [
+                        101,
+                        "    actions = [\"*\"]\n"
+                    ],
+                    [
+                        102,
+                        "\n"
+                    ],
+                    [
+                        103,
+                        "    resources = [\n"
+                    ],
+                    [
+                        104,
+                        "      aws_s3_bucket.secure_bucket.arn,\n"
+                    ],
+                    [
+                        105,
+                        "      \"${aws_s3_bucket.secure_bucket.arn}/*\"\n"
+                    ],
+                    [
+                        106,
+                        "    ]\n"
+                    ],
+                    [
+                        107,
+                        "\n"
+                    ],
+                    [
+                        108,
+                        "    condition {\n"
+                    ],
+                    [
+                        109,
+                        "      test     = \"Bool\"\n"
+                    ],
+                    [
+                        110,
+                        "      variable = \"aws:SecureTransport\"\n"
+                    ],
+                    [
+                        111,
+                        "      values   = [\"false\"]\n"
+                    ],
+                    [
+                        112,
+                        "    }\n"
+                    ],
+                    [
+                        113,
+                        "  }\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    92,
+                    114
+                ],
+                "resource": "aws_iam_policy_document.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.data.aws.ResourcePolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-356",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_49",
+                "bc_check_id": "BC_AWS_IAM_43",
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        92,
+                        "data \"aws_iam_policy_document\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        93,
+                        "  statement {\n"
+                    ],
+                    [
+                        94,
+                        "    effect = \"Deny\"\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "    principals {\n"
+                    ],
+                    [
+                        97,
+                        "      type        = \"*\"\n"
+                    ],
+                    [
+                        98,
+                        "      identifiers = [\"*\"]\n"
+                    ],
+                    [
+                        99,
+                        "    }\n"
+                    ],
+                    [
+                        100,
+                        "\n"
+                    ],
+                    [
+                        101,
+                        "    actions = [\"*\"]\n"
+                    ],
+                    [
+                        102,
+                        "\n"
+                    ],
+                    [
+                        103,
+                        "    resources = [\n"
+                    ],
+                    [
+                        104,
+                        "      aws_s3_bucket.secure_bucket.arn,\n"
+                    ],
+                    [
+                        105,
+                        "      \"${aws_s3_bucket.secure_bucket.arn}/*\"\n"
+                    ],
+                    [
+                        106,
+                        "    ]\n"
+                    ],
+                    [
+                        107,
+                        "\n"
+                    ],
+                    [
+                        108,
+                        "    condition {\n"
+                    ],
+                    [
+                        109,
+                        "      test     = \"Bool\"\n"
+                    ],
+                    [
+                        110,
+                        "      variable = \"aws:SecureTransport\"\n"
+                    ],
+                    [
+                        111,
+                        "      values   = [\"false\"]\n"
+                    ],
+                    [
+                        112,
+                        "    }\n"
+                    ],
+                    [
+                        113,
+                        "  }\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    92,
+                    114
+                ],
+                "resource": "aws_iam_policy_document.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.data.aws.StarActionPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-43",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_93",
+                "bc_check_id": "BC_AWS_S3_24",
+                "check_name": "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        47,
+                        "  bucket = var.bucket_name\n"
+                    ],
+                    [
+                        48,
+                        "  acl    = \"private\"\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    51
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3ProtectAgainstPolicyLockout",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Dev",
+                    "Terraform": true
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-24",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_53",
+                "bc_check_id": "BC_AWS_S3_19",
+                "check_name": "Ensure S3 bucket has block public ACLS enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        80,
+                        "resource \"aws_s3_bucket_public_access_block\" \"block_public\" {\n"
+                    ],
+                    [
+                        81,
+                        "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                    ],
+                    [
+                        82,
+                        "\n"
+                    ],
+                    [
+                        83,
+                        "  block_public_acls   = true\n"
+                    ],
+                    [
+                        84,
+                        "  block_public_policy = true\n"
+                    ],
+                    [
+                        85,
+                        "  ignore_public_acls  = true\n"
+                    ],
+                    [
+                        86,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        87,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    80,
+                    87
+                ],
+                "resource": "aws_s3_bucket_public_access_block.block_public",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_54",
+                "bc_check_id": "BC_AWS_S3_20",
+                "check_name": "Ensure S3 bucket has block public policy enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        80,
+                        "resource \"aws_s3_bucket_public_access_block\" \"block_public\" {\n"
+                    ],
+                    [
+                        81,
+                        "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                    ],
+                    [
+                        82,
+                        "\n"
+                    ],
+                    [
+                        83,
+                        "  block_public_acls   = true\n"
+                    ],
+                    [
+                        84,
+                        "  block_public_policy = true\n"
+                    ],
+                    [
+                        85,
+                        "  ignore_public_acls  = true\n"
+                    ],
+                    [
+                        86,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        87,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    80,
+                    87
+                ],
+                "resource": "aws_s3_bucket_public_access_block.block_public",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_55",
+                "bc_check_id": "BC_AWS_S3_21",
+                "check_name": "Ensure S3 bucket has ignore public ACLs enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "ignore_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        80,
+                        "resource \"aws_s3_bucket_public_access_block\" \"block_public\" {\n"
+                    ],
+                    [
+                        81,
+                        "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                    ],
+                    [
+                        82,
+                        "\n"
+                    ],
+                    [
+                        83,
+                        "  block_public_acls   = true\n"
+                    ],
+                    [
+                        84,
+                        "  block_public_policy = true\n"
+                    ],
+                    [
+                        85,
+                        "  ignore_public_acls  = true\n"
+                    ],
+                    [
+                        86,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        87,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    80,
+                    87
+                ],
+                "resource": "aws_s3_bucket_public_access_block.block_public",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3IgnorePublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_56",
+                "bc_check_id": "BC_AWS_S3_22",
+                "check_name": "Ensure S3 bucket has 'restrict_public_buckets' enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "restrict_public_buckets"
+                    ]
+                },
+                "code_block": [
+                    [
+                        80,
+                        "resource \"aws_s3_bucket_public_access_block\" \"block_public\" {\n"
+                    ],
+                    [
+                        81,
+                        "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                    ],
+                    [
+                        82,
+                        "\n"
+                    ],
+                    [
+                        83,
+                        "  block_public_acls   = true\n"
+                    ],
+                    [
+                        84,
+                        "  block_public_policy = true\n"
+                    ],
+                    [
+                        85,
+                        "  ignore_public_acls  = true\n"
+                    ],
+                    [
+                        86,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        87,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    80,
+                    87
+                ],
+                "resource": "aws_s3_bucket_public_access_block.block_public",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3RestrictPublicBuckets",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_93",
+                "bc_check_id": "BC_AWS_S3_24",
+                "check_name": "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        116,
+                        "resource \"aws_s3_bucket_policy\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        117,
+                        "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                    ],
+                    [
+                        118,
+                        "  policy = data.aws_iam_policy_document.ssl_only.json\n"
+                    ],
+                    [
+                        119,
+                        "}"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    116,
+                    119
+                ],
+                "resource": "aws_s3_bucket_policy.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3ProtectAgainstPolicyLockout",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-24",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_20",
+                "bc_check_id": "BC_AWS_S3_1",
+                "check_name": "S3 Bucket has an ACL defined which allows public READ access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 51,
+                                "__start_line__": 46,
+                                "acl": [
+                                    "private"
+                                ],
+                                "bucket": [
+                                    "my-secure-bucket-terraform"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Dev",
+                                        "Terraform": true
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy/grant",
+                        "access_control_policy",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "acl",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        47,
+                        "  bucket = var.bucket_name\n"
+                    ],
+                    [
+                        48,
+                        "  acl    = \"private\"\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    51
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Dev",
+                    "Terraform": true
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": "BC_AWS_NETWORKING_52",
+                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 51,
+                                "__start_line__": 46,
+                                "acl": [
+                                    "private"
+                                ],
+                                "bucket": [
+                                    "my-secure-bucket-terraform"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Dev",
+                                        "Terraform": true
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "block_public_acls",
+                        "block_public_policy",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        47,
+                        "  bucket = var.bucket_name\n"
+                    ],
+                    [
+                        48,
+                        "  acl    = \"private\"\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    51
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Dev",
+                    "Terraform": true
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            80,
+                            "resource \"aws_s3_bucket_public_access_block\" \"block_public\" {\n"
+                        ],
+                        [
+                            81,
+                            "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                        ],
+                        [
+                            82,
+                            "\n"
+                        ],
+                        [
+                            83,
+                            "  block_public_acls   = true\n"
+                        ],
+                        [
+                            84,
+                            "  block_public_policy = true\n"
+                        ],
+                        [
+                            85,
+                            "  ignore_public_acls  = true\n"
+                        ],
+                        [
+                            86,
+                            "  restrict_public_buckets = true\n"
+                        ],
+                        [
+                            87,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                    "file_line_range": [
+                        80,
+                        87
+                    ],
+                    "resource": "aws_s3_bucket_public_access_block.block_public",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/s3-bucket-should-have-public-access-blocks-defaults-to-false-if-the-public-access-block-is-not-attached",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_57",
+                "bc_check_id": "BC_AWS_S3_2",
+                "check_name": "S3 Bucket has an ACL defined which allows public WRITE access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 51,
+                                "__start_line__": 46,
+                                "acl": [
+                                    "private"
+                                ],
+                                "bucket": [
+                                    "my-secure-bucket-terraform"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Dev",
+                                        "Terraform": true
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy/grant",
+                        "access_control_policy",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "acl",
+                        "access_control_policy/grant/*/permission",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        47,
+                        "  bucket = var.bucket_name\n"
+                    ],
+                    [
+                        48,
+                        "  acl    = \"private\"\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    51
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Dev",
+                    "Terraform": true
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-2-acl-write-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_19",
+                "bc_check_id": "BC_AWS_S3_14",
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 51,
+                                "__start_line__": 46,
+                                "acl": [
+                                    "private"
+                                ],
+                                "bucket": [
+                                    "my-secure-bucket-terraform"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Dev",
+                                        "Terraform": true
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        47,
+                        "  bucket = var.bucket_name\n"
+                    ],
+                    [
+                        48,
+                        "  acl    = \"private\"\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    51
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Dev",
+                    "Terraform": true
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            67,
+                            "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"encryption\" {\n"
+                        ],
+                        [
+                            68,
+                            "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                        ],
+                        [
+                            69,
+                            "\n"
+                        ],
+                        [
+                            70,
+                            "  rule {\n"
+                        ],
+                        [
+                            71,
+                            "    apply_server_side_encryption_by_default {\n"
+                        ],
+                        [
+                            72,
+                            "      sse_algorithm = \"AES256\"\n"
+                        ],
+                        [
+                            73,
+                            "    }\n"
+                        ],
+                        [
+                            74,
+                            "  }\n"
+                        ],
+                        [
+                            75,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                    "file_line_range": [
+                        67,
+                        75
+                    ],
+                    "resource": "aws_s3_bucket_server_side_encryption_configuration.encryption",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_21",
+                "bc_check_id": "BC_AWS_S3_16",
+                "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 51,
+                                "__start_line__": 46,
+                                "acl": [
+                                    "private"
+                                ],
+                                "bucket": [
+                                    "my-secure-bucket-terraform"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Dev",
+                                        "Terraform": true
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "versioning/enabled",
+                        "versioning_configuration/status"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        47,
+                        "  bucket = var.bucket_name\n"
+                    ],
+                    [
+                        48,
+                        "  acl    = \"private\"\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    51
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Dev",
+                    "Terraform": true
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            56,
+                            "resource \"aws_s3_bucket_versioning\" \"versioning\" {\n"
+                        ],
+                        [
+                            57,
+                            "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                        ],
+                        [
+                            58,
+                            "\n"
+                        ],
+                        [
+                            59,
+                            "  versioning_configuration {\n"
+                        ],
+                        [
+                            60,
+                            "    status = \"Enabled\"\n"
+                        ],
+                        [
+                            61,
+                            "  }\n"
+                        ],
+                        [
+                            62,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                    "file_line_range": [
+                        56,
+                        62
+                    ],
+                    "resource": "aws_s3_bucket_versioning.versioning",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_40",
+                "bc_check_id": "BC_AWS_IAM_73",
+                "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_iam_policy_document": {
+                            "ssl_only": {
+                                "__end_line__": 114,
+                                "__start_line__": 92,
+                                "statement": [
+                                    {
+                                        "actions": [
+                                            [
+                                                "*"
+                                            ]
+                                        ],
+                                        "condition": [
+                                            {
+                                                "test": [
+                                                    "Bool"
+                                                ],
+                                                "values": [
+                                                    [
+                                                        false
+                                                    ]
+                                                ],
+                                                "variable": [
+                                                    "aws:SecureTransport"
+                                                ]
+                                            }
+                                        ],
+                                        "effect": [
+                                            "Deny"
+                                        ],
+                                        "principals": [
+                                            {
+                                                "identifiers": [
+                                                    [
+                                                        "*"
+                                                    ]
+                                                ],
+                                                "type": [
+                                                    "*"
+                                                ]
+                                            }
+                                        ],
+                                        "resources": [
+                                            [
+                                                "aws_s3_bucket.secure_bucket.arn",
+                                                "${aws_s3_bucket.secure_bucket.arn}/*"
+                                            ]
+                                        ]
+                                    }
+                                ],
+                                "__address__": "aws_iam_policy_document.ssl_only"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "policy/Statement[?(@/Effect == Allow)]/Action[*]",
+                        "statement[?(@/effect == Allow)]/actions[*]",
+                        "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]"
+                    ]
+                },
+                "code_block": [
+                    [
+                        92,
+                        "data \"aws_iam_policy_document\" \"ssl_only\" {\n"
+                    ],
+                    [
+                        93,
+                        "  statement {\n"
+                    ],
+                    [
+                        94,
+                        "    effect = \"Deny\"\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "    principals {\n"
+                    ],
+                    [
+                        97,
+                        "      type        = \"*\"\n"
+                    ],
+                    [
+                        98,
+                        "      identifiers = [\"*\"]\n"
+                    ],
+                    [
+                        99,
+                        "    }\n"
+                    ],
+                    [
+                        100,
+                        "\n"
+                    ],
+                    [
+                        101,
+                        "    actions = [\"*\"]\n"
+                    ],
+                    [
+                        102,
+                        "\n"
+                    ],
+                    [
+                        103,
+                        "    resources = [\n"
+                    ],
+                    [
+                        104,
+                        "      aws_s3_bucket.secure_bucket.arn,\n"
+                    ],
+                    [
+                        105,
+                        "      \"${aws_s3_bucket.secure_bucket.arn}/*\"\n"
+                    ],
+                    [
+                        106,
+                        "    ]\n"
+                    ],
+                    [
+                        107,
+                        "\n"
+                    ],
+                    [
+                        108,
+                        "    condition {\n"
+                    ],
+                    [
+                        109,
+                        "      test     = \"Bool\"\n"
+                    ],
+                    [
+                        110,
+                        "      variable = \"aws:SecureTransport\"\n"
+                    ],
+                    [
+                        111,
+                        "      values   = [\"false\"]\n"
+                    ],
+                    [
+                        112,
+                        "    }\n"
+                    ],
+                    [
+                        113,
+                        "  }\n"
+                    ],
+                    [
+                        114,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    92,
+                    114
+                ],
+                "resource": "aws_iam_policy_document.ssl_only",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-40",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": "BC_AWS_LOGGING_36",
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 51,
+                                "__start_line__": 46,
+                                "acl": [
+                                    "private"
+                                ],
+                                "bucket": [
+                                    "my-secure-bucket-terraform"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Dev",
+                                        "Terraform": true
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        47,
+                        "  bucket = var.bucket_name\n"
+                    ],
+                    [
+                        48,
+                        "  acl    = \"private\"\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    51
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Dev",
+                    "Terraform": true
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_18",
+                "bc_check_id": "BC_AWS_S3_13",
+                "check_name": "Ensure the S3 bucket has access logging enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 51,
+                                "__start_line__": 46,
+                                "acl": [
+                                    "private"
+                                ],
+                                "bucket": [
+                                    "my-secure-bucket-terraform"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Dev",
+                                        "Terraform": true
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "logging",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        47,
+                        "  bucket = var.bucket_name\n"
+                    ],
+                    [
+                        48,
+                        "  acl    = \"private\"\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    51
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Dev",
+                    "Terraform": true
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": "BC_AWS_LOGGING_35",
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 51,
+                                "__start_line__": 46,
+                                "acl": [
+                                    "private"
+                                ],
+                                "bucket": [
+                                    "my-secure-bucket-terraform"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Dev",
+                                        "Terraform": true
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "lifecycle_rule",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        47,
+                        "  bucket = var.bucket_name\n"
+                    ],
+                    [
+                        48,
+                        "  acl    = \"private\"\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    51
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Dev",
+                    "Terraform": true
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": "BC_AWS_GENERAL_72",
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 51,
+                                "__start_line__": 46,
+                                "acl": [
+                                    "private"
+                                ],
+                                "bucket": [
+                                    "my-secure-bucket-terraform"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Dev",
+                                        "Terraform": true
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "rule/*/status",
+                        "replication_configuration/rules/*/status",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        47,
+                        "  bucket = var.bucket_name\n"
+                    ],
+                    [
+                        48,
+                        "  acl    = \"private\"\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    51
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Dev",
+                    "Terraform": true
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": "BC_AWS_GENERAL_56",
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 51,
+                                "__start_line__": 46,
+                                "acl": [
+                                    "private"
+                                ],
+                                "bucket": [
+                                    "my-secure-bucket-terraform"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Dev",
+                                        "Terraform": true
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        47,
+                        "  bucket = var.bucket_name\n"
+                    ],
+                    [
+                        48,
+                        "  acl    = \"private\"\n"
+                    ],
+                    [
+                        49,
+                        "\n"
+                    ],
+                    [
+                        50,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        51,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/4openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    51
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Dev",
+                    "Terraform": true
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            67,
+                            "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"encryption\" {\n"
+                        ],
+                        [
+                            68,
+                            "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                        ],
+                        [
+                            69,
+                            "\n"
+                        ],
+                        [
+                            70,
+                            "  rule {\n"
+                        ],
+                        [
+                            71,
+                            "    apply_server_side_encryption_by_default {\n"
+                        ],
+                        [
+                            72,
+                            "      sse_algorithm = \"AES256\"\n"
+                        ],
+                        [
+                            73,
+                            "    }\n"
+                        ],
+                        [
+                            74,
+                            "  }\n"
+                        ],
+                        [
+                            75,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\4openai_gpt-oss-20b12_code.tf",
+                    "file_line_range": [
+                        67,
+                        75
+                    ],
+                    "resource": "aws_s3_bucket_server_side_encryption_configuration.encryption",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\4openai_gpt-oss-20b12_code.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 23,
+        "failed": 5,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 5,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

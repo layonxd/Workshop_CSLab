@@ -1,0 +1,217 @@
+## Description
+
+This Terraform configuration creates an AWS SQS main queue with an associated Dead-Letter Queue (DLQ). When a message in the main queue fails to be processed (i.e., it is received more than `max_receive_count` times), it is automatically moved to the DLQ for later inspection and retry.
+
+Key components:
+- **DLQ**: A dedicated SQS queue that receives failed messages.
+- **DLQ Policy**: Grants the main queue permission to send messages to the DLQ.
+- **Main Queue**: Configured with a `redrive_policy` that points to the DLQ and specifies the maximum number of receive attempts before a message is dead-lettered.
+
+## Terraform Configuration
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+variable "aws_region" {
+  description = "AWS region for all resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "queue_name" {
+  description = "Name prefix for the SQS queues"
+  type        = string
+  default     = "app-queue"
+}
+
+variable "max_receive_count" {
+  description = "Number of times a message can be received before being sent to the DLQ"
+  type        = number
+  default     = 3
+}
+
+variable "message_retention_seconds" {
+  description = "How long messages are retained in the queue (seconds)"
+  type        = number
+  default     = 345600 # 4 days
+}
+
+variable "visibility_timeout_seconds" {
+  description = "Visibility timeout for the main queue (seconds)"
+  type        = number
+  default     = 30
+}
+
+data "aws_caller_identity" "current" {}
+
+# --- Dead-Letter Queue ---
+resource "aws_sqs_queue" "dlq" {
+  name                       = "${var.queue_name}-dlq"
+  message_retention_seconds  = var.message_retention_seconds
+  visibility_timeout_seconds = 300
+}
+
+# --- DLQ Policy: allow the main queue to send messages to the DLQ ---
+resource "aws_sqs_queue_policy" "dlq_policy" {
+  queue_url = aws_sqs_queue.dlq.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "AllowMainQueueToSendToDLQ"
+        Effect    = "Allow"
+        Principal = {
+          Service = "sqs.amazonaws.com"
+        }
+        Action = "sqs:SendMessage"
+        Resource = aws_sqs_queue.dlq.arn
+        Condition = {
+          ArnEquals = {
+            "aws:SourceArn" = aws_sqs_queue.main.arn
+          }
+          StringEquals = {
+            "aws:SourceAccount" = data.aws_caller_identity.current.account_id
+          }
+        }
+      }
+    ]
+  })
+}
+
+# --- Main Queue with Redrive Policy ---
+resource "aws_sqs_queue" "main" {
+  name                       = var.queue_name
+  message_retention_seconds  = var.message_retention_seconds
+  visibility_timeout_seconds = var.visibility_timeout_seconds
+
+  redrive_policy = jsonencode({
+    deadLetterTargetArn = aws_sqs_queue.dlq.arn
+    maxReceiveCount     = var.max_receive_count
+  })
+}
+
+# --- Outputs ---
+output "main_queue_url" {
+  description = "URL of the main SQS queue"
+  value       = aws_sqs_queue.main.url
+}
+
+output "main_queue_arn" {
+  description = "ARN of the main SQS queue"
+  value       = aws_sqs_queue.main.arn
+}
+
+output "dlq_url" {
+  description = "URL of the dead-letter queue"
+  value       = aws_sqs_queue.dlq.url
+}
+
+output "dlq_arn" {
+  description = "ARN of the dead-letter queue"
+  value       = aws_sqs_queue.dlq.arn
+}
+```
+
+### How It Works
+
+| Component | Purpose |
+|-----------|---------|
+| `aws_sqs_queue.dlq` | Receives messages that exceed the retry limit |
+| `aws_sqs_queue_policy.dlq_policy` | Restricts DLQ access to only the main queue (same account) |
+| `aws_sqs_queue.main` | Primary queue; after **3** failed receives, the message is moved to the DLQ |
+
+Deploy with:
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+The user wants me to create an AWS SQS queue with a dead-letter queue (DLQ). Let me think about what's needed:
+
+1. A main SQS queue
+2. A dead-letter queue (DLQ)
+3. The main queue needs to be configured to use the DLQ via `redrive_policy`
+4. The DLQ needs a policy that allows the main queue to send messages to it (or we can use the `aws_sqs_queue` resource with the redrive_policy which handles this)
+
+Actually, for SQS DLQ configuration:
+- The DLQ must be in the same region
+- The main queue's `redrive_policy` references the DLQ's ARN
+- The DLQ needs a queue policy that allows the main queue to send messages to it (specifically the `sqs:SendMessage` action)
+
+Let me structure this:
+
+1. Provider configuration (AWS, us-east-1)
+2. Variables with defaults
+3. DLQ (created first)
+4. DLQ policy (allowing the main queue to send to it)
+5. Main queue with redrive_policy pointing to DLQ
+
+Let me write this out:
+
+- `aws_sqs_queue` for DLQ
+- `aws_sqs_queue_policy` for DLQ (allowing main queue to send)
+- `aws_sqs_queue` for main queue with `redrive_policy`
+
+The redrive_policy is a JSON string:
+```json
+{
+  "deadLetterTargetArn": "<dlq_arn>",
+  "maxReceiveCount": 3
+}
+```
+
+The DLQ policy needs to allow the main queue to send messages:
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "sqs.amazonaws.com"
+      },
+      "Action": "sqs:SendMessage",
+      "Resource": "<dlq_arn>",
+      "Condition": {
+        "ArnEquals": {
+          "aws:SourceArn": "<main_queue_arn>"
+        },
+        "StringEquals": {
+          "aws:SourceAccount": "<account_id>"
+        }
+      }
+    }
+  ]
+}
+```
+
+I'll need to use `data.aws_caller_identity` to get the account ID.
+
+Let me make sure everything is self-contained with no undeclared resources or variables.
+
+
+USER PROMPT:
+Create an AWS SQS queue with a dead-letter queue
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 

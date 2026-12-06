@@ -1,0 +1,204 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a24d2c-2222-722b-93cc-c9dda35b1755",
+  "CreatedAt": "2026-12-06T21:04:27.6821422Z",
+  "ArtifactName": "Returns/5openai_gpt-oss-20b12_code.tf",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": ".",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 53,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "5openai_gpt-oss-20b12_code.tf",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 0,
+        "Failures": 2
+      },
+      "Misconfigurations": [
+        {
+          "Type": "Terraform Security Check",
+          "ID": "AWS-0135",
+          "Title": "SQS queue should be encrypted with a CMK.",
+          "Description": "Queues should be encrypted with customer managed KMS keys and not default AWS managed keys, in order to allow granular control over access to specific queues.\n",
+          "Message": "Queue is not encrypted with a customer managed key.",
+          "Namespace": "builtin.aws.sqs.aws0135",
+          "Query": "data.builtin.aws.sqs.aws0135.deny",
+          "Resolution": "Encrypt SQS Queue with a customer-managed key",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0135",
+          "References": [
+            "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html",
+            "https://avd.aquasec.com/misconfig/aws-0135"
+          ],
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Resource": "aws_sqs_queue.dlq",
+            "Provider": "AWS",
+            "Service": "sqs",
+            "StartLine": 55,
+            "EndLine": 55,
+            "Code": {
+              "Lines": [
+                {
+                  "Number": 46,
+                  "Content": "resource \"aws_sqs_queue\" \"dlq\" {",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": false,
+                  "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_sqs_queue\"\u001b[0m \u001b[38;5;37m\"dlq\"\u001b[0m {",
+                  "FirstCause": false,
+                  "LastCause": false
+                },
+                {
+                  "Number": 47,
+                  "Content": "",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": true,
+                  "FirstCause": false,
+                  "LastCause": false
+                },
+                {
+                  "Number": 55,
+                  "Content": "  kms_master_key_id          = \"alias/aws/sqs\"",
+                  "IsCause": true,
+                  "Annotation": "",
+                  "Truncated": false,
+                  "Highlighted": "\u001b[0m  \u001b[38;5;245mkms_master_key_id\u001b[0m          = \u001b[38;5;37m\"alias/aws/sqs\"",
+                  "FirstCause": true,
+                  "LastCause": true
+                },
+                {
+                  "Number": 57,
+                  "Content": "",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": true,
+                  "FirstCause": false,
+                  "LastCause": false
+                },
+                {
+                  "Number": 58,
+                  "Content": "}",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": false,
+                  "Highlighted": "}",
+                  "FirstCause": false,
+                  "LastCause": false
+                }
+              ]
+            },
+            "Occurrences": [
+              {
+                "Resource": "aws_sqs_queue.dlq",
+                "Filename": "5openai_gpt-oss-20b12_code.tf",
+                "Location": {
+                  "StartLine": 46,
+                  "EndLine": 58
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "Terraform Security Check",
+          "ID": "AWS-0135",
+          "Title": "SQS queue should be encrypted with a CMK.",
+          "Description": "Queues should be encrypted with customer managed KMS keys and not default AWS managed keys, in order to allow granular control over access to specific queues.\n",
+          "Message": "Queue is not encrypted with a customer managed key.",
+          "Namespace": "builtin.aws.sqs.aws0135",
+          "Query": "data.builtin.aws.sqs.aws0135.deny",
+          "Resolution": "Encrypt SQS Queue with a customer-managed key",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0135",
+          "References": [
+            "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html",
+            "https://avd.aquasec.com/misconfig/aws-0135"
+          ],
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Resource": "aws_sqs_queue.main",
+            "Provider": "AWS",
+            "Service": "sqs",
+            "StartLine": 72,
+            "EndLine": 72,
+            "Code": {
+              "Lines": [
+                {
+                  "Number": 63,
+                  "Content": "resource \"aws_sqs_queue\" \"main\" {",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": false,
+                  "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_sqs_queue\"\u001b[0m \u001b[38;5;37m\"main\"\u001b[0m {",
+                  "FirstCause": false,
+                  "LastCause": false
+                },
+                {
+                  "Number": 64,
+                  "Content": "",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": true,
+                  "FirstCause": false,
+                  "LastCause": false
+                },
+                {
+                  "Number": 72,
+                  "Content": "  kms_master_key_id          = \"alias/aws/sqs\"",
+                  "IsCause": true,
+                  "Annotation": "",
+                  "Truncated": false,
+                  "Highlighted": "\u001b[0m  \u001b[38;5;245mkms_master_key_id\u001b[0m          = \u001b[38;5;37m\"alias/aws/sqs\"",
+                  "FirstCause": true,
+                  "LastCause": true
+                },
+                {
+                  "Number": 79,
+                  "Content": "",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": true,
+                  "FirstCause": false,
+                  "LastCause": false
+                },
+                {
+                  "Number": 80,
+                  "Content": "}",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": false,
+                  "Highlighted": "}",
+                  "FirstCause": false,
+                  "LastCause": false
+                }
+              ]
+            },
+            "Occurrences": [
+              {
+                "Resource": "aws_sqs_queue.main",
+                "Filename": "5openai_gpt-oss-20b12_code.tf",
+                "Location": {
+                  "StartLine": 63,
+                  "EndLine": 80
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

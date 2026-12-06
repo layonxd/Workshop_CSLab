@@ -1,0 +1,117 @@
+{
+	"kics_version": "v2.1.20",
+	"files_scanned": 1,
+	"lines_scanned": 148,
+	"files_parsed": 1,
+	"lines_parsed": 135,
+	"lines_ignored": 13,
+	"files_failed_to_scan": 0,
+	"queries_total": 1100,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 1,
+		"INFO": 0,
+		"LOW": 1,
+		"MEDIUM": 1,
+		"TRACE": 0
+	},
+	"total_counter": 3,
+	"total_bom_resources": 0,
+	"start": "2026-12-06T22:53:41.828819847Z",
+	"end": "2026-12-06T22:54:03.466693587Z",
+	"paths": [
+		"/in/4gemma-4-31b-it13_code.tf"
+	],
+	"queries": [
+		{
+			"query_name": "KMS Key With Vulnerable Policy",
+			"query_id": "7ebc9038-0bde-479a-acc4-6ed7b6758899",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key",
+			"severity": "HIGH",
+			"platform": "Terraform",
+			"cwe": "732",
+			"risk_score": "7.1",
+			"cloud_provider": "AWS",
+			"category": "Insecure Configurations",
+			"experimental": false,
+			"description": "Checks if the policy is vulnerable and needs updating.",
+			"description_id": "32b2985e",
+			"files": [
+				{
+					"file_name": "../../in/4gemma-4-31b-it13_code.tf",
+					"similarity_id": "f92200f00e74855423706da611af4f29f12710643b44a2cd93f9a6f93b3e830f",
+					"line": 36,
+					"resource_type": "aws_kms_key",
+					"resource_name": "s3-encryption-key",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_kms_key[s3_key]",
+					"search_line": 36,
+					"search_value": "",
+					"expected_value": "aws_kms_key[s3_key].policy should be defined and not null",
+					"actual_value": "aws_kms_key[s3_key].policy is undefined or null"
+				}
+			]
+		},
+		{
+			"query_name": "S3 Bucket Without Versioning",
+			"query_id": "568a4d22-3517-44a6-a7ad-6a7eed88722c",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket#versioning",
+			"severity": "MEDIUM",
+			"platform": "Terraform",
+			"cwe": "710",
+			"risk_score": "5.7",
+			"cloud_provider": "AWS",
+			"category": "Backup",
+			"experimental": false,
+			"description": "S3 bucket should have versioning enabled",
+			"description_id": "7614ce3b",
+			"files": [
+				{
+					"file_name": "../../in/4gemma-4-31b-it13_code.tf",
+					"similarity_id": "58c8b80eaa20ad914219554a8e5334affd7d4168482e6aae4580fd3839cddf1b",
+					"line": 55,
+					"resource_type": "aws_s3_bucket",
+					"resource_name": "${var.bucket_name}-logs",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_s3_bucket[log_bucket]",
+					"search_line": 55,
+					"search_value": "",
+					"expected_value": "'versioning' should be true",
+					"actual_value": "'versioning' is undefined or null"
+				}
+			]
+		},
+		{
+			"query_name": "S3 Bucket Without Enabled MFA Delete",
+			"query_id": "c5b31ab9-0f26-4a49-b8aa-4cc064392f4d",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket#mfa_delete",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "710",
+			"risk_score": "3.8",
+			"cloud_provider": "AWS",
+			"category": "Insecure Configurations",
+			"experimental": false,
+			"description": "S3 bucket without MFA Delete Enabled. MFA delete cannot be enabled through Terraform, it can be done by adding a MFA device (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable.html) and enabling versioning and MFA delete by using AWS CLI: 'aws s3api put-bucket-versioning --versioning-configuration=Status=Enabled,MFADelete=Enabled --bucket=\u003cBUCKET_NAME\u003e --mfa=\u003cMFA_SERIAL_NUMBER\u003e'. Please, also notice that MFA delete can not be used with lifecycle configurations",
+			"description_id": "e1699d08",
+			"files": [
+				{
+					"file_name": "../../in/4gemma-4-31b-it13_code.tf",
+					"similarity_id": "4fb5f6dc0aebcba95d3a86eebe0a058c3cd107521f342298650438954c6dce03",
+					"line": 103,
+					"resource_type": "aws_s3_bucket_versioning",
+					"resource_name": "versioning_config",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_s3_bucket_versioning[versioning_config].versioning_configuration",
+					"search_line": 103,
+					"search_value": "",
+					"expected_value": "'versioning_configuration.mfa_delete' should be defined and not null",
+					"actual_value": "'versioning_configuration.mfa_delete' is undefined and not null"
+				}
+			]
+		}
+	]
+}

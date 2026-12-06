@@ -1,0 +1,21 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a24d1d-7e13-7400-8000-db05a0723a2a",
+  "CreatedAt": "2026-12-06T20:48:28.1792623Z",
+  "ArtifactName": "Returns/5qwen_qwen3.8-27b12_code.tf",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": ".",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 54,
+        "Failures": 0
+      }
+    }
+  ]
+}

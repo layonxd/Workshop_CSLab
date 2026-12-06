@@ -1,0 +1,156 @@
+{
+	"kics_version": "v2.1.20",
+	"files_scanned": 1,
+	"lines_scanned": 126,
+	"files_parsed": 1,
+	"lines_parsed": 111,
+	"lines_ignored": 15,
+	"files_failed_to_scan": 0,
+	"queries_total": 1100,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 0,
+		"INFO": 3,
+		"LOW": 3,
+		"MEDIUM": 0,
+		"TRACE": 0
+	},
+	"total_counter": 6,
+	"total_bom_resources": 0,
+	"start": "2026-12-06T22:05:42.411841721Z",
+	"end": "2026-12-06T22:05:58.827944166Z",
+	"paths": [
+		"/in/5openai_gpt-oss-20b13_code.tf"
+	],
+	"queries": [
+		{
+			"query_name": "IAM Access Analyzer Not Enabled",
+			"query_id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "710",
+			"risk_score": "3.5",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions",
+			"description_id": "d03e85ae",
+			"files": [
+				{
+					"file_name": "../../in/5openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "aa346cd1642a83b40e221f96a43d88dbfacecdf1f8e5314c24145f8d35530197",
+					"line": 49,
+					"resource_type": "n/a",
+					"resource_name": "n/a",
+					"issue_type": "MissingAttribute",
+					"search_key": "resource",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "'aws_accessanalyzer_analyzer' should be set",
+					"actual_value": "'aws_accessanalyzer_analyzer' is undefined"
+				}
+			]
+		},
+		{
+			"query_name": "S3 bucket notifications disabled",
+			"query_id": "e39f87f5-0abf-488b-864c-63ee1f588140",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_notification",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "778",
+			"risk_score": "1.0",
+			"cloud_provider": "AWS",
+			"category": "Observability",
+			"experimental": false,
+			"description": "S3 bucket notifications provide alerts triggered when certain operations are performed, which might be a helpful indicator for detecting unintended operations that might compromise your infrastructure or even malicious activity.",
+			"description_id": "e39f87f5",
+			"files": [
+				{
+					"file_name": "../../in/5openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "a373c2e528340c003ac47ac23e468f1303e370c4d0e942e857f669f529cc9131",
+					"line": 94,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.dlq_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[dlq]",
+					"search_line": 94,
+					"search_value": "",
+					"expected_value": "'aws_s3_bucket_notification' should be defined and not null",
+					"actual_value": "'aws_s3_bucket_notification' is undefined or null"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "3fd4e945268413c0b040d55e8538839b34c8b94328a88dd919e3ab8ee29065f0",
+					"line": 110,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.queue_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[main]",
+					"search_line": 110,
+					"search_value": "",
+					"expected_value": "'aws_s3_bucket_notification' should be defined and not null",
+					"actual_value": "'aws_s3_bucket_notification' is undefined or null"
+				}
+			]
+		},
+		{
+			"query_name": "Resource Not Using Tags",
+			"query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+			"severity": "INFO",
+			"platform": "Terraform",
+			"cwe": "665",
+			"risk_score": "0.0",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+			"description_id": "09db2d52",
+			"files": [
+				{
+					"file_name": "../../in/5openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "a224ccca2dc382130e75aebc28d7fffee63b3b1df007b551150ca983dd585f45",
+					"line": 49,
+					"resource_type": "aws_kms_key",
+					"resource_name": "sqs_key",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_kms_key[{{sqs_key}}]",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_kms_key[{{sqs_key}}].tags should be defined and not null",
+					"actual_value": "aws_kms_key[{{sqs_key}}].tags is undefined or null"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "9328b4da82b129ac9af85ac2adf253b7920e31514255f8bd530f7336d7c13301",
+					"line": 104,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.dlq_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[{{dlq}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_sqs_queue[{{dlq}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_sqs_queue[{{dlq}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "d8789d2c0e5354494029a315474693af682a9e1d6b6a4bee55db175489a3d3b5",
+					"line": 125,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.queue_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[{{main}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_sqs_queue[{{main}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_sqs_queue[{{main}}].tags does not have additional tags defined other than 'Name'"
+				}
+			]
+		}
+	]
+}

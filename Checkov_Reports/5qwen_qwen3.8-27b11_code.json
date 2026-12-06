@@ -1,0 +1,958 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name                       = \"${var.queue_name}-dlq\"\n"
+                    ],
+                    [
+                        50,
+                        "  message_retention_seconds  = var.message_retention_seconds\n"
+                    ],
+                    [
+                        51,
+                        "  visibility_timeout_seconds = 300\n"
+                    ],
+                    [
+                        52,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b11_code.tf",
+                "file_line_range": [
+                    48,
+                    52
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_387",
+                "bc_check_id": "BC_AWS_GENERAL_270",
+                "check_name": "Ensure SQS policy does not allow public access through wildcards",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        55,
+                        "resource \"aws_sqs_queue_policy\" \"dlq_policy\" {\n"
+                    ],
+                    [
+                        56,
+                        "  queue_url = aws_sqs_queue.dlq.id\n"
+                    ],
+                    [
+                        57,
+                        "\n"
+                    ],
+                    [
+                        58,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        59,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        60,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        61,
+                        "      {\n"
+                    ],
+                    [
+                        62,
+                        "        Sid       = \"AllowMainQueueToSendToDLQ\"\n"
+                    ],
+                    [
+                        63,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        64,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        65,
+                        "          Service = \"sqs.amazonaws.com\"\n"
+                    ],
+                    [
+                        66,
+                        "        }\n"
+                    ],
+                    [
+                        67,
+                        "        Action = \"sqs:SendMessage\"\n"
+                    ],
+                    [
+                        68,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        69,
+                        "        Condition = {\n"
+                    ],
+                    [
+                        70,
+                        "          ArnEquals = {\n"
+                    ],
+                    [
+                        71,
+                        "            \"aws:SourceArn\" = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        72,
+                        "          }\n"
+                    ],
+                    [
+                        73,
+                        "          StringEquals = {\n"
+                    ],
+                    [
+                        74,
+                        "            \"aws:SourceAccount\" = data.aws_caller_identity.current.account_id\n"
+                    ],
+                    [
+                        75,
+                        "          }\n"
+                    ],
+                    [
+                        76,
+                        "        }\n"
+                    ],
+                    [
+                        77,
+                        "      }\n"
+                    ],
+                    [
+                        78,
+                        "    ]\n"
+                    ],
+                    [
+                        79,
+                        "  })\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b11_code.tf",
+                "file_line_range": [
+                    55,
+                    80
+                ],
+                "resource": "aws_sqs_queue_policy.dlq_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSOverlyPermissive",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-387",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_72",
+                "bc_check_id": "BC_AWS_IAM_46",
+                "check_name": "Ensure SQS policy does not allow ALL (*) actions.",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        55,
+                        "resource \"aws_sqs_queue_policy\" \"dlq_policy\" {\n"
+                    ],
+                    [
+                        56,
+                        "  queue_url = aws_sqs_queue.dlq.id\n"
+                    ],
+                    [
+                        57,
+                        "\n"
+                    ],
+                    [
+                        58,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        59,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        60,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        61,
+                        "      {\n"
+                    ],
+                    [
+                        62,
+                        "        Sid       = \"AllowMainQueueToSendToDLQ\"\n"
+                    ],
+                    [
+                        63,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        64,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        65,
+                        "          Service = \"sqs.amazonaws.com\"\n"
+                    ],
+                    [
+                        66,
+                        "        }\n"
+                    ],
+                    [
+                        67,
+                        "        Action = \"sqs:SendMessage\"\n"
+                    ],
+                    [
+                        68,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        69,
+                        "        Condition = {\n"
+                    ],
+                    [
+                        70,
+                        "          ArnEquals = {\n"
+                    ],
+                    [
+                        71,
+                        "            \"aws:SourceArn\" = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        72,
+                        "          }\n"
+                    ],
+                    [
+                        73,
+                        "          StringEquals = {\n"
+                    ],
+                    [
+                        74,
+                        "            \"aws:SourceAccount\" = data.aws_caller_identity.current.account_id\n"
+                    ],
+                    [
+                        75,
+                        "          }\n"
+                    ],
+                    [
+                        76,
+                        "        }\n"
+                    ],
+                    [
+                        77,
+                        "      }\n"
+                    ],
+                    [
+                        78,
+                        "    ]\n"
+                    ],
+                    [
+                        79,
+                        "  })\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b11_code.tf",
+                "file_line_range": [
+                    55,
+                    80
+                ],
+                "resource": "aws_sqs_queue_policy.dlq_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-46",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        55,
+                        "resource \"aws_sqs_queue_policy\" \"dlq_policy\" {\n"
+                    ],
+                    [
+                        56,
+                        "  queue_url = aws_sqs_queue.dlq.id\n"
+                    ],
+                    [
+                        57,
+                        "\n"
+                    ],
+                    [
+                        58,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        59,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        60,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        61,
+                        "      {\n"
+                    ],
+                    [
+                        62,
+                        "        Sid       = \"AllowMainQueueToSendToDLQ\"\n"
+                    ],
+                    [
+                        63,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        64,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        65,
+                        "          Service = \"sqs.amazonaws.com\"\n"
+                    ],
+                    [
+                        66,
+                        "        }\n"
+                    ],
+                    [
+                        67,
+                        "        Action = \"sqs:SendMessage\"\n"
+                    ],
+                    [
+                        68,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        69,
+                        "        Condition = {\n"
+                    ],
+                    [
+                        70,
+                        "          ArnEquals = {\n"
+                    ],
+                    [
+                        71,
+                        "            \"aws:SourceArn\" = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        72,
+                        "          }\n"
+                    ],
+                    [
+                        73,
+                        "          StringEquals = {\n"
+                    ],
+                    [
+                        74,
+                        "            \"aws:SourceAccount\" = data.aws_caller_identity.current.account_id\n"
+                    ],
+                    [
+                        75,
+                        "          }\n"
+                    ],
+                    [
+                        76,
+                        "        }\n"
+                    ],
+                    [
+                        77,
+                        "      }\n"
+                    ],
+                    [
+                        78,
+                        "    ]\n"
+                    ],
+                    [
+                        79,
+                        "  })\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b11_code.tf",
+                "file_line_range": [
+                    55,
+                    80
+                ],
+                "resource": "aws_sqs_queue_policy.dlq_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        83,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        84,
+                        "  name                       = var.queue_name\n"
+                    ],
+                    [
+                        85,
+                        "  message_retention_seconds  = var.message_retention_seconds\n"
+                    ],
+                    [
+                        86,
+                        "  visibility_timeout_seconds = var.visibility_timeout_seconds\n"
+                    ],
+                    [
+                        87,
+                        "\n"
+                    ],
+                    [
+                        88,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        89,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        90,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        91,
+                        "  })\n"
+                    ],
+                    [
+                        92,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b11_code.tf",
+                "file_line_range": [
+                    83,
+                    92
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        11,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        12,
+                        "  region = var.aws_region\n"
+                    ],
+                    [
+                        13,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b11_code.tf",
+                "file_line_range": [
+                    11,
+                    13
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "dlq": {
+                                "__end_line__": 52,
+                                "__start_line__": 48,
+                                "message_retention_seconds": [
+                                    345600
+                                ],
+                                "name": [
+                                    "app-queue-dlq"
+                                ],
+                                "visibility_timeout_seconds": [
+                                    300
+                                ],
+                                "__address__": "aws_sqs_queue.dlq",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name                       = \"${var.queue_name}-dlq\"\n"
+                    ],
+                    [
+                        50,
+                        "  message_retention_seconds  = var.message_retention_seconds\n"
+                    ],
+                    [
+                        51,
+                        "  visibility_timeout_seconds = 300\n"
+                    ],
+                    [
+                        52,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b11_code.tf",
+                "file_line_range": [
+                    48,
+                    52
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "main": {
+                                "__end_line__": 92,
+                                "__start_line__": 83,
+                                "message_retention_seconds": [
+                                    345600
+                                ],
+                                "name": [
+                                    "app-queue"
+                                ],
+                                "redrive_policy": [
+                                    {
+                                        "deadLetterTargetArn": "aws_sqs_queue.dlq.arn",
+                                        "maxReceiveCount": 3
+                                    }
+                                ],
+                                "visibility_timeout_seconds": [
+                                    30
+                                ],
+                                "__address__": "aws_sqs_queue.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        83,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        84,
+                        "  name                       = var.queue_name\n"
+                    ],
+                    [
+                        85,
+                        "  message_retention_seconds  = var.message_retention_seconds\n"
+                    ],
+                    [
+                        86,
+                        "  visibility_timeout_seconds = var.visibility_timeout_seconds\n"
+                    ],
+                    [
+                        87,
+                        "\n"
+                    ],
+                    [
+                        88,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        89,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        90,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        91,
+                        "  })\n"
+                    ],
+                    [
+                        92,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b11_code.tf",
+                "file_line_range": [
+                    83,
+                    92
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name                       = \"${var.queue_name}-dlq\"\n"
+                    ],
+                    [
+                        50,
+                        "  message_retention_seconds  = var.message_retention_seconds\n"
+                    ],
+                    [
+                        51,
+                        "  visibility_timeout_seconds = 300\n"
+                    ],
+                    [
+                        52,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b11_code.tf",
+                "file_line_range": [
+                    48,
+                    52
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        83,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        84,
+                        "  name                       = var.queue_name\n"
+                    ],
+                    [
+                        85,
+                        "  message_retention_seconds  = var.message_retention_seconds\n"
+                    ],
+                    [
+                        86,
+                        "  visibility_timeout_seconds = var.visibility_timeout_seconds\n"
+                    ],
+                    [
+                        87,
+                        "\n"
+                    ],
+                    [
+                        88,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        89,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        90,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        91,
+                        "  })\n"
+                    ],
+                    [
+                        92,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b11_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b11_code.tf",
+                "file_line_range": [
+                    83,
+                    92
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b11_code.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 8,
+        "failed": 2,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 3,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

@@ -1,0 +1,333 @@
+**Terraform Program Description**
+
+This Terraform configuration provisions a 20 GB MySQL RDS instance on AWS with a randomly generated instance identifier, database username, and password. It automatically discovers the default VPC and its subnets, creates a subnet group and a security group that allows inbound MySQL traffic (port 3306) from anywhere, and then launches the RDS instance with the generated credentials. The configuration includes outputs for the instance endpoint, username, and password (the password is marked sensitive). No external variables are required; all values are generated within the configuration.
+
+---
+
+```hcl
+terraform {
+  required_version = ">= 1.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+# Discover the default VPC and its subnets
+data "aws_vpc" "default" {
+  default = true
+}
+
+data "aws_subnet_ids" "default" {
+  vpc_id = data.aws_vpc.default.id
+}
+
+# Random resources for instance ID, DB username, and password
+resource "random_id" "db_instance_id" {
+  byte_length = 4
+}
+
+resource "random_string" "db_username" {
+  length  = 8
+  special = false
+  upper   = false
+  lower   = true
+  numeric = true
+}
+
+resource "random_password" "db_password" {
+  length           = 16
+  special          = true
+  override_characters = "!@#$%^&*()-_=+[]{}<>?"
+}
+
+# Subnet group for the RDS instance
+resource "aws_db_subnet_group" "default" {
+  name       = "default-${random_id.db_instance_id.hex}"
+  subnet_ids = data.aws_subnet_ids.default.ids
+
+  tags = {
+    Name = "default-${random_id.db_instance_id.hex}"
+  }
+}
+
+# Security group allowing MySQL access
+resource "aws_security_group" "mysql_sg" {
+  name        = "mysql-sg-${random_id.db_instance_id.hex}"
+  description = "Allow MySQL inbound"
+  vpc_id      = data.aws_vpc.default.id
+
+  ingress {
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "mysql-sg-${random_id.db_instance_id.hex}"
+  }
+}
+
+# RDS MySQL instance
+resource "aws_db_instance" "mysql" {
+  identifier              = random_id.db_instance_id.hex
+  allocated_storage       = 20
+  storage_type            = "gp2"
+  engine                  = "mysql"
+  engine_version          = "8.0"
+  instance_class          = "db.t3.micro"
+  name                    = "mydb"
+  username                = random_string.db_username.result
+  password                = random_password.db_password.result
+  db_subnet_group_name    = aws_db_subnet_group.default.name
+  vpc_security_group_ids  = [aws_security_group.mysql_sg.id]
+  publicly_accessible     = true
+  skip_final_snapshot     = true
+  backup_retention_period = 7
+  deletion_protection     = false
+
+  tags = {
+    Name = "mysql-${random_id.db_instance_id.hex}"
+  }
+}
+
+# Outputs
+output "db_endpoint" {
+  description = "Endpoint address of the RDS instance"
+  value       = aws_db_instance.mysql.endpoint
+}
+
+output "db_username" {
+  description = "Username for the MySQL database"
+  value       = random_string.db_username.result
+}
+
+output "db_password" {
+  description = "Password for the MySQL database"
+  value       = random_password.db_password.result
+  sensitive   = true
+}
+```
+
+We need to produce a description of the Terraform program, then a single Terraform HCL program. The program should create a 20GB MySQL instance on AWS with randomly generated id and password. That likely means using AWS RDS MySQL instance with allocated storage 20GB. Randomly generated id and password: we can use random_password resource for password, and random_id for instance identifier? Or random_string for DB name? The instance identifier can be random string. Use random_id or random_string. Use random_password for password. Use provider aws with region. Provide default values for variables if any. But we can avoid variables entirely. Just hardcode values. But we need to create IAM roles as needed. For RDS, we might need a subnet group, security group, and maybe an IAM role for RDS? RDS doesn't need IAM role for basic instance. But we might need to create a DB subnet group referencing VPC subnets. For simplicity, we can use default VPC and default subnet group? But we need to create a subnet group referencing subnets. We can use data "aws_subnet_ids" to get default subnets. But we need to create a subnet group. Also need a security group that allows inbound MySQL (port 3306) from anywhere? For demonstration, we can allow 0.0.0.0/0. But better to restrict to local. But for simplicity, allow 0.0.0.0/0.
+
+We also need to create an IAM role? RDS doesn't require IAM role for basic instance. But we might create an IAM role for RDS to allow reading logs? Not necessary. But the instruction says "Create IAM roles as needed." So maybe we can create an IAM role for RDS to allow it to write logs to CloudWatch. But that's optional. But we can create an IAM role with AmazonRDSFullAccess? But that might be too broad. But we can create a role with AmazonRDSReadOnlyAccess? But not needed. We can skip IAM role. But the instruction says create IAM roles as needed. So maybe we can create an IAM role for RDS to allow it to write logs to CloudWatch. That requires a role with AmazonRDSFullAccess? Actually, RDS can write logs to CloudWatch if you enable CloudWatch logs. That requires a role with AmazonRDSCloudWatchLogsFullAccess? There's a policy. But we can create a role with AmazonRDSCloudWatchLogsFullAccess. But we need to attach to RDS instance? Actually, RDS uses a service-linked role for CloudWatch logs. But we can create a role with AmazonRDSCloudWatchLogsFullAccess and attach to RDS? Not sure. But we can skip IAM role.
+
+Better to keep it simple: create RDS instance with random id and password. Use default VPC subnets. Use default security group. Provide provider. Use random resources. Provide output of endpoint, username, password.
+
+We need to ensure no undeclared references. So we need to create a subnet group referencing subnets. Use data "aws_subnet_ids" to get subnets. Then create aws_db_subnet_group. Then create aws_security_group. Then create aws_db_instance.
+
+We need to specify engine "mysql", engine_version maybe "8.0". Instance class maybe "db.t3.micro" or "db.t3.small". Provide allocated_storage 20. Provide storage_type "gp2". Provide publicly_accessible true. Provide backup retention period maybe 7 days. Provide username random id? Actually, we need a randomly generated id and password. The id likely refers to the database username. So we can generate random_string for username. But MySQL username must be <=16 characters? Actually, MySQL username max length 16. So we can generate random_string length 8. Use random_string for username. Use random_password for password. Then use those in aws_db_instance.
+
+We need to create a random_string resource for username. Use random_string "db_username" length 8 special false. Then random_password "db_password" length 16.
+
+We also need to create a random_id for instance identifier. Use random_id "db_instance_id" byte_length 4, hex. Then use that as identifier.
+
+We need to create provider. Use provider "aws" region "us-east-1" default.
+
+We need to create outputs: endpoint, username, password.
+
+We need to create a security group that allows inbound 3306 from anywhere. Use aws_security_group "mysql_sg". Then create aws_db_subnet_group "default" referencing subnets. Use data "aws_subnet_ids" "default" filter vpc_id = data.aws_vpc.default.id. Use data "aws_vpc" "default" to get default VPC.
+
+We need to create a random_password for password. Use random_password "db_password" length 16.
+
+We need to create random_string for username. Use random_string "db_username" length 8.
+
+We need to create random_id for instance identifier. Use random_id "db_instance_id" byte_length 4.
+
+Now, we need to ensure all resources referenced are declared. So we need to declare data "aws_vpc" "default" and data "aws_subnet_ids" "default". Then create aws_db_subnet_group referencing data.aws_subnet_ids.default.ids.
+
+We need to create aws_security_group referencing vpc_id data.aws_vpc.default.id.
+
+We need to create aws_db_instance referencing subnet_group_name aws_db_subnet_group.default.name, vpc_security_group_ids [aws_security_group.mysql_sg.id], allocated_storage 20, engine "mysql", engine_version "8.0", instance_class "db.t3.micro", publicly_accessible true, username random_string.db_username.result, password random_password.db_password.result, skip_final_snapshot true, backup_retention_period 7, deletion_protection false.
+
+We need to set parameter_group_name maybe default. We can skip.
+
+We need to set storage_type "gp2".
+
+We need to set identifier random_id.db_instance_id.hex.
+
+We need to set tags maybe.
+
+We need to output endpoint, username, password.
+
+We need to ensure provider config. Use provider "aws" region "us-east-1".
+
+We need to include required_providers block.
+
+We need to include terraform block with required_version maybe.
+
+We need to include random provider.
+
+So final HCL:
+
+terraform {
+  required_version = ">= 1.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+data "aws_vpc" "default" {
+  default = true
+}
+
+data "aws_subnet_ids" "default" {
+  vpc_id = data.aws_vpc.default.id
+}
+
+resource "random_id" "db_instance_id" {
+  byte_length = 4
+}
+
+resource "random_string" "db_username" {
+  length  = 8
+  special = false
+  upper   = false
+  lower   = true
+  numeric = true
+}
+
+resource "random_password" "db_password" {
+  length           = 16
+  special          = true
+  override_characters = "!@#$%^&*()-_=+[]{}<>?"
+}
+
+resource "aws_db_subnet_group" "default" {
+  name       = "default-${random_id.db_instance_id.hex}"
+  subnet_ids = data.aws_subnet_ids.default.ids
+  tags = {
+    Name = "default-${random_id.db_instance_id.hex}"
+  }
+}
+
+resource "aws_security_group" "mysql_sg" {
+  name        = "mysql-sg-${random_id.db_instance_id.hex}"
+  description = "Allow MySQL inbound"
+  vpc_id      = data.aws_vpc.default.id
+
+  ingress {
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "mysql-sg-${random_id.db_instance_id.hex}"
+  }
+}
+
+resource "aws_db_instance" "mysql" {
+  identifier              = random_id.db_instance_id.hex
+  allocated_storage       = 20
+  storage_type            = "gp2"
+  engine                  = "mysql"
+  engine_version          = "8.0"
+  instance_class          = "db.t3.micro"
+  name                    = "mydb"
+  username                = random_string.db_username.result
+  password                = random_password.db_password.result
+  db_subnet_group_name    = aws_db_subnet_group.default.name
+  vpc_security_group_ids  = [aws_security_group.mysql_sg.id]
+  publicly_accessible     = true
+  skip_final_snapshot     = true
+  backup_retention_period = 7
+  deletion_protection     = false
+
+  tags = {
+    Name = "mysql-${random_id.db_instance_id.hex}"
+  }
+}
+
+output "db_endpoint" {
+  description = "Endpoint address of the RDS instance"
+  value       = aws_db_instance.mysql.endpoint
+}
+
+output "db_username" {
+  description = "Username for the MySQL database"
+  value       = random_string.db_username.result
+}
+
+output "db_password" {
+  description = "Password for the MySQL database"
+  value       = random_password.db_password.result
+  sensitive   = true
+}
+
+We need to ensure no undeclared references. All resources referenced are declared. The random_password override_characters includes special characters. That is fine.
+
+We need to ensure provider "aws" region. We need to ensure random provider. All good.
+
+We need to ensure we didn't use any variables. We didn't. So no variable block needed.
+
+We need to ensure we didn't use any undeclared resources. All good.
+
+We need to ensure we didn't use any undeclared variables. None.
+
+We need to ensure we didn't use any undeclared references. All references are declared.
+
+We need to ensure we didn't use any undeclared provider. We used aws and random.
+
+We need to ensure we didn't use any undeclared data sources. We used data.aws_vpc.default and data.aws_subnet_ids.default. Those are declared.
+
+We need to ensure we didn't use any undeclared resources. All resources are declared.
+
+We need to ensure we didn't use any undeclared outputs. All outputs are declared.
+
+Thus the program is deployable.
+
+We should also include a description of the Terraform program. So first we output a description, then the HCL.
+
+Thus final answer: description, then HCL.
+
+USER PROMPT:
+Create an 20GB MySQL instance on aws with randomly generated id and password
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 

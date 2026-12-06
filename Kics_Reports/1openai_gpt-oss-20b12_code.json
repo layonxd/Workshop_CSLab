@@ -1,0 +1,298 @@
+{
+	"kics_version": "v2.1.20",
+	"files_scanned": 1,
+	"lines_scanned": 217,
+	"files_parsed": 1,
+	"lines_parsed": 196,
+	"lines_ignored": 21,
+	"files_failed_to_scan": 0,
+	"queries_total": 1100,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 0,
+		"INFO": 7,
+		"LOW": 2,
+		"MEDIUM": 3,
+		"TRACE": 0
+	},
+	"total_counter": 12,
+	"total_bom_resources": 0,
+	"start": "2026-12-06T20:35:25.48002067Z",
+	"end": "2026-12-06T20:35:44.485716135Z",
+	"paths": [
+		"/in/1openai_gpt-oss-20b12_code.tf"
+	],
+	"queries": [
+		{
+			"query_name": "RDS Without Logging",
+			"query_id": "8d7f7b8c-6c7c-40f8-baa6-62006c6c7b56",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#enabled_cloudwatch_logs_exports",
+			"severity": "MEDIUM",
+			"platform": "Terraform",
+			"cwe": "778",
+			"risk_score": "5.1",
+			"cloud_provider": "AWS",
+			"category": "Observability",
+			"experimental": false,
+			"description": "RDS does not have any kind of logger",
+			"description_id": "c499a58c",
+			"files": [
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "9c9979b6e6f7e5769a3d6fc48d5dce80f43abbfc6051fa86224679595b0c6b6d",
+					"line": 100,
+					"resource_type": "aws_db_instance",
+					"resource_name": "${var.db_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_db_instance[postgres]",
+					"search_line": 100,
+					"search_value": "",
+					"expected_value": "'enabled_cloudwatch_logs_exports' should be defined",
+					"actual_value": "'enabled_cloudwatch_logs_exports' is undefined"
+				}
+			]
+		},
+		{
+			"query_name": "VPC FlowLogs Disabled",
+			"query_id": "f83121ea-03da-434f-9277-9cd247ab3047",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc",
+			"severity": "MEDIUM",
+			"platform": "Terraform",
+			"cwe": "778",
+			"risk_score": "5.1",
+			"cloud_provider": "AWS",
+			"category": "Observability",
+			"experimental": false,
+			"description": "Every VPC resource should have an associated Flow Log",
+			"description_id": "cdbdeb30",
+			"files": [
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "3f8250c8fb7d9627b029b86a84196c8c14bac04093d47a92d24778222ea5af85",
+					"line": 34,
+					"resource_type": "aws_vpc",
+					"resource_name": "main",
+					"issue_type": "IncorrectValue",
+					"search_key": "aws_vpc[main]",
+					"search_line": 34,
+					"search_value": "",
+					"expected_value": "aws_vpc[main] should be the same as Flow Logs VPC id",
+					"actual_value": "aws_vpc[main] is not the same as Flow Logs VPC id"
+				}
+			]
+		},
+		{
+			"query_name": "VPC Without Network Firewall",
+			"query_id": "fd632aaf-b8a1-424d-a4d1-0de22fd3247a",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/networkfirewall_firewall#vpc_id",
+			"severity": "MEDIUM",
+			"platform": "Terraform",
+			"cwe": "311",
+			"risk_score": "5.2",
+			"cloud_provider": "AWS",
+			"category": "Networking and Firewall",
+			"experimental": false,
+			"description": "VPC should have a Network Firewall associated",
+			"description_id": "2e7d55e6",
+			"files": [
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "518b80eb14e040f688c49b518415d5eb139222ff8268dfb14ec501a9ecee3eb7",
+					"line": 34,
+					"resource_type": "aws_vpc",
+					"resource_name": "main",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_vpc[main]",
+					"search_line": 34,
+					"search_value": "",
+					"expected_value": "aws_vpc[main] has an 'aws_networkfirewall_firewall' associated",
+					"actual_value": "aws_vpc[main] does not have an 'aws_networkfirewall_firewall' associated"
+				}
+			]
+		},
+		{
+			"query_name": "IAM Access Analyzer Not Enabled",
+			"query_id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "710",
+			"risk_score": "3.5",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions",
+			"description_id": "d03e85ae",
+			"files": [
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "aa346cd1642a83b40e221f96a43d88dbfacecdf1f8e5314c24145f8d35530197",
+					"line": 21,
+					"resource_type": "n/a",
+					"resource_name": "n/a",
+					"issue_type": "MissingAttribute",
+					"search_key": "resource",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "'aws_accessanalyzer_analyzer' should be set",
+					"actual_value": "'aws_accessanalyzer_analyzer' is undefined"
+				}
+			]
+		},
+		{
+			"query_name": "Tags Not Copied to RDS Cluster Snapshot",
+			"query_id": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster#copy_tags_to_snapshot",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "284",
+			"risk_score": "1.0",
+			"cloud_provider": "AWS",
+			"category": "Backup",
+			"experimental": false,
+			"description": "Tags of the RDS Cluster should be copied to the respective snapshots to ensure that snapshots retain important metadata for identification, cost allocation, and resource management",
+			"description_id": "6d3dead4",
+			"files": [
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "ffcc110e052a2a249b74c53fc5e8f07deaee2ae459dc0b4bd209cb4c971b7a3b",
+					"line": 100,
+					"resource_type": "aws_db_instance",
+					"resource_name": "${var.db_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_db_instance[postgres]",
+					"search_line": 100,
+					"search_value": "",
+					"expected_value": "'aws_db_instance[postgres].copy_tags_to_snapshot' should be defined to true",
+					"actual_value": "'aws_db_instance[postgres].copy_tags_to_snapshot' is not defined"
+				}
+			]
+		},
+		{
+			"query_name": "Resource Not Using Tags",
+			"query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+			"severity": "INFO",
+			"platform": "Terraform",
+			"cwe": "665",
+			"risk_score": "0.0",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+			"description_id": "09db2d52",
+			"files": [
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "950d91f61bc844dabe3b730d52afd3fc19625411e3468051fa182ba20e7eb1ac",
+					"line": 88,
+					"resource_type": "aws_security_group",
+					"resource_name": "rds-sg-${random_id.db_identifier.hex}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_security_group[{{rds_sg}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_security_group[{{rds_sg}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_security_group[{{rds_sg}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "69b732edf736c9007faa5f6e7b6d1665c4c3f3686c3c24636beddb50bfb15e22",
+					"line": 51,
+					"resource_type": "aws_subnet",
+					"resource_name": "subnet",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_subnet[{{subnet}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_subnet[{{subnet}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_subnet[{{subnet}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "9f622afdd046153584c64da42afc70d469cfa457389f3ad458ce9f65cbb06e49",
+					"line": 119,
+					"resource_type": "aws_db_instance",
+					"resource_name": "${var.db_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_db_instance[{{postgres}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_db_instance[{{postgres}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_db_instance[{{postgres}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "bd99f9d8539fa2b15f743e7a754b0332a344fa648ff03e0af7d36dbb62b6231f",
+					"line": 60,
+					"resource_type": "aws_db_subnet_group",
+					"resource_name": "rds-subnet-group-${random_id.db_identifier.hex}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_db_subnet_group[{{rds_subnet_group}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_db_subnet_group[{{rds_subnet_group}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_db_subnet_group[{{rds_subnet_group}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "7d664129f93f226780a1c418bbfd21d0f877dfaf3168ccc9031149dd05ac24e7",
+					"line": 39,
+					"resource_type": "aws_vpc",
+					"resource_name": "main",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_vpc[{{main}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_vpc[{{main}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_vpc[{{main}}].tags does not have additional tags defined other than 'Name'"
+				}
+			]
+		},
+		{
+			"query_name": "Security Group Rule Without Description",
+			"query_id": "68eb4bf3-f9bf-463d-b5cf-e029bb446d2e",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group#description",
+			"severity": "INFO",
+			"platform": "Terraform",
+			"cwe": "710",
+			"risk_score": "0.0",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "It's considered a best practice for all rules in AWS Security Group to have a description",
+			"description_id": "cee242dd",
+			"files": [
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "99229b45d4f840f87cdfc111fd57fa1117efc1a32c76bcefc35837e6c89eb8d8",
+					"line": 81,
+					"resource_type": "aws_security_group",
+					"resource_name": "rds_sg",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_security_group[rds_sg].egress.0",
+					"search_line": 81,
+					"search_value": "",
+					"expected_value": "aws_security_group[rds_sg].egress[0].description should be defined and not null",
+					"actual_value": "aws_security_group[rds_sg].egress[0].description is undefined or null"
+				},
+				{
+					"file_name": "../../in/1openai_gpt-oss-20b12_code.tf",
+					"similarity_id": "bed75c400b6a3770c6090493fe15344d8caf1f8c95c77a0baad1aeafa417e006",
+					"line": 72,
+					"resource_type": "aws_security_group",
+					"resource_name": "rds_sg",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_security_group[rds_sg].ingress.0",
+					"search_line": 72,
+					"search_value": "",
+					"expected_value": "aws_security_group[rds_sg].ingress[0].description should be defined and not null",
+					"actual_value": "aws_security_group[rds_sg].ingress[0].description is undefined or null"
+				}
+			]
+		}
+	]
+}

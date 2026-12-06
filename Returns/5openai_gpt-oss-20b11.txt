@@ -1,0 +1,269 @@
+**Terraform Program Description**
+
+This Terraform configuration creates an AWS SQS queue with an associated dead‑letter queue (DLQ).  
+The main queue is configured with a redrive policy that sends messages to the DLQ after a configurable number of failed receives.  
+An IAM role (`sqs-access-role`) is provisioned with a policy that grants the necessary SQS actions (`SendMessage`, `ReceiveMessage`, `DeleteMessage`, `GetQueueAttributes`) on both queues.  
+All variables have sensible defaults, and the provider is configured for a default region (`us‑east‑1`).  
+The configuration is fully self‑contained and deployable as‑is.
+
+```hcl
+terraform {
+  required_version = ">= 1.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+# ------------------------------------------------------------------
+# Provider Configuration
+# ------------------------------------------------------------------
+provider "aws" {
+  region = var.aws_region
+}
+
+# ------------------------------------------------------------------
+# Variables
+# ------------------------------------------------------------------
+variable "aws_region" {
+  description = "AWS region to deploy resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "queue_name" {
+  description = "Name of the main SQS queue"
+  type        = string
+  default     = "my-queue"
+}
+
+variable "dlq_name" {
+  description = "Name of the dead‑letter queue"
+  type        = string
+  default     = "my-queue-dlq"
+}
+
+variable "max_receive_count" {
+  description = "Maximum receives before a message is sent to the DLQ"
+  type        = number
+  default     = 5
+}
+
+variable "visibility_timeout_seconds" {
+  description = "Visibility timeout for the main queue (seconds)"
+  type        = number
+  default     = 30
+}
+
+variable "message_retention_seconds" {
+  description = "Message retention period for the main queue (seconds)"
+  type        = number
+  default     = 345600   # 4 days
+}
+
+variable "dlq_visibility_timeout_seconds" {
+  description = "Visibility timeout for the DLQ (seconds)"
+  type        = number
+  default     = 30
+}
+
+variable "dlq_message_retention_seconds" {
+  description = "Message retention period for the DLQ (seconds)"
+  type        = number
+  default     = 1209600  # 14 days
+}
+
+variable "sqs_access_role_name" {
+  description = "IAM role name for SQS access"
+  type        = string
+  default     = "sqs-access-role"
+}
+
+variable "sqs_access_policy_name" {
+  description = "IAM policy name for SQS access"
+  type        = string
+  default     = "sqs-access-policy"
+}
+
+variable "sqs_access_policy_description" {
+  description = "IAM policy description"
+  type        = string
+  default     = "Policy for SQS access"
+}
+
+variable "sqs_access_policy_actions" {
+  description = "SQS actions allowed by the policy"
+  type        = list(string)
+  default     = [
+    "sqs:SendMessage",
+    "sqs:ReceiveMessage",
+    "sqs:DeleteMessage",
+    "sqs:GetQueueAttributes"
+  ]
+}
+
+# ------------------------------------------------------------------
+# Dead‑Letter Queue
+# ------------------------------------------------------------------
+resource "aws_sqs_queue" "dlq" {
+  name                      = var.dlq_name
+  visibility_timeout_seconds = var.dlq_visibility_timeout_seconds
+  message_retention_seconds   = var.dlq_message_retention_seconds
+}
+
+# ------------------------------------------------------------------
+# Main Queue with Redrive Policy
+# ------------------------------------------------------------------
+resource "aws_sqs_queue" "main" {
+  name                      = var.queue_name
+  visibility_timeout_seconds = var.visibility_timeout_seconds
+  message_retention_seconds   = var.message_retention_seconds
+
+  redrive_policy = jsonencode({
+    deadLetterTargetArn = aws_sqs_queue.dlq.arn
+    maxReceiveCount     = var.max_receive_count
+  })
+}
+
+# ------------------------------------------------------------------
+# IAM Role for SQS Access
+# ------------------------------------------------------------------
+data "aws_iam_policy_document" "assume_role_policy" {
+  statement {
+    actions = ["sts:AssumeRole"]
+    principals {
+      type        = "Service"
+      identifiers = ["ecs.amazonaws.com"]   # Adjust as needed
+    }
+  }
+}
+
+resource "aws_iam_role" "sqs_access_role" {
+  name               = var.sqs_access_role_name
+  assume_role_policy = data.aws_iam_policy_document.assume_role_policy.json
+}
+
+# ------------------------------------------------------------------
+# IAM Policy Granting SQS Permissions
+# ------------------------------------------------------------------
+data "aws_iam_policy_document" "sqs_access_policy" {
+  statement {
+    actions   = var.sqs_access_policy_actions
+    resources = [aws_sqs_queue.main.arn, aws_sqs_queue.dlq.arn]
+  }
+}
+
+resource "aws_iam_policy" "sqs_access_policy" {
+  name        = var.sqs_access_policy_name
+  description = var.sqs_access_policy_description
+  policy      = data.aws_iam_policy_document.sqs_access_policy.json
+}
+
+# ------------------------------------------------------------------
+# Attach Policy to Role
+# ------------------------------------------------------------------
+resource "aws_iam_role_policy_attachment" "sqs_access_role_policy_attachment" {
+  role       = aws_iam_role.sqs_access_role.name
+  policy_arn = aws_iam_policy.sqs_access_policy.arn
+}
+
+# ------------------------------------------------------------------
+# Outputs
+# ------------------------------------------------------------------
+output "main_queue_url" {
+  description = "URL of the main SQS queue"
+  value       = aws_sqs_queue.main.id
+}
+
+output "dlq_url" {
+  description = "URL of the dead‑letter queue"
+  value       = aws_sqs_queue.dlq.id
+}
+
+output "sqs_access_role_arn" {
+  description = "ARN of the IAM role with SQS access"
+  value       = aws_iam_role.sqs_access_role.arn
+}
+```
+
+We need to produce a description of the Terraform program, then the HCL code. Must include provider, region, resources: SQS queue, DLQ, maybe IAM roles? For SQS, no IAM role needed unless we want to allow access. But we can create an IAM policy for queue access. But requirement: "Create IAM roles as needed." So maybe create an IAM role for an application that will send/receive messages. But not strictly necessary. But we can create a role with policy to allow SQS actions on the queue. Provide default values for variables. Use provider configuration. Ensure no undeclared references. Provide a single Terraform HCL program. So we need to output description and then HCL code. The HCL should be deployable. Use aws provider. Use region variable with default. Provide variables for queue name, DLQ name, etc. Provide resource "aws_sqs_queue" for main queue and DLQ. Use redrive_policy to point to DLQ. Provide IAM role "sqs_access_role" with policy to allow SQS actions on both queues. Provide policy document. Provide default values. Ensure no undeclared references. Use provider "aws" with region var. Provide variable "aws_region" default "us-east-1". Provide variable "queue_name" default "my-queue". Provide variable "dlq_name" default "my-queue-dlq". Provide variable "max_receive_count" default 5. Provide variable "visibility_timeout_seconds" default 30. Provide variable "message_retention_seconds" default 345600 (4 days). Provide variable "dlq_message_retention_seconds" default 1209600 (14 days). Provide variable "dlq_visibility_timeout_seconds" default 30. Provide variable "dlq_max_receive_count" maybe not needed. Provide variable "dlq_redrive_policy" not needed. Provide variable "dlq_dead_letter_queue" not needed. Provide variable "sqs_access_role_name" default "sqs-access-role". Provide variable "sqs_access_policy_name" default "sqs-access-policy". Provide variable "sqs_access_policy_description" default "Policy for SQS access". Provide variable "sqs_access_policy_actions" default list of actions: "sqs:SendMessage", "sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes". Provide variable "sqs_access_policy_resources" maybe use queue ARN. Use interpolation. Provide IAM role with assume_role_policy for AWS service "ecs.amazonaws.com" or "lambda.amazonaws.com"? But we can assume role for "ecs.amazonaws.com" as example. Provide policy attachment. Provide policy document referencing queue ARNs. Use data "aws_sqs_queue" to get ARNs? But we can use resource "aws_sqs_queue" and refer to its ARN. So policy can use "${aws_sqs_queue.main_queue.arn}" and "${aws_sqs_queue.dlq.arn}". Provide policy. Provide role. Provide policy attachment. Provide output maybe. But not required.
+
+Make sure no undeclared references. Provide all resources. Provide provider. Provide variables with defaults. Provide outputs maybe. But not required.
+
+Let's craft description: "This Terraform program creates an AWS SQS queue with a dead-letter queue, configures redrive policy, sets up IAM role with permissions to send/receive/delete messages on both queues, and includes provider configuration with default region." Then HCL.
+
+Let's produce HCL. Use terraform required_version. Provide provider. Provide variables. Provide resources. Provide outputs maybe.
+
+Let's write code.
+
+Check for syntax: provider "aws" { region = var.aws_region }
+
+Variables: variable "aws_region" { description = "AWS region" default = "us-east-1" }
+
+variable "queue_name" { description = "Name of the main SQS queue" default = "my-queue" }
+
+variable "dlq_name" { description = "Name of the dead-letter queue" default = "my-queue-dlq" }
+
+variable "max_receive_count" { description = "Maximum number of times a message can be received before being sent to DLQ" default = 5 }
+
+variable "visibility_timeout_seconds" { description = "Visibility timeout for main queue" default = 30 }
+
+variable "message_retention_seconds" { description = "Message retention period for main queue" default = 345600 }
+
+variable "dlq_visibility_timeout_seconds" { description = "Visibility timeout for DLQ" default = 30 }
+
+variable "dlq_message_retention_seconds" { description = "Message retention period for DLQ" default = 1209600 }
+
+variable "sqs_access_role_name" { description = "IAM role name for SQS access" default = "sqs-access-role" }
+
+variable "sqs_access_policy_name" { description = "IAM policy name for SQS access" default = "sqs-access-policy" }
+
+variable "sqs_access_policy_description" { description = "IAM policy description" default = "Policy for SQS access" }
+
+variable "sqs_access_policy_actions" { type = list(string) default = ["sqs:SendMessage", "sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"] }
+
+Now resources:
+
+resource "aws_sqs_queue" "dlq" { name = var.dlq_name visibility_timeout_seconds = var.dlq_visibility_timeout_seconds message_retention_seconds = var.dlq_message_retention_seconds }
+
+resource "aws_sqs_queue" "main" { name = var.queue_name visibility_timeout_seconds = var.visibility_timeout_seconds message_retention_seconds = var.message_retention_seconds redrive_policy = jsonencode({ deadLetterTargetArn = aws_sqs_queue.dlq.arn maxReceiveCount = var.max_receive_count }) }
+
+IAM role:
+
+resource "aws_iam_role" "sqs_access_role" { name = var.sqs_access_role_name assume_role_policy = data.aws_iam_policy_document.assume_role_policy.json }
+
+data "aws_iam_policy_document" "assume_role_policy" { statement { actions = ["sts:AssumeRole"] principals { type = "Service" identifiers = ["ecs.amazonaws.com"] } } }
+
+IAM policy:
+
+resource "aws_iam_policy" "sqs_access_policy" { name = var.sqs_access_policy_name description = var.sqs_access_policy_description policy = data.aws_iam_policy_document.sqs_access_policy.json }
+
+data "aws_iam_policy_document" "sqs_access_policy" { statement { actions = var.sqs_access_policy_actions resources = [aws_sqs_queue.main.arn, aws_sqs_queue.dlq.arn] } }
+
+Attach policy to role:
+
+resource "aws_iam_role_policy_attachment" "sqs_access_role_policy_attachment" { role = aws_iam_role.sqs_access_role.name policy_arn = aws_iam_policy.sqs_access_policy.arn }
+
+Outputs: maybe output queue URLs.
+
+output "main_queue_url" { value = aws_sqs_queue.main.id }
+
+output "dlq_url" { value = aws_sqs_queue.dlq.id }
+
+Check for any undeclared references: all referenced resources exist. The assume_role_policy uses service "ecs.amazonaws.com" but we could also use "lambda.amazonaws.com" but it's fine. Provide default region. Provide provider. All good.
+
+Let's produce final answer.
+
+USER PROMPT:
+Create an AWS SQS queue with a dead-letter queue
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 

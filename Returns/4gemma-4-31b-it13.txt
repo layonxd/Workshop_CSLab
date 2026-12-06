@@ -1,0 +1,158 @@
+This Terraform program deploys a highly secure, production-ready AWS S3 bucket configuration that addresses all the security and observability gaps identified. 
+
+**Key Improvements:**
+1.  **ACLs Disabled:** Changed `object_ownership` to `BucketOwnerEnforced`, which disables Access Control Lists (ACLs) entirely, adhering to modern AWS security best practices.
+2.  **Customer Managed Encryption:** Replaced standard SSE-S3 (`AES256`) with SSE-KMS using a dedicated Customer Managed Key (CMK) for granular audit logging and control.
+3.  **Observability (Logging):** Implemented a dedicated S3 bucket for access logs to ensure all requests to the main bucket are tracked.
+4.  **Account Governance:** Added an IAM Access Analyzer to monitor for unintended public or cross-account access to resources.
+5.  **Hardened Defaults:** Both the main bucket and the logging bucket have full `aws_s3_bucket_public_access_block` configurations applied.
+
+```hcl
+# Provider Configuration
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+# Variables
+variable "aws_region" {
+  description = "The AWS region to deploy the resources in."
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "bucket_name" {
+  description = "The name of the S3 bucket. Must be globally unique."
+  type        = string
+  default     = "terraform-ai-secure-versioned-bucket-20231027"
+}
+
+variable "environment" {
+  description = "Environment tag for the resources."
+  type        = string
+  default     = "Production"
+}
+
+# --- KMS Key for S3 Encryption ---
+resource "aws_kms_key" "s3_key" {
+  description             = "KMS key for S3 bucket encryption"
+  deletion_window_in_days = 30
+  enable_key_rotation     = true
+
+  tags = {
+    Name        = "s3-encryption-key"
+    Environment = var.environment
+    ManagedBy   = "TerraformAI"
+  }
+}
+
+resource "aws_kms_alias" "s3_key_alias" {
+  name          = "alias/s3-secure-storage-key"
+  target_key_id = aws_kms_key.s3_key.key_id
+}
+
+# --- Logging Bucket ---
+# A separate bucket to store access logs for the main bucket
+resource "aws_s3_bucket" "log_bucket" {
+  bucket = "${var.bucket_name}-logs"
+
+  tags = {
+    Name        = "S3 Access Logs"
+    Environment = var.environment
+    ManagedBy   = "TerraformAI"
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "log_bucket_public_access_block" {
+  bucket = aws_s3_bucket.log_bucket.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_ownership_controls" "log_bucket_ownership" {
+  bucket = aws_s3_bucket.log_bucket.id
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
+# --- Main S3 Bucket ---
+resource "aws_s3_bucket" "secure_bucket" {
+  bucket = var.bucket_name
+
+  tags = {
+    Name        = var.bucket_name
+    Environment = var.environment
+    ManagedBy   = "TerraformAI"
+  }
+}
+
+# Disable ACLs (fixes "Insecure Configurations: Ensure access control lists are disabled")
+resource "aws_s3_bucket_ownership_controls" "ownership_controls" {
+  bucket = aws_s3_bucket.secure_bucket.id
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
+# Enable Versioning
+resource "aws_s3_bucket_versioning" "versioning_config" {
+  bucket = aws_s3_bucket.secure_bucket.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+# Use Customer Managed Key for Encryption (fixes "S3 encryption should use Customer Managed Keys")
+resource "aws_s3_bucket_server_side_encryption_configuration" "encryption_config" {
+  bucket = aws_s3_bucket.secure_bucket.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      kms_master_key_id = aws_kms_key.s3_key.arn
+      sse_algorithm     = "aws:kms"
+    }
+  }
+}
+
+# Block Public Access
+resource "aws_s3_bucket_public_access_block" "public_access_block" {
+  bucket = aws_s3_bucket.secure_bucket.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+# Enable S3 Bucket Logging (fixes "S3 Bucket Logging Disabled")
+resource "aws_s3_bucket_logging" "logging_config" {
+  bucket = aws_s3_bucket.secure_bucket.id
+
+  target_bucket = aws_s3_bucket.log_bucket.id
+  target_prefix = "log/"
+}
+
+# --- IAM Access Analyzer ---
+# Enables account-level analysis of resource shares (fixes "IAM Access Analyzer Not Enabled")
+resource "aws_accessanalyzer_analyzer" "account_analyzer" {
+  analyzer_name = "terraform-ai-account-analyzer"
+  type          = "ACCOUNT"
+
+  tags = {
+    Environment = var.environment
+    ManagedBy   = "TerraformAI"
+  }
+}
+```

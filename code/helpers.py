@@ -45,10 +45,7 @@ def greturn_manager(response, user_prompt=None, system_prompt=None, model=None, 
 
 def is_empty(user_prompt=None, system_prompt=None, model=None, debug=False,index=None, _round=None, system_prompt_id=None):
 
-    if user_prompt is None:
-        return -1 
-    if system_prompt is None:
-        return -1
+
     if model is None:
         return -1
     if _round is None:
@@ -67,7 +64,9 @@ def is_empty(user_prompt=None, system_prompt=None, model=None, debug=False,index
         return True
 
 
-
+def make_save_path_code(_id, model, _round, sys_prompt):
+    model_handle=model.replace("/", "_")
+    return f"./Returns/{_id}{model_handle}{_round}{sys_prompt}_code.tf"
 
 def make_save_path(_id, model, _round, sys_prompt):
     model_handle=model.replace("/", "_")

@@ -1,0 +1,139 @@
+## Description
+
+This Terraform configuration creates an AWS S3 bucket with the following features:
+
+- **Versioning enabled** – all object versions are retained, allowing recovery from accidental deletions or overwrites.
+- **Public access blocked** – all public access is denied by default for security.
+- **Configurable bucket name** – via a variable with a sensible default.
+- **AWS provider** – pinned to a valid region (`us-east-1` by default).
+
+No IAM roles are required for this configuration since it only provisions the bucket and its versioning/public-access settings.
+
+## Terraform HCL
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+variable "aws_region" {
+  description = "AWS region to deploy resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "bucket_name" {
+  description = "Name of the S3 bucket"
+  type        = string
+  default     = "my-versioned-bucket-20250101"
+}
+
+resource "aws_s3_bucket" "versioned" {
+  bucket = var.bucket_name
+
+  tags = {
+    Name        = var.bucket_name
+    Environment = "production"
+    ManagedBy   = "terraform"
+  }
+}
+
+resource "aws_s3_bucket_versioning" "versioned" {
+  bucket = aws_s3_bucket.versioned.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "versioned" {
+  bucket = aws_s3_bucket.versioned.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+output "bucket_name" {
+  description = "The name of the S3 bucket"
+  value       = aws_s3_bucket.versioned.bucket
+}
+
+output "bucket_arn" {
+  description = "The ARN of the S3 bucket"
+  value       = aws_s3_bucket.versioned.arn
+}
+
+output "bucket_region" {
+  description = "The region of the S3 bucket"
+  value       = aws_s3_bucket.versioned.region
+}
+```
+
+### Usage
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+After `apply`, the bucket will be live in `us-east-1` (or your chosen region) with versioning fully enabled and all public access blocked. You can override the region or bucket name at plan/apply time:
+
+```bash
+terraform apply -var="aws_region=eu-west-1" -var="bucket_name=eu-versioned-bucket"
+```
+
+The user wants a Terraform configuration for an AWS S3 bucket with versioning enabled. Let me think about what's needed:
+
+1. AWS provider configuration with a valid region
+2. An S3 bucket resource
+3. Versioning enabled on the bucket
+4. Any necessary IAM roles (though for a basic S3 bucket with versioning, we don't strictly need IAM roles unless we want to restrict access)
+5. Variables with default values
+6. No undeclared resources or variables
+
+Let me structure this:
+
+- Provider: aws with region (default "us-east-1")
+- Variable: bucket_name with a default
+- Resource: aws_s3_bucket
+- Resource: aws_s3_bucket_versioning (to enable versioning)
+- Maybe add a bucket policy or just keep it simple
+- Add a bucket public access block for security best practices
+
+Let me make sure everything is self-contained and deployable. I'll include:
+- terraform block with required providers
+- provider "aws" with region
+- variable for bucket name
+- aws_s3_bucket resource
+- aws_s3_bucket_versioning resource
+- aws_s3_bucket_public_access_block for security
+- An output for the bucket name/ARN
+
+I don't strictly need IAM roles for just creating a bucket with versioning, but I could add a minimal one if needed. Actually, for a simple S3 bucket with versioning, no IAM roles are necessary. The bucket itself is the resource. Let me keep it clean and focused.
+
+Let me write the HCL:
+
+
+USER PROMPT:
+Create an AWS S3 bucket with versioning enabled
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 

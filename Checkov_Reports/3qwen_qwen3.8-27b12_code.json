@@ -1,0 +1,2570 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_130",
+                "bc_check_id": "BC_AWS_NETWORKING_53",
+                "check_name": "Ensure VPC subnets do not assign public IP by default",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "map_public_ip_on_launch"
+                    ]
+                },
+                "code_block": [
+                    [
+                        77,
+                        "resource \"aws_subnet\" \"a\" {\n"
+                    ],
+                    [
+                        78,
+                        "  vpc_id            = aws_vpc.main.id\n"
+                    ],
+                    [
+                        79,
+                        "  cidr_block        = var.subnet_cidr_a\n"
+                    ],
+                    [
+                        80,
+                        "  availability_zone = \"${var.source_region}a\"\n"
+                    ],
+                    [
+                        81,
+                        "\n"
+                    ],
+                    [
+                        82,
+                        "  tags = {\n"
+                    ],
+                    [
+                        83,
+                        "    Name = \"efs-subnet-a\"\n"
+                    ],
+                    [
+                        84,
+                        "  }\n"
+                    ],
+                    [
+                        85,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    77,
+                    85
+                ],
+                "resource": "aws_subnet.a",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SubnetPublicIP",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "efs-subnet-a"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-vpc-subnets-do-not-assign-public-ip-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_130",
+                "bc_check_id": "BC_AWS_NETWORKING_53",
+                "check_name": "Ensure VPC subnets do not assign public IP by default",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "map_public_ip_on_launch"
+                    ]
+                },
+                "code_block": [
+                    [
+                        87,
+                        "resource \"aws_subnet\" \"b\" {\n"
+                    ],
+                    [
+                        88,
+                        "  vpc_id            = aws_vpc.main.id\n"
+                    ],
+                    [
+                        89,
+                        "  cidr_block        = var.subnet_cidr_b\n"
+                    ],
+                    [
+                        90,
+                        "  availability_zone = \"${var.source_region}b\"\n"
+                    ],
+                    [
+                        91,
+                        "\n"
+                    ],
+                    [
+                        92,
+                        "  tags = {\n"
+                    ],
+                    [
+                        93,
+                        "    Name = \"efs-subnet-b\"\n"
+                    ],
+                    [
+                        94,
+                        "  }\n"
+                    ],
+                    [
+                        95,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    87,
+                    95
+                ],
+                "resource": "aws_subnet.b",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SubnetPublicIP",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "efs-subnet-b"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-vpc-subnets-do-not-assign-public-ip-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": "BC_AWS_NETWORKING_31",
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "description"
+                    ]
+                },
+                "code_block": [
+                    [
+                        101,
+                        "resource \"aws_security_group\" \"efs\" {\n"
+                    ],
+                    [
+                        102,
+                        "  name        = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        103,
+                        "  description = \"Allow NFS (2049) from within the VPC only\"\n"
+                    ],
+                    [
+                        104,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        105,
+                        "\n"
+                    ],
+                    [
+                        106,
+                        "  ingress {\n"
+                    ],
+                    [
+                        107,
+                        "    description = \"NFS from VPC\"\n"
+                    ],
+                    [
+                        108,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        109,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        110,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        111,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        112,
+                        "  }\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  egress {\n"
+                    ],
+                    [
+                        115,
+                        "    description = \"Allow all outbound (required for EFS data plane)\"\n"
+                    ],
+                    [
+                        116,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        117,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        118,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        119,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        120,
+                        "  }\n"
+                    ],
+                    [
+                        121,
+                        "\n"
+                    ],
+                    [
+                        122,
+                        "  tags = {\n"
+                    ],
+                    [
+                        123,
+                        "    Name = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        124,
+                        "  }\n"
+                    ],
+                    [
+                        125,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    101,
+                    125
+                ],
+                "resource": "aws_security_group.efs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "sg-efs-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": "BC_AWS_NETWORKING_1",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        101,
+                        "resource \"aws_security_group\" \"efs\" {\n"
+                    ],
+                    [
+                        102,
+                        "  name        = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        103,
+                        "  description = \"Allow NFS (2049) from within the VPC only\"\n"
+                    ],
+                    [
+                        104,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        105,
+                        "\n"
+                    ],
+                    [
+                        106,
+                        "  ingress {\n"
+                    ],
+                    [
+                        107,
+                        "    description = \"NFS from VPC\"\n"
+                    ],
+                    [
+                        108,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        109,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        110,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        111,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        112,
+                        "  }\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  egress {\n"
+                    ],
+                    [
+                        115,
+                        "    description = \"Allow all outbound (required for EFS data plane)\"\n"
+                    ],
+                    [
+                        116,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        117,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        118,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        119,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        120,
+                        "  }\n"
+                    ],
+                    [
+                        121,
+                        "\n"
+                    ],
+                    [
+                        122,
+                        "  tags = {\n"
+                    ],
+                    [
+                        123,
+                        "    Name = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        124,
+                        "  }\n"
+                    ],
+                    [
+                        125,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    101,
+                    125
+                ],
+                "resource": "aws_security_group.efs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "sg-efs-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": "BC_AWS_NETWORKING_2",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        101,
+                        "resource \"aws_security_group\" \"efs\" {\n"
+                    ],
+                    [
+                        102,
+                        "  name        = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        103,
+                        "  description = \"Allow NFS (2049) from within the VPC only\"\n"
+                    ],
+                    [
+                        104,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        105,
+                        "\n"
+                    ],
+                    [
+                        106,
+                        "  ingress {\n"
+                    ],
+                    [
+                        107,
+                        "    description = \"NFS from VPC\"\n"
+                    ],
+                    [
+                        108,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        109,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        110,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        111,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        112,
+                        "  }\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  egress {\n"
+                    ],
+                    [
+                        115,
+                        "    description = \"Allow all outbound (required for EFS data plane)\"\n"
+                    ],
+                    [
+                        116,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        117,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        118,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        119,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        120,
+                        "  }\n"
+                    ],
+                    [
+                        121,
+                        "\n"
+                    ],
+                    [
+                        122,
+                        "  tags = {\n"
+                    ],
+                    [
+                        123,
+                        "    Name = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        124,
+                        "  }\n"
+                    ],
+                    [
+                        125,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    101,
+                    125
+                ],
+                "resource": "aws_security_group.efs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "sg-efs-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_260",
+                "bc_check_id": "BC_AWS_NETWORKING_67",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        101,
+                        "resource \"aws_security_group\" \"efs\" {\n"
+                    ],
+                    [
+                        102,
+                        "  name        = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        103,
+                        "  description = \"Allow NFS (2049) from within the VPC only\"\n"
+                    ],
+                    [
+                        104,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        105,
+                        "\n"
+                    ],
+                    [
+                        106,
+                        "  ingress {\n"
+                    ],
+                    [
+                        107,
+                        "    description = \"NFS from VPC\"\n"
+                    ],
+                    [
+                        108,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        109,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        110,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        111,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        112,
+                        "  }\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  egress {\n"
+                    ],
+                    [
+                        115,
+                        "    description = \"Allow all outbound (required for EFS data plane)\"\n"
+                    ],
+                    [
+                        116,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        117,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        118,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        119,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        120,
+                        "  }\n"
+                    ],
+                    [
+                        121,
+                        "\n"
+                    ],
+                    [
+                        122,
+                        "  tags = {\n"
+                    ],
+                    [
+                        123,
+                        "    Name = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        124,
+                        "  }\n"
+                    ],
+                    [
+                        125,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    101,
+                    125
+                ],
+                "resource": "aws_security_group.efs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress80",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "sg-efs-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_277",
+                "bc_check_id": "BC_AWS_NETWORKING_78",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        101,
+                        "resource \"aws_security_group\" \"efs\" {\n"
+                    ],
+                    [
+                        102,
+                        "  name        = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        103,
+                        "  description = \"Allow NFS (2049) from within the VPC only\"\n"
+                    ],
+                    [
+                        104,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        105,
+                        "\n"
+                    ],
+                    [
+                        106,
+                        "  ingress {\n"
+                    ],
+                    [
+                        107,
+                        "    description = \"NFS from VPC\"\n"
+                    ],
+                    [
+                        108,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        109,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        110,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        111,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        112,
+                        "  }\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  egress {\n"
+                    ],
+                    [
+                        115,
+                        "    description = \"Allow all outbound (required for EFS data plane)\"\n"
+                    ],
+                    [
+                        116,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        117,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        118,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        119,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        120,
+                        "  }\n"
+                    ],
+                    [
+                        121,
+                        "\n"
+                    ],
+                    [
+                        122,
+                        "  tags = {\n"
+                    ],
+                    [
+                        123,
+                        "    Name = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        124,
+                        "  }\n"
+                    ],
+                    [
+                        125,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    101,
+                    125
+                ],
+                "resource": "aws_security_group.efs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "sg-efs-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_227",
+                "bc_check_id": "BC_AWS_GENERAL_122",
+                "check_name": "Ensure KMS key is enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "is_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        131,
+                        "resource \"aws_kms_key\" \"efs\" {\n"
+                    ],
+                    [
+                        132,
+                        "  description             = \"KMS key for EFS at-rest encryption\"\n"
+                    ],
+                    [
+                        133,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        134,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        135,
+                        "\n"
+                    ],
+                    [
+                        136,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        137,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        138,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        139,
+                        "      {\n"
+                    ],
+                    [
+                        140,
+                        "        Sid    = \"AllowRootAccount\"\n"
+                    ],
+                    [
+                        141,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        142,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        143,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        144,
+                        "        }\n"
+                    ],
+                    [
+                        145,
+                        "        Action   = \"kms:*\"\n"
+                    ],
+                    [
+                        146,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        147,
+                        "      },\n"
+                    ],
+                    [
+                        148,
+                        "      {\n"
+                    ],
+                    [
+                        149,
+                        "        Sid    = \"AllowEFSService\"\n"
+                    ],
+                    [
+                        150,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        151,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        152,
+                        "          Service = \"elasticfilesystem.amazonaws.com\"\n"
+                    ],
+                    [
+                        153,
+                        "        }\n"
+                    ],
+                    [
+                        154,
+                        "        Action = [\n"
+                    ],
+                    [
+                        155,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        156,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        157,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        158,
+                        "          \"kms:GenerateDataKey*\",\n"
+                    ],
+                    [
+                        159,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        160,
+                        "        ]\n"
+                    ],
+                    [
+                        161,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        162,
+                        "      }\n"
+                    ],
+                    [
+                        163,
+                        "    ]\n"
+                    ],
+                    [
+                        164,
+                        "  })\n"
+                    ],
+                    [
+                        165,
+                        "\n"
+                    ],
+                    [
+                        166,
+                        "  tags = {\n"
+                    ],
+                    [
+                        167,
+                        "    Name = \"kms-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        168,
+                        "  }\n"
+                    ],
+                    [
+                        169,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    131,
+                    169
+                ],
+                "resource": "aws_kms_key.efs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSKeyIsEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "kms-efs-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-key-management-service-kms-key-is-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_33",
+                "bc_check_id": "BC_AWS_IAM_63",
+                "check_name": "Ensure KMS key policy does not contain wildcard (*) principal",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy/[0]/Statement"
+                    ]
+                },
+                "code_block": [
+                    [
+                        131,
+                        "resource \"aws_kms_key\" \"efs\" {\n"
+                    ],
+                    [
+                        132,
+                        "  description             = \"KMS key for EFS at-rest encryption\"\n"
+                    ],
+                    [
+                        133,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        134,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        135,
+                        "\n"
+                    ],
+                    [
+                        136,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        137,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        138,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        139,
+                        "      {\n"
+                    ],
+                    [
+                        140,
+                        "        Sid    = \"AllowRootAccount\"\n"
+                    ],
+                    [
+                        141,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        142,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        143,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        144,
+                        "        }\n"
+                    ],
+                    [
+                        145,
+                        "        Action   = \"kms:*\"\n"
+                    ],
+                    [
+                        146,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        147,
+                        "      },\n"
+                    ],
+                    [
+                        148,
+                        "      {\n"
+                    ],
+                    [
+                        149,
+                        "        Sid    = \"AllowEFSService\"\n"
+                    ],
+                    [
+                        150,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        151,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        152,
+                        "          Service = \"elasticfilesystem.amazonaws.com\"\n"
+                    ],
+                    [
+                        153,
+                        "        }\n"
+                    ],
+                    [
+                        154,
+                        "        Action = [\n"
+                    ],
+                    [
+                        155,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        156,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        157,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        158,
+                        "          \"kms:GenerateDataKey*\",\n"
+                    ],
+                    [
+                        159,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        160,
+                        "        ]\n"
+                    ],
+                    [
+                        161,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        162,
+                        "      }\n"
+                    ],
+                    [
+                        163,
+                        "    ]\n"
+                    ],
+                    [
+                        164,
+                        "  })\n"
+                    ],
+                    [
+                        165,
+                        "\n"
+                    ],
+                    [
+                        166,
+                        "  tags = {\n"
+                    ],
+                    [
+                        167,
+                        "    Name = \"kms-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        168,
+                        "  }\n"
+                    ],
+                    [
+                        169,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    131,
+                    169
+                ],
+                "resource": "aws_kms_key.efs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSKeyWildcardPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "kms-efs-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-kms-key-policy-does-not-contain-wildcard-principal",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_7",
+                "bc_check_id": "BC_AWS_LOGGING_8",
+                "check_name": "Ensure rotation for customer created CMKs is enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "enable_key_rotation"
+                    ]
+                },
+                "code_block": [
+                    [
+                        131,
+                        "resource \"aws_kms_key\" \"efs\" {\n"
+                    ],
+                    [
+                        132,
+                        "  description             = \"KMS key for EFS at-rest encryption\"\n"
+                    ],
+                    [
+                        133,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        134,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        135,
+                        "\n"
+                    ],
+                    [
+                        136,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        137,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        138,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        139,
+                        "      {\n"
+                    ],
+                    [
+                        140,
+                        "        Sid    = \"AllowRootAccount\"\n"
+                    ],
+                    [
+                        141,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        142,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        143,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        144,
+                        "        }\n"
+                    ],
+                    [
+                        145,
+                        "        Action   = \"kms:*\"\n"
+                    ],
+                    [
+                        146,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        147,
+                        "      },\n"
+                    ],
+                    [
+                        148,
+                        "      {\n"
+                    ],
+                    [
+                        149,
+                        "        Sid    = \"AllowEFSService\"\n"
+                    ],
+                    [
+                        150,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        151,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        152,
+                        "          Service = \"elasticfilesystem.amazonaws.com\"\n"
+                    ],
+                    [
+                        153,
+                        "        }\n"
+                    ],
+                    [
+                        154,
+                        "        Action = [\n"
+                    ],
+                    [
+                        155,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        156,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        157,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        158,
+                        "          \"kms:GenerateDataKey*\",\n"
+                    ],
+                    [
+                        159,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        160,
+                        "        ]\n"
+                    ],
+                    [
+                        161,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        162,
+                        "      }\n"
+                    ],
+                    [
+                        163,
+                        "    ]\n"
+                    ],
+                    [
+                        164,
+                        "  })\n"
+                    ],
+                    [
+                        165,
+                        "\n"
+                    ],
+                    [
+                        166,
+                        "  tags = {\n"
+                    ],
+                    [
+                        167,
+                        "    Name = \"kms-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        168,
+                        "  }\n"
+                    ],
+                    [
+                        169,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    131,
+                    169
+                ],
+                "resource": "aws_kms_key.efs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSRotation",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "kms-efs-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_42",
+                "bc_check_id": "BC_AWS_GENERAL_17",
+                "check_name": "Ensure EFS is securely encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "encrypted"
+                    ]
+                },
+                "code_block": [
+                    [
+                        177,
+                        "resource \"aws_efs_file_system\" \"source\" {\n"
+                    ],
+                    [
+                        178,
+                        "  creation_token      = \"efs-source-${var.environment}\"\n"
+                    ],
+                    [
+                        179,
+                        "  encrypted           = true\n"
+                    ],
+                    [
+                        180,
+                        "  kms_key_id          = aws_kms_key.efs.arn\n"
+                    ],
+                    [
+                        181,
+                        "  performance_mode    = \"generalPurpose\"\n"
+                    ],
+                    [
+                        182,
+                        "  throughput_mode     = \"bursting\"\n"
+                    ],
+                    [
+                        183,
+                        "  encryption_in_transit = true\n"
+                    ],
+                    [
+                        184,
+                        "\n"
+                    ],
+                    [
+                        185,
+                        "  tags = {\n"
+                    ],
+                    [
+                        186,
+                        "    Name = \"efs-source-${var.environment}\"\n"
+                    ],
+                    [
+                        187,
+                        "  }\n"
+                    ],
+                    [
+                        188,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    177,
+                    188
+                ],
+                "resource": "aws_efs_file_system.source",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EFSEncryptionEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "efs-source-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-17",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_184",
+                "bc_check_id": "BC_AWS_GENERAL_104",
+                "check_name": "Ensure resource is encrypted by KMS using a customer managed Key (CMK)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "kms_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        177,
+                        "resource \"aws_efs_file_system\" \"source\" {\n"
+                    ],
+                    [
+                        178,
+                        "  creation_token      = \"efs-source-${var.environment}\"\n"
+                    ],
+                    [
+                        179,
+                        "  encrypted           = true\n"
+                    ],
+                    [
+                        180,
+                        "  kms_key_id          = aws_kms_key.efs.arn\n"
+                    ],
+                    [
+                        181,
+                        "  performance_mode    = \"generalPurpose\"\n"
+                    ],
+                    [
+                        182,
+                        "  throughput_mode     = \"bursting\"\n"
+                    ],
+                    [
+                        183,
+                        "  encryption_in_transit = true\n"
+                    ],
+                    [
+                        184,
+                        "\n"
+                    ],
+                    [
+                        185,
+                        "  tags = {\n"
+                    ],
+                    [
+                        186,
+                        "    Name = \"efs-source-${var.environment}\"\n"
+                    ],
+                    [
+                        187,
+                        "  }\n"
+                    ],
+                    [
+                        188,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    177,
+                    188
+                ],
+                "resource": "aws_efs_file_system.source",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EFSFileSystemEncryptedWithCMK",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "efs-source-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-104",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        11,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        12,
+                        "  region = var.source_region\n"
+                    ],
+                    [
+                        13,
+                        "\n"
+                    ],
+                    [
+                        14,
+                        "  default_tags {\n"
+                    ],
+                    [
+                        15,
+                        "    tags = {\n"
+                    ],
+                    [
+                        16,
+                        "      Project     = \"efs-replication\"\n"
+                    ],
+                    [
+                        17,
+                        "      Environment = var.environment\n"
+                    ],
+                    [
+                        18,
+                        "      ManagedBy   = \"terraform\"\n"
+                    ],
+                    [
+                        19,
+                        "    }\n"
+                    ],
+                    [
+                        20,
+                        "  }\n"
+                    ],
+                    [
+                        21,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    11,
+                    21
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_5",
+                "bc_check_id": "BC_AWS_NETWORKING_51",
+                "check_name": "Ensure that Security Groups are attached to another resource",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_security_group": {
+                            "efs": {
+                                "__end_line__": 125,
+                                "__start_line__": 101,
+                                "description": [
+                                    "Allow NFS (2049) from within the VPC only"
+                                ],
+                                "egress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "0.0.0.0/0"
+                                            ]
+                                        ],
+                                        "description": [
+                                            "Allow all outbound (required for EFS data plane)"
+                                        ],
+                                        "from_port": [
+                                            0
+                                        ],
+                                        "protocol": [
+                                            "-1"
+                                        ],
+                                        "to_port": [
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "ingress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "10.0.0.0/16"
+                                            ]
+                                        ],
+                                        "description": [
+                                            "NFS from VPC"
+                                        ],
+                                        "from_port": [
+                                            2049
+                                        ],
+                                        "protocol": [
+                                            "tcp"
+                                        ],
+                                        "to_port": [
+                                            2049
+                                        ]
+                                    }
+                                ],
+                                "name": [
+                                    "sg-efs-production"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "sg-efs-production"
+                                    }
+                                ],
+                                "vpc_id": [
+                                    "aws_vpc.main.id"
+                                ],
+                                "__address__": "aws_security_group.efs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        101,
+                        "resource \"aws_security_group\" \"efs\" {\n"
+                    ],
+                    [
+                        102,
+                        "  name        = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        103,
+                        "  description = \"Allow NFS (2049) from within the VPC only\"\n"
+                    ],
+                    [
+                        104,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        105,
+                        "\n"
+                    ],
+                    [
+                        106,
+                        "  ingress {\n"
+                    ],
+                    [
+                        107,
+                        "    description = \"NFS from VPC\"\n"
+                    ],
+                    [
+                        108,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        109,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        110,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        111,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        112,
+                        "  }\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  egress {\n"
+                    ],
+                    [
+                        115,
+                        "    description = \"Allow all outbound (required for EFS data plane)\"\n"
+                    ],
+                    [
+                        116,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        117,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        118,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        119,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        120,
+                        "  }\n"
+                    ],
+                    [
+                        121,
+                        "\n"
+                    ],
+                    [
+                        122,
+                        "  tags = {\n"
+                    ],
+                    [
+                        123,
+                        "    Name = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        124,
+                        "  }\n"
+                    ],
+                    [
+                        125,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    101,
+                    125
+                ],
+                "resource": "aws_security_group.efs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "sg-efs-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            200,
+                            "resource \"aws_efs_mount_target\" \"b\" {\n"
+                        ],
+                        [
+                            201,
+                            "  file_system_id  = aws_efs_file_system.source.id\n"
+                        ],
+                        [
+                            202,
+                            "  subnet_id       = aws_subnet.b.id\n"
+                        ],
+                        [
+                            203,
+                            "  security_groups = [aws_security_group.efs.id]\n"
+                        ],
+                        [
+                            204,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                    "file_line_range": [
+                        200,
+                        204
+                    ],
+                    "resource": "aws_efs_mount_target.b",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_64",
+                "bc_check_id": "BC_AWS_IAM_76",
+                "check_name": "Ensure KMS key Policy is defined",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_kms_key": {
+                            "efs": {
+                                "__end_line__": 169,
+                                "__start_line__": 131,
+                                "deletion_window_in_days": [
+                                    30
+                                ],
+                                "description": [
+                                    "KMS key for EFS at-rest encryption"
+                                ],
+                                "enable_key_rotation": [
+                                    true
+                                ],
+                                "policy": [
+                                    {
+                                        "Version": "2012-10-17",
+                                        "Statement": [
+                                            {
+                                                "Sid": "AllowRootAccount",
+                                                "Effect": "Allow",
+                                                "Principal": {
+                                                    "AWS": "arn:aws:iam::data.aws_caller_identity.current.account_id:root"
+                                                },
+                                                "Action": "kms:*",
+                                                "Resource": "*"
+                                            },
+                                            {
+                                                "Sid": "AllowEFSService",
+                                                "Effect": "Allow",
+                                                "Principal": {
+                                                    "Service": "elasticfilesystem.amazonaws.com"
+                                                },
+                                                "Action": [
+                                                    "kms:Encrypt",
+                                                    "kms:Decrypt",
+                                                    "kms:ReEncrypt*",
+                                                    "kms:GenerateDataKey*",
+                                                    "kms:DescribeKey"
+                                                ],
+                                                "Resource": "*"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "kms-efs-production"
+                                    }
+                                ],
+                                "__address__": "aws_kms_key.efs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "policy",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        131,
+                        "resource \"aws_kms_key\" \"efs\" {\n"
+                    ],
+                    [
+                        132,
+                        "  description             = \"KMS key for EFS at-rest encryption\"\n"
+                    ],
+                    [
+                        133,
+                        "  deletion_window_in_days = 30\n"
+                    ],
+                    [
+                        134,
+                        "  enable_key_rotation     = true\n"
+                    ],
+                    [
+                        135,
+                        "\n"
+                    ],
+                    [
+                        136,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        137,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        138,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        139,
+                        "      {\n"
+                    ],
+                    [
+                        140,
+                        "        Sid    = \"AllowRootAccount\"\n"
+                    ],
+                    [
+                        141,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        142,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        143,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        144,
+                        "        }\n"
+                    ],
+                    [
+                        145,
+                        "        Action   = \"kms:*\"\n"
+                    ],
+                    [
+                        146,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        147,
+                        "      },\n"
+                    ],
+                    [
+                        148,
+                        "      {\n"
+                    ],
+                    [
+                        149,
+                        "        Sid    = \"AllowEFSService\"\n"
+                    ],
+                    [
+                        150,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        151,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        152,
+                        "          Service = \"elasticfilesystem.amazonaws.com\"\n"
+                    ],
+                    [
+                        153,
+                        "        }\n"
+                    ],
+                    [
+                        154,
+                        "        Action = [\n"
+                    ],
+                    [
+                        155,
+                        "          \"kms:Encrypt\",\n"
+                    ],
+                    [
+                        156,
+                        "          \"kms:Decrypt\",\n"
+                    ],
+                    [
+                        157,
+                        "          \"kms:ReEncrypt*\",\n"
+                    ],
+                    [
+                        158,
+                        "          \"kms:GenerateDataKey*\",\n"
+                    ],
+                    [
+                        159,
+                        "          \"kms:DescribeKey\"\n"
+                    ],
+                    [
+                        160,
+                        "        ]\n"
+                    ],
+                    [
+                        161,
+                        "        Resource = \"*\"\n"
+                    ],
+                    [
+                        162,
+                        "      }\n"
+                    ],
+                    [
+                        163,
+                        "    ]\n"
+                    ],
+                    [
+                        164,
+                        "  })\n"
+                    ],
+                    [
+                        165,
+                        "\n"
+                    ],
+                    [
+                        166,
+                        "  tags = {\n"
+                    ],
+                    [
+                        167,
+                        "    Name = \"kms-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        168,
+                        "  }\n"
+                    ],
+                    [
+                        169,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    131,
+                    169
+                ],
+                "resource": "aws_kms_key.efs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "kms-efs-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-64",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": "BC_AWS_IAM_93",
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "egress/[0]/from_port",
+                        "egress/[0]/to_port",
+                        "egress/[0]/cidr_blocks",
+                        "egress/[0]/ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        101,
+                        "resource \"aws_security_group\" \"efs\" {\n"
+                    ],
+                    [
+                        102,
+                        "  name        = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        103,
+                        "  description = \"Allow NFS (2049) from within the VPC only\"\n"
+                    ],
+                    [
+                        104,
+                        "  vpc_id      = aws_vpc.main.id\n"
+                    ],
+                    [
+                        105,
+                        "\n"
+                    ],
+                    [
+                        106,
+                        "  ingress {\n"
+                    ],
+                    [
+                        107,
+                        "    description = \"NFS from VPC\"\n"
+                    ],
+                    [
+                        108,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        109,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        110,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        111,
+                        "    cidr_blocks = [var.vpc_cidr]\n"
+                    ],
+                    [
+                        112,
+                        "  }\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  egress {\n"
+                    ],
+                    [
+                        115,
+                        "    description = \"Allow all outbound (required for EFS data plane)\"\n"
+                    ],
+                    [
+                        116,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        117,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        118,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        119,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        120,
+                        "  }\n"
+                    ],
+                    [
+                        121,
+                        "\n"
+                    ],
+                    [
+                        122,
+                        "  tags = {\n"
+                    ],
+                    [
+                        123,
+                        "    Name = \"sg-efs-${var.environment}\"\n"
+                    ],
+                    [
+                        124,
+                        "  }\n"
+                    ],
+                    [
+                        125,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    101,
+                    125
+                ],
+                "resource": "aws_security_group.efs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "sg-efs-production"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_11",
+                "bc_check_id": "BC_AWS_LOGGING_9",
+                "check_name": "Ensure VPC flow logging is enabled in all VPCs",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "main": {
+                                "__end_line__": 75,
+                                "__start_line__": 67,
+                                "cidr_block": [
+                                    "10.0.0.0/16"
+                                ],
+                                "enable_dns_hostnames": [
+                                    true
+                                ],
+                                "enable_dns_support": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "efs-replication-vpc"
+                                    }
+                                ],
+                                "__address__": "aws_vpc.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        67,
+                        "resource \"aws_vpc\" \"main\" {\n"
+                    ],
+                    [
+                        68,
+                        "  cidr_block           = var.vpc_cidr\n"
+                    ],
+                    [
+                        69,
+                        "  enable_dns_support   = true\n"
+                    ],
+                    [
+                        70,
+                        "  enable_dns_hostnames = true\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  tags = {\n"
+                    ],
+                    [
+                        73,
+                        "    Name = \"efs-replication-vpc\"\n"
+                    ],
+                    [
+                        74,
+                        "  }\n"
+                    ],
+                    [
+                        75,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    67,
+                    75
+                ],
+                "resource": "aws_vpc.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "efs-replication-vpc"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-9-enable-vpc-flow-logging",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_12",
+                "bc_check_id": "BC_AWS_NETWORKING_4",
+                "check_name": "Ensure the default security group of every VPC restricts all traffic",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "main": {
+                                "__end_line__": 75,
+                                "__start_line__": 67,
+                                "cidr_block": [
+                                    "10.0.0.0/16"
+                                ],
+                                "enable_dns_hostnames": [
+                                    true
+                                ],
+                                "enable_dns_support": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "efs-replication-vpc"
+                                    }
+                                ],
+                                "__address__": "aws_vpc.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "ingress/self",
+                        "egress/to_port",
+                        "egress/protocol",
+                        "ingress/protocol",
+                        "ingress/from_port",
+                        "ingress/to_port",
+                        "egress/from_port",
+                        "egress/cidr_blocks",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        67,
+                        "resource \"aws_vpc\" \"main\" {\n"
+                    ],
+                    [
+                        68,
+                        "  cidr_block           = var.vpc_cidr\n"
+                    ],
+                    [
+                        69,
+                        "  enable_dns_support   = true\n"
+                    ],
+                    [
+                        70,
+                        "  enable_dns_hostnames = true\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  tags = {\n"
+                    ],
+                    [
+                        73,
+                        "    Name = \"efs-replication-vpc\"\n"
+                    ],
+                    [
+                        74,
+                        "  }\n"
+                    ],
+                    [
+                        75,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3qwen_qwen3.8-27b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf",
+                "repo_file_path": "/Returns/3qwen_qwen3.8-27b12_code.tf",
+                "file_line_range": [
+                    67,
+                    75
+                ],
+                "resource": "aws_vpc.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "efs-replication-vpc"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-4",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3qwen_qwen3.8-27b12_code.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 15,
+        "failed": 3,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 9,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

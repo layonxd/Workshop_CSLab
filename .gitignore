@@ -230,24 +230,6 @@ secrets.txt
 
 code/secrets_local.py
 
-Returns/*
-!Returns/.gitkeep
-
-Trivy_Reports/*
-!Trivy_Reports/.gitkeep
-
-Checkov_Reports/*
-!Checkov_Reports/.gitkeep
-
-Kics_Reports/*
-!Kics_Reports/.gitkeep
-
-Validation_Reports/*
-!Validation_Reports/.gitkeep
-
-fat_report/*
-!fat_report/.gitkeep
-
 
 
 tf_plugin_cache/*

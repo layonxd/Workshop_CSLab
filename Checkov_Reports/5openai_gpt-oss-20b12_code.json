@@ -1,0 +1,763 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        47,
+                        "  name                      = var.dlq_name\n"
+                    ],
+                    [
+                        48,
+                        "  fifo_queue                = false\n"
+                    ],
+                    [
+                        49,
+                        "  content_based_deduplication = false\n"
+                    ],
+                    [
+                        50,
+                        "  message_retention_seconds = 1209600   # 14 days\n"
+                    ],
+                    [
+                        51,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        52,
+                        "  delay_seconds              = 0\n"
+                    ],
+                    [
+                        53,
+                        "  receive_wait_time_seconds  = 0\n"
+                    ],
+                    [
+                        54,
+                        "  maximum_message_size       = 262144\n"
+                    ],
+                    [
+                        55,
+                        "  kms_master_key_id          = \"alias/aws/sqs\"\n"
+                    ],
+                    [
+                        56,
+                        "\n"
+                    ],
+                    [
+                        57,
+                        "  tags = merge(var.tags, { Name = var.dlq_name })\n"
+                    ],
+                    [
+                        58,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    58
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        47,
+                        "  name                      = var.dlq_name\n"
+                    ],
+                    [
+                        48,
+                        "  fifo_queue                = false\n"
+                    ],
+                    [
+                        49,
+                        "  content_based_deduplication = false\n"
+                    ],
+                    [
+                        50,
+                        "  message_retention_seconds = 1209600   # 14 days\n"
+                    ],
+                    [
+                        51,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        52,
+                        "  delay_seconds              = 0\n"
+                    ],
+                    [
+                        53,
+                        "  receive_wait_time_seconds  = 0\n"
+                    ],
+                    [
+                        54,
+                        "  maximum_message_size       = 262144\n"
+                    ],
+                    [
+                        55,
+                        "  kms_master_key_id          = \"alias/aws/sqs\"\n"
+                    ],
+                    [
+                        56,
+                        "\n"
+                    ],
+                    [
+                        57,
+                        "  tags = merge(var.tags, { Name = var.dlq_name })\n"
+                    ],
+                    [
+                        58,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    58
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        63,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        64,
+                        "  name                      = var.queue_name\n"
+                    ],
+                    [
+                        65,
+                        "  fifo_queue                = false\n"
+                    ],
+                    [
+                        66,
+                        "  content_based_deduplication = false\n"
+                    ],
+                    [
+                        67,
+                        "  message_retention_seconds = 345600   # 4 days\n"
+                    ],
+                    [
+                        68,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        69,
+                        "  delay_seconds              = 0\n"
+                    ],
+                    [
+                        70,
+                        "  receive_wait_time_seconds  = 0\n"
+                    ],
+                    [
+                        71,
+                        "  maximum_message_size       = 262144\n"
+                    ],
+                    [
+                        72,
+                        "  kms_master_key_id          = \"alias/aws/sqs\"\n"
+                    ],
+                    [
+                        73,
+                        "\n"
+                    ],
+                    [
+                        74,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        75,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        76,
+                        "    maxReceiveCount     = 5\n"
+                    ],
+                    [
+                        77,
+                        "  })\n"
+                    ],
+                    [
+                        78,
+                        "\n"
+                    ],
+                    [
+                        79,
+                        "  tags = merge(var.tags, { Name = var.queue_name })\n"
+                    ],
+                    [
+                        80,
+                        "}"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    63,
+                    80
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        63,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        64,
+                        "  name                      = var.queue_name\n"
+                    ],
+                    [
+                        65,
+                        "  fifo_queue                = false\n"
+                    ],
+                    [
+                        66,
+                        "  content_based_deduplication = false\n"
+                    ],
+                    [
+                        67,
+                        "  message_retention_seconds = 345600   # 4 days\n"
+                    ],
+                    [
+                        68,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        69,
+                        "  delay_seconds              = 0\n"
+                    ],
+                    [
+                        70,
+                        "  receive_wait_time_seconds  = 0\n"
+                    ],
+                    [
+                        71,
+                        "  maximum_message_size       = 262144\n"
+                    ],
+                    [
+                        72,
+                        "  kms_master_key_id          = \"alias/aws/sqs\"\n"
+                    ],
+                    [
+                        73,
+                        "\n"
+                    ],
+                    [
+                        74,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        75,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        76,
+                        "    maxReceiveCount     = 5\n"
+                    ],
+                    [
+                        77,
+                        "  })\n"
+                    ],
+                    [
+                        78,
+                        "\n"
+                    ],
+                    [
+                        79,
+                        "  tags = merge(var.tags, { Name = var.queue_name })\n"
+                    ],
+                    [
+                        80,
+                        "}"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    63,
+                    80
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        12,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        13,
+                        "  region = var.region\n"
+                    ],
+                    [
+                        14,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    12,
+                    14
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "dlq": {
+                                "__end_line__": 58,
+                                "__start_line__": 46,
+                                "content_based_deduplication": [
+                                    false
+                                ],
+                                "delay_seconds": [
+                                    0
+                                ],
+                                "fifo_queue": [
+                                    false
+                                ],
+                                "kms_master_key_id": [
+                                    "alias/aws/sqs"
+                                ],
+                                "maximum_message_size": [
+                                    262144
+                                ],
+                                "message_retention_seconds": [
+                                    1209600
+                                ],
+                                "name": [
+                                    "my-queue-dlq"
+                                ],
+                                "receive_wait_time_seconds": [
+                                    0
+                                ],
+                                "tags": [
+                                    "merge({},{'Name': my-queue-dlq})"
+                                ],
+                                "visibility_timeout_seconds": [
+                                    30
+                                ],
+                                "__address__": "aws_sqs_queue.dlq",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        46,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        47,
+                        "  name                      = var.dlq_name\n"
+                    ],
+                    [
+                        48,
+                        "  fifo_queue                = false\n"
+                    ],
+                    [
+                        49,
+                        "  content_based_deduplication = false\n"
+                    ],
+                    [
+                        50,
+                        "  message_retention_seconds = 1209600   # 14 days\n"
+                    ],
+                    [
+                        51,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        52,
+                        "  delay_seconds              = 0\n"
+                    ],
+                    [
+                        53,
+                        "  receive_wait_time_seconds  = 0\n"
+                    ],
+                    [
+                        54,
+                        "  maximum_message_size       = 262144\n"
+                    ],
+                    [
+                        55,
+                        "  kms_master_key_id          = \"alias/aws/sqs\"\n"
+                    ],
+                    [
+                        56,
+                        "\n"
+                    ],
+                    [
+                        57,
+                        "  tags = merge(var.tags, { Name = var.dlq_name })\n"
+                    ],
+                    [
+                        58,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    46,
+                    58
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "main": {
+                                "__end_line__": 80,
+                                "__start_line__": 63,
+                                "content_based_deduplication": [
+                                    false
+                                ],
+                                "delay_seconds": [
+                                    0
+                                ],
+                                "fifo_queue": [
+                                    false
+                                ],
+                                "kms_master_key_id": [
+                                    "alias/aws/sqs"
+                                ],
+                                "maximum_message_size": [
+                                    262144
+                                ],
+                                "message_retention_seconds": [
+                                    345600
+                                ],
+                                "name": [
+                                    "my-queue"
+                                ],
+                                "receive_wait_time_seconds": [
+                                    0
+                                ],
+                                "redrive_policy": [
+                                    {
+                                        "deadLetterTargetArn": "aws_sqs_queue.dlq.arn",
+                                        "maxReceiveCount": 5
+                                    }
+                                ],
+                                "tags": [
+                                    "merge({},{'Name': my-queue})"
+                                ],
+                                "visibility_timeout_seconds": [
+                                    30
+                                ],
+                                "__address__": "aws_sqs_queue.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        63,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        64,
+                        "  name                      = var.queue_name\n"
+                    ],
+                    [
+                        65,
+                        "  fifo_queue                = false\n"
+                    ],
+                    [
+                        66,
+                        "  content_based_deduplication = false\n"
+                    ],
+                    [
+                        67,
+                        "  message_retention_seconds = 345600   # 4 days\n"
+                    ],
+                    [
+                        68,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        69,
+                        "  delay_seconds              = 0\n"
+                    ],
+                    [
+                        70,
+                        "  receive_wait_time_seconds  = 0\n"
+                    ],
+                    [
+                        71,
+                        "  maximum_message_size       = 262144\n"
+                    ],
+                    [
+                        72,
+                        "  kms_master_key_id          = \"alias/aws/sqs\"\n"
+                    ],
+                    [
+                        73,
+                        "\n"
+                    ],
+                    [
+                        74,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        75,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        76,
+                        "    maxReceiveCount     = 5\n"
+                    ],
+                    [
+                        77,
+                        "  })\n"
+                    ],
+                    [
+                        78,
+                        "\n"
+                    ],
+                    [
+                        79,
+                        "  tags = merge(var.tags, { Name = var.queue_name })\n"
+                    ],
+                    [
+                        80,
+                        "}"
+                    ]
+                ],
+                "file_path": "\\5openai_gpt-oss-20b12_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf",
+                "repo_file_path": "/Returns/5openai_gpt-oss-20b12_code.tf",
+                "file_line_range": [
+                    63,
+                    80
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5openai_gpt-oss-20b12_code.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 5,
+        "failed": 2,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 2,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

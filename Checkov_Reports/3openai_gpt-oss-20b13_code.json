@@ -1,0 +1,2696 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        15,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        16,
+                        "  region = \"us-east-1\"\n"
+                    ],
+                    [
+                        17,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    15,
+                    17
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        19,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        20,
+                        "  alias  = \"uswest3\"\n"
+                    ],
+                    [
+                        21,
+                        "  region = \"us-west-3\"\n"
+                    ],
+                    [
+                        22,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    19,
+                    22
+                ],
+                "resource": "aws.uswest3",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_227",
+                "bc_check_id": "BC_AWS_GENERAL_122",
+                "check_name": "Ensure KMS key is enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "is_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        39,
+                        "resource \"aws_kms_key\" \"efs_key\" {\n"
+                    ],
+                    [
+                        40,
+                        "  description         = \"KMS key for EFS encryption\"\n"
+                    ],
+                    [
+                        41,
+                        "  enable_key_rotation = true\n"
+                    ],
+                    [
+                        42,
+                        "  tags                = var.tags\n"
+                    ],
+                    [
+                        43,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    39,
+                    43
+                ],
+                "resource": "aws_kms_key.efs_key",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSKeyIsEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-key-management-service-kms-key-is-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_33",
+                "bc_check_id": "BC_AWS_IAM_63",
+                "check_name": "Ensure KMS key policy does not contain wildcard (*) principal",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        39,
+                        "resource \"aws_kms_key\" \"efs_key\" {\n"
+                    ],
+                    [
+                        40,
+                        "  description         = \"KMS key for EFS encryption\"\n"
+                    ],
+                    [
+                        41,
+                        "  enable_key_rotation = true\n"
+                    ],
+                    [
+                        42,
+                        "  tags                = var.tags\n"
+                    ],
+                    [
+                        43,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    39,
+                    43
+                ],
+                "resource": "aws_kms_key.efs_key",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSKeyWildcardPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-kms-key-policy-does-not-contain-wildcard-principal",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_7",
+                "bc_check_id": "BC_AWS_LOGGING_8",
+                "check_name": "Ensure rotation for customer created CMKs is enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "enable_key_rotation"
+                    ]
+                },
+                "code_block": [
+                    [
+                        39,
+                        "resource \"aws_kms_key\" \"efs_key\" {\n"
+                    ],
+                    [
+                        40,
+                        "  description         = \"KMS key for EFS encryption\"\n"
+                    ],
+                    [
+                        41,
+                        "  enable_key_rotation = true\n"
+                    ],
+                    [
+                        42,
+                        "  tags                = var.tags\n"
+                    ],
+                    [
+                        43,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    39,
+                    43
+                ],
+                "resource": "aws_kms_key.efs_key",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSRotation",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": "BC_AWS_NETWORKING_31",
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "description"
+                    ]
+                },
+                "code_block": [
+                    [
+                        59,
+                        "resource \"aws_security_group\" \"efs_sg\" {\n"
+                    ],
+                    [
+                        60,
+                        "  name        = \"efs-sg\"\n"
+                    ],
+                    [
+                        61,
+                        "  description = \"Security group for EFS in us-east-1\"\n"
+                    ],
+                    [
+                        62,
+                        "  vpc_id      = data.aws_vpc.default.id\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  ingress {\n"
+                    ],
+                    [
+                        65,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        66,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        67,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        68,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        69,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        70,
+                        "  }\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  egress {\n"
+                    ],
+                    [
+                        73,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        74,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        75,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        76,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        77,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        78,
+                        "  }\n"
+                    ],
+                    [
+                        79,
+                        "\n"
+                    ],
+                    [
+                        80,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        81,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    59,
+                    81
+                ],
+                "resource": "aws_security_group.efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": "BC_AWS_IAM_93",
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        59,
+                        "resource \"aws_security_group\" \"efs_sg\" {\n"
+                    ],
+                    [
+                        60,
+                        "  name        = \"efs-sg\"\n"
+                    ],
+                    [
+                        61,
+                        "  description = \"Security group for EFS in us-east-1\"\n"
+                    ],
+                    [
+                        62,
+                        "  vpc_id      = data.aws_vpc.default.id\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  ingress {\n"
+                    ],
+                    [
+                        65,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        66,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        67,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        68,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        69,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        70,
+                        "  }\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  egress {\n"
+                    ],
+                    [
+                        73,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        74,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        75,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        76,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        77,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        78,
+                        "  }\n"
+                    ],
+                    [
+                        79,
+                        "\n"
+                    ],
+                    [
+                        80,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        81,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    59,
+                    81
+                ],
+                "resource": "aws_security_group.efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": "BC_AWS_NETWORKING_1",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        59,
+                        "resource \"aws_security_group\" \"efs_sg\" {\n"
+                    ],
+                    [
+                        60,
+                        "  name        = \"efs-sg\"\n"
+                    ],
+                    [
+                        61,
+                        "  description = \"Security group for EFS in us-east-1\"\n"
+                    ],
+                    [
+                        62,
+                        "  vpc_id      = data.aws_vpc.default.id\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  ingress {\n"
+                    ],
+                    [
+                        65,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        66,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        67,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        68,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        69,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        70,
+                        "  }\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  egress {\n"
+                    ],
+                    [
+                        73,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        74,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        75,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        76,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        77,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        78,
+                        "  }\n"
+                    ],
+                    [
+                        79,
+                        "\n"
+                    ],
+                    [
+                        80,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        81,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    59,
+                    81
+                ],
+                "resource": "aws_security_group.efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": "BC_AWS_NETWORKING_2",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        59,
+                        "resource \"aws_security_group\" \"efs_sg\" {\n"
+                    ],
+                    [
+                        60,
+                        "  name        = \"efs-sg\"\n"
+                    ],
+                    [
+                        61,
+                        "  description = \"Security group for EFS in us-east-1\"\n"
+                    ],
+                    [
+                        62,
+                        "  vpc_id      = data.aws_vpc.default.id\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  ingress {\n"
+                    ],
+                    [
+                        65,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        66,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        67,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        68,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        69,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        70,
+                        "  }\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  egress {\n"
+                    ],
+                    [
+                        73,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        74,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        75,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        76,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        77,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        78,
+                        "  }\n"
+                    ],
+                    [
+                        79,
+                        "\n"
+                    ],
+                    [
+                        80,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        81,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    59,
+                    81
+                ],
+                "resource": "aws_security_group.efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_260",
+                "bc_check_id": "BC_AWS_NETWORKING_67",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        59,
+                        "resource \"aws_security_group\" \"efs_sg\" {\n"
+                    ],
+                    [
+                        60,
+                        "  name        = \"efs-sg\"\n"
+                    ],
+                    [
+                        61,
+                        "  description = \"Security group for EFS in us-east-1\"\n"
+                    ],
+                    [
+                        62,
+                        "  vpc_id      = data.aws_vpc.default.id\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  ingress {\n"
+                    ],
+                    [
+                        65,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        66,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        67,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        68,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        69,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        70,
+                        "  }\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  egress {\n"
+                    ],
+                    [
+                        73,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        74,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        75,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        76,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        77,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        78,
+                        "  }\n"
+                    ],
+                    [
+                        79,
+                        "\n"
+                    ],
+                    [
+                        80,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        81,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    59,
+                    81
+                ],
+                "resource": "aws_security_group.efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress80",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_277",
+                "bc_check_id": "BC_AWS_NETWORKING_78",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        59,
+                        "resource \"aws_security_group\" \"efs_sg\" {\n"
+                    ],
+                    [
+                        60,
+                        "  name        = \"efs-sg\"\n"
+                    ],
+                    [
+                        61,
+                        "  description = \"Security group for EFS in us-east-1\"\n"
+                    ],
+                    [
+                        62,
+                        "  vpc_id      = data.aws_vpc.default.id\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  ingress {\n"
+                    ],
+                    [
+                        65,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        66,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        67,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        68,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        69,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        70,
+                        "  }\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  egress {\n"
+                    ],
+                    [
+                        73,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        74,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        75,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        76,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        77,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        78,
+                        "  }\n"
+                    ],
+                    [
+                        79,
+                        "\n"
+                    ],
+                    [
+                        80,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        81,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    59,
+                    81
+                ],
+                "resource": "aws_security_group.efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_42",
+                "bc_check_id": "BC_AWS_GENERAL_17",
+                "check_name": "Ensure EFS is securely encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "encrypted"
+                    ]
+                },
+                "code_block": [
+                    [
+                        86,
+                        "resource \"aws_efs_file_system\" \"main\" {\n"
+                    ],
+                    [
+                        87,
+                        "  creation_token   = \"my-efs\"\n"
+                    ],
+                    [
+                        88,
+                        "  encrypted        = true\n"
+                    ],
+                    [
+                        89,
+                        "  kms_key_id       = aws_kms_key.efs_key.arn\n"
+                    ],
+                    [
+                        90,
+                        "  performance_mode = \"generalPurpose\"\n"
+                    ],
+                    [
+                        91,
+                        "\n"
+                    ],
+                    [
+                        92,
+                        "  backup_policy {\n"
+                    ],
+                    [
+                        93,
+                        "    status = \"ENABLED\"\n"
+                    ],
+                    [
+                        94,
+                        "  }\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        97,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    86,
+                    97
+                ],
+                "resource": "aws_efs_file_system.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EFSEncryptionEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-17",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_184",
+                "bc_check_id": "BC_AWS_GENERAL_104",
+                "check_name": "Ensure resource is encrypted by KMS using a customer managed Key (CMK)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "kms_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        86,
+                        "resource \"aws_efs_file_system\" \"main\" {\n"
+                    ],
+                    [
+                        87,
+                        "  creation_token   = \"my-efs\"\n"
+                    ],
+                    [
+                        88,
+                        "  encrypted        = true\n"
+                    ],
+                    [
+                        89,
+                        "  kms_key_id       = aws_kms_key.efs_key.arn\n"
+                    ],
+                    [
+                        90,
+                        "  performance_mode = \"generalPurpose\"\n"
+                    ],
+                    [
+                        91,
+                        "\n"
+                    ],
+                    [
+                        92,
+                        "  backup_policy {\n"
+                    ],
+                    [
+                        93,
+                        "    status = \"ENABLED\"\n"
+                    ],
+                    [
+                        94,
+                        "  }\n"
+                    ],
+                    [
+                        95,
+                        "\n"
+                    ],
+                    [
+                        96,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        97,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    86,
+                    97
+                ],
+                "resource": "aws_efs_file_system.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EFSFileSystemEncryptedWithCMK",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-104",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": "BC_AWS_NETWORKING_31",
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "description"
+                    ]
+                },
+                "code_block": [
+                    [
+                        124,
+                        "resource \"aws_security_group\" \"efs_sg_uswest3\" {\n"
+                    ],
+                    [
+                        125,
+                        "  provider = aws.uswest3\n"
+                    ],
+                    [
+                        126,
+                        "\n"
+                    ],
+                    [
+                        127,
+                        "  name        = \"efs-sg-uswest3\"\n"
+                    ],
+                    [
+                        128,
+                        "  description = \"Security group for EFS replica in us-west-3\"\n"
+                    ],
+                    [
+                        129,
+                        "  vpc_id      = data.aws_vpc.default_uswest3.id\n"
+                    ],
+                    [
+                        130,
+                        "\n"
+                    ],
+                    [
+                        131,
+                        "  ingress {\n"
+                    ],
+                    [
+                        132,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        133,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        134,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        135,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        136,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        137,
+                        "  }\n"
+                    ],
+                    [
+                        138,
+                        "\n"
+                    ],
+                    [
+                        139,
+                        "  egress {\n"
+                    ],
+                    [
+                        140,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        141,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        142,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        143,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        144,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        145,
+                        "  }\n"
+                    ],
+                    [
+                        146,
+                        "\n"
+                    ],
+                    [
+                        147,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        148,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    124,
+                    148
+                ],
+                "resource": "aws_security_group.efs_sg_uswest3",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": "BC_AWS_IAM_93",
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        124,
+                        "resource \"aws_security_group\" \"efs_sg_uswest3\" {\n"
+                    ],
+                    [
+                        125,
+                        "  provider = aws.uswest3\n"
+                    ],
+                    [
+                        126,
+                        "\n"
+                    ],
+                    [
+                        127,
+                        "  name        = \"efs-sg-uswest3\"\n"
+                    ],
+                    [
+                        128,
+                        "  description = \"Security group for EFS replica in us-west-3\"\n"
+                    ],
+                    [
+                        129,
+                        "  vpc_id      = data.aws_vpc.default_uswest3.id\n"
+                    ],
+                    [
+                        130,
+                        "\n"
+                    ],
+                    [
+                        131,
+                        "  ingress {\n"
+                    ],
+                    [
+                        132,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        133,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        134,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        135,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        136,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        137,
+                        "  }\n"
+                    ],
+                    [
+                        138,
+                        "\n"
+                    ],
+                    [
+                        139,
+                        "  egress {\n"
+                    ],
+                    [
+                        140,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        141,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        142,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        143,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        144,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        145,
+                        "  }\n"
+                    ],
+                    [
+                        146,
+                        "\n"
+                    ],
+                    [
+                        147,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        148,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    124,
+                    148
+                ],
+                "resource": "aws_security_group.efs_sg_uswest3",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": "BC_AWS_NETWORKING_1",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        124,
+                        "resource \"aws_security_group\" \"efs_sg_uswest3\" {\n"
+                    ],
+                    [
+                        125,
+                        "  provider = aws.uswest3\n"
+                    ],
+                    [
+                        126,
+                        "\n"
+                    ],
+                    [
+                        127,
+                        "  name        = \"efs-sg-uswest3\"\n"
+                    ],
+                    [
+                        128,
+                        "  description = \"Security group for EFS replica in us-west-3\"\n"
+                    ],
+                    [
+                        129,
+                        "  vpc_id      = data.aws_vpc.default_uswest3.id\n"
+                    ],
+                    [
+                        130,
+                        "\n"
+                    ],
+                    [
+                        131,
+                        "  ingress {\n"
+                    ],
+                    [
+                        132,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        133,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        134,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        135,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        136,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        137,
+                        "  }\n"
+                    ],
+                    [
+                        138,
+                        "\n"
+                    ],
+                    [
+                        139,
+                        "  egress {\n"
+                    ],
+                    [
+                        140,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        141,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        142,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        143,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        144,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        145,
+                        "  }\n"
+                    ],
+                    [
+                        146,
+                        "\n"
+                    ],
+                    [
+                        147,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        148,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    124,
+                    148
+                ],
+                "resource": "aws_security_group.efs_sg_uswest3",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": "BC_AWS_NETWORKING_2",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        124,
+                        "resource \"aws_security_group\" \"efs_sg_uswest3\" {\n"
+                    ],
+                    [
+                        125,
+                        "  provider = aws.uswest3\n"
+                    ],
+                    [
+                        126,
+                        "\n"
+                    ],
+                    [
+                        127,
+                        "  name        = \"efs-sg-uswest3\"\n"
+                    ],
+                    [
+                        128,
+                        "  description = \"Security group for EFS replica in us-west-3\"\n"
+                    ],
+                    [
+                        129,
+                        "  vpc_id      = data.aws_vpc.default_uswest3.id\n"
+                    ],
+                    [
+                        130,
+                        "\n"
+                    ],
+                    [
+                        131,
+                        "  ingress {\n"
+                    ],
+                    [
+                        132,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        133,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        134,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        135,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        136,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        137,
+                        "  }\n"
+                    ],
+                    [
+                        138,
+                        "\n"
+                    ],
+                    [
+                        139,
+                        "  egress {\n"
+                    ],
+                    [
+                        140,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        141,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        142,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        143,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        144,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        145,
+                        "  }\n"
+                    ],
+                    [
+                        146,
+                        "\n"
+                    ],
+                    [
+                        147,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        148,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    124,
+                    148
+                ],
+                "resource": "aws_security_group.efs_sg_uswest3",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_260",
+                "bc_check_id": "BC_AWS_NETWORKING_67",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        124,
+                        "resource \"aws_security_group\" \"efs_sg_uswest3\" {\n"
+                    ],
+                    [
+                        125,
+                        "  provider = aws.uswest3\n"
+                    ],
+                    [
+                        126,
+                        "\n"
+                    ],
+                    [
+                        127,
+                        "  name        = \"efs-sg-uswest3\"\n"
+                    ],
+                    [
+                        128,
+                        "  description = \"Security group for EFS replica in us-west-3\"\n"
+                    ],
+                    [
+                        129,
+                        "  vpc_id      = data.aws_vpc.default_uswest3.id\n"
+                    ],
+                    [
+                        130,
+                        "\n"
+                    ],
+                    [
+                        131,
+                        "  ingress {\n"
+                    ],
+                    [
+                        132,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        133,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        134,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        135,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        136,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        137,
+                        "  }\n"
+                    ],
+                    [
+                        138,
+                        "\n"
+                    ],
+                    [
+                        139,
+                        "  egress {\n"
+                    ],
+                    [
+                        140,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        141,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        142,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        143,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        144,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        145,
+                        "  }\n"
+                    ],
+                    [
+                        146,
+                        "\n"
+                    ],
+                    [
+                        147,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        148,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    124,
+                    148
+                ],
+                "resource": "aws_security_group.efs_sg_uswest3",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress80",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_277",
+                "bc_check_id": "BC_AWS_NETWORKING_78",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        124,
+                        "resource \"aws_security_group\" \"efs_sg_uswest3\" {\n"
+                    ],
+                    [
+                        125,
+                        "  provider = aws.uswest3\n"
+                    ],
+                    [
+                        126,
+                        "\n"
+                    ],
+                    [
+                        127,
+                        "  name        = \"efs-sg-uswest3\"\n"
+                    ],
+                    [
+                        128,
+                        "  description = \"Security group for EFS replica in us-west-3\"\n"
+                    ],
+                    [
+                        129,
+                        "  vpc_id      = data.aws_vpc.default_uswest3.id\n"
+                    ],
+                    [
+                        130,
+                        "\n"
+                    ],
+                    [
+                        131,
+                        "  ingress {\n"
+                    ],
+                    [
+                        132,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        133,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        134,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        135,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        136,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        137,
+                        "  }\n"
+                    ],
+                    [
+                        138,
+                        "\n"
+                    ],
+                    [
+                        139,
+                        "  egress {\n"
+                    ],
+                    [
+                        140,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        141,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        142,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        143,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        144,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        145,
+                        "  }\n"
+                    ],
+                    [
+                        146,
+                        "\n"
+                    ],
+                    [
+                        147,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        148,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    124,
+                    148
+                ],
+                "resource": "aws_security_group.efs_sg_uswest3",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_5",
+                "bc_check_id": "BC_AWS_NETWORKING_51",
+                "check_name": "Ensure that Security Groups are attached to another resource",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_security_group": {
+                            "efs_sg": {
+                                "__end_line__": 81,
+                                "__start_line__": 59,
+                                "description": [
+                                    "Security group for EFS in us-east-1"
+                                ],
+                                "egress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "data.aws_vpc.default.cidr_block"
+                                            ]
+                                        ],
+                                        "description": [
+                                            "Restrict egress to VPC CIDR"
+                                        ],
+                                        "from_port": [
+                                            0
+                                        ],
+                                        "protocol": [
+                                            "-1"
+                                        ],
+                                        "to_port": [
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "ingress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "data.aws_vpc.default.cidr_block"
+                                            ]
+                                        ],
+                                        "description": [
+                                            "Allow NFS traffic from VPC"
+                                        ],
+                                        "from_port": [
+                                            2049
+                                        ],
+                                        "protocol": [
+                                            "tcp"
+                                        ],
+                                        "to_port": [
+                                            2049
+                                        ]
+                                    }
+                                ],
+                                "name": [
+                                    "efs-sg"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Production",
+                                        "ManagedBy": "Terraform"
+                                    }
+                                ],
+                                "vpc_id": [
+                                    "data.aws_vpc.default.id"
+                                ],
+                                "__address__": "aws_security_group.efs_sg",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        59,
+                        "resource \"aws_security_group\" \"efs_sg\" {\n"
+                    ],
+                    [
+                        60,
+                        "  name        = \"efs-sg\"\n"
+                    ],
+                    [
+                        61,
+                        "  description = \"Security group for EFS in us-east-1\"\n"
+                    ],
+                    [
+                        62,
+                        "  vpc_id      = data.aws_vpc.default.id\n"
+                    ],
+                    [
+                        63,
+                        "\n"
+                    ],
+                    [
+                        64,
+                        "  ingress {\n"
+                    ],
+                    [
+                        65,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        66,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        67,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        68,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        69,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        70,
+                        "  }\n"
+                    ],
+                    [
+                        71,
+                        "\n"
+                    ],
+                    [
+                        72,
+                        "  egress {\n"
+                    ],
+                    [
+                        73,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        74,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        75,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        76,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        77,
+                        "    cidr_blocks = [data.aws_vpc.default.cidr_block]\n"
+                    ],
+                    [
+                        78,
+                        "  }\n"
+                    ],
+                    [
+                        79,
+                        "\n"
+                    ],
+                    [
+                        80,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        81,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    59,
+                    81
+                ],
+                "resource": "aws_security_group.efs_sg",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            102,
+                            "resource \"aws_efs_mount_target\" \"main\" {\n"
+                        ],
+                        [
+                            103,
+                            "  file_system_id  = aws_efs_file_system.main.id\n"
+                        ],
+                        [
+                            104,
+                            "  subnet_id       = element(data.aws_subnet_ids.default.ids, 0)\n"
+                        ],
+                        [
+                            105,
+                            "  security_groups = [aws_security_group.efs_sg.id]\n"
+                        ],
+                        [
+                            106,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                    "file_line_range": [
+                        102,
+                        106
+                    ],
+                    "resource": "aws_efs_mount_target.main",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_5",
+                "bc_check_id": "BC_AWS_NETWORKING_51",
+                "check_name": "Ensure that Security Groups are attached to another resource",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_security_group": {
+                            "efs_sg_uswest3": {
+                                "__end_line__": 148,
+                                "__start_line__": 124,
+                                "description": [
+                                    "Security group for EFS replica in us-west-3"
+                                ],
+                                "egress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "data.aws_vpc.default_uswest3.cidr_block"
+                                            ]
+                                        ],
+                                        "description": [
+                                            "Restrict egress to VPC CIDR"
+                                        ],
+                                        "from_port": [
+                                            0
+                                        ],
+                                        "protocol": [
+                                            "-1"
+                                        ],
+                                        "to_port": [
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "ingress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "data.aws_vpc.default_uswest3.cidr_block"
+                                            ]
+                                        ],
+                                        "description": [
+                                            "Allow NFS traffic from VPC"
+                                        ],
+                                        "from_port": [
+                                            2049
+                                        ],
+                                        "protocol": [
+                                            "tcp"
+                                        ],
+                                        "to_port": [
+                                            2049
+                                        ]
+                                    }
+                                ],
+                                "name": [
+                                    "efs-sg-uswest3"
+                                ],
+                                "provider": [
+                                    "aws.uswest3"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Production",
+                                        "ManagedBy": "Terraform"
+                                    }
+                                ],
+                                "vpc_id": [
+                                    "data.aws_vpc.default_uswest3.id"
+                                ],
+                                "__address__": "aws_security_group.efs_sg_uswest3",
+                                "__provider_address__": "aws.uswest3"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        124,
+                        "resource \"aws_security_group\" \"efs_sg_uswest3\" {\n"
+                    ],
+                    [
+                        125,
+                        "  provider = aws.uswest3\n"
+                    ],
+                    [
+                        126,
+                        "\n"
+                    ],
+                    [
+                        127,
+                        "  name        = \"efs-sg-uswest3\"\n"
+                    ],
+                    [
+                        128,
+                        "  description = \"Security group for EFS replica in us-west-3\"\n"
+                    ],
+                    [
+                        129,
+                        "  vpc_id      = data.aws_vpc.default_uswest3.id\n"
+                    ],
+                    [
+                        130,
+                        "\n"
+                    ],
+                    [
+                        131,
+                        "  ingress {\n"
+                    ],
+                    [
+                        132,
+                        "    description = \"Allow NFS traffic from VPC\"\n"
+                    ],
+                    [
+                        133,
+                        "    from_port   = 2049\n"
+                    ],
+                    [
+                        134,
+                        "    to_port     = 2049\n"
+                    ],
+                    [
+                        135,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        136,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        137,
+                        "  }\n"
+                    ],
+                    [
+                        138,
+                        "\n"
+                    ],
+                    [
+                        139,
+                        "  egress {\n"
+                    ],
+                    [
+                        140,
+                        "    description = \"Restrict egress to VPC CIDR\"\n"
+                    ],
+                    [
+                        141,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        142,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        143,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        144,
+                        "    cidr_blocks = [data.aws_vpc.default_uswest3.cidr_block]\n"
+                    ],
+                    [
+                        145,
+                        "  }\n"
+                    ],
+                    [
+                        146,
+                        "\n"
+                    ],
+                    [
+                        147,
+                        "  tags = var.tags\n"
+                    ],
+                    [
+                        148,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    124,
+                    148
+                ],
+                "resource": "aws_security_group.efs_sg_uswest3",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            165,
+                            "resource \"aws_efs_mount_target\" \"replica\" {\n"
+                        ],
+                        [
+                            166,
+                            "  provider = aws.uswest3\n"
+                        ],
+                        [
+                            167,
+                            "\n"
+                        ],
+                        [
+                            168,
+                            "  file_system_id  = aws_efs_replication_configuration.replica.destination_file_system_id\n"
+                        ],
+                        [
+                            169,
+                            "  subnet_id       = element(data.aws_subnet_ids.default_uswest3.ids, 0)\n"
+                        ],
+                        [
+                            170,
+                            "  security_groups = [aws_security_group.efs_sg_uswest3.id]\n"
+                        ],
+                        [
+                            171,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                    "file_line_range": [
+                        165,
+                        171
+                    ],
+                    "resource": "aws_efs_mount_target.replica",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV2_AWS_64",
+                "bc_check_id": "BC_AWS_IAM_76",
+                "check_name": "Ensure KMS key Policy is defined",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_kms_key": {
+                            "efs_key": {
+                                "__end_line__": 43,
+                                "__start_line__": 39,
+                                "description": [
+                                    "KMS key for EFS encryption"
+                                ],
+                                "enable_key_rotation": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "Production",
+                                        "ManagedBy": "Terraform"
+                                    }
+                                ],
+                                "__address__": "aws_kms_key.efs_key",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "policy",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        39,
+                        "resource \"aws_kms_key\" \"efs_key\" {\n"
+                    ],
+                    [
+                        40,
+                        "  description         = \"KMS key for EFS encryption\"\n"
+                    ],
+                    [
+                        41,
+                        "  enable_key_rotation = true\n"
+                    ],
+                    [
+                        42,
+                        "  tags                = var.tags\n"
+                    ],
+                    [
+                        43,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\3openai_gpt-oss-20b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf",
+                "repo_file_path": "/Returns/3openai_gpt-oss-20b13_code.tf",
+                "file_line_range": [
+                    39,
+                    43
+                ],
+                "resource": "aws_kms_key.efs_key",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "Production",
+                    "ManagedBy": "Terraform"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-64",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\3openai_gpt-oss-20b13_code.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 21,
+        "failed": 1,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 8,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

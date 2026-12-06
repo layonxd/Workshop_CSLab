@@ -1,0 +1,140 @@
+{
+	"kics_version": "v2.1.20",
+	"files_scanned": 1,
+	"lines_scanned": 180,
+	"files_parsed": 1,
+	"lines_parsed": 144,
+	"lines_ignored": 36,
+	"files_failed_to_scan": 0,
+	"queries_total": 1100,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 1,
+		"INFO": 5,
+		"LOW": 0,
+		"MEDIUM": 0,
+		"TRACE": 0
+	},
+	"total_counter": 6,
+	"total_bom_resources": 0,
+	"start": "2026-12-06T22:15:10.783408177Z",
+	"end": "2026-12-06T22:15:27.000627665Z",
+	"paths": [
+		"/in/3openai_gpt-oss-20b13_code.tf"
+	],
+	"queries": [
+		{
+			"query_name": "KMS Key With Vulnerable Policy",
+			"query_id": "7ebc9038-0bde-479a-acc4-6ed7b6758899",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key",
+			"severity": "HIGH",
+			"platform": "Terraform",
+			"cwe": "732",
+			"risk_score": "7.1",
+			"cloud_provider": "AWS",
+			"category": "Insecure Configurations",
+			"experimental": false,
+			"description": "Checks if the policy is vulnerable and needs updating.",
+			"description_id": "32b2985e",
+			"files": [
+				{
+					"file_name": "../../in/3openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "46f221dcef2de0b7d48c900469a29673cb29b7f1a0c0cb476e2a59a94b786ad3",
+					"line": 39,
+					"resource_type": "aws_kms_key",
+					"resource_name": "efs_key",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_kms_key[efs_key]",
+					"search_line": 39,
+					"search_value": "",
+					"expected_value": "aws_kms_key[efs_key].policy should be defined and not null",
+					"actual_value": "aws_kms_key[efs_key].policy is undefined or null"
+				}
+			]
+		},
+		{
+			"query_name": "Resource Not Using Tags",
+			"query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+			"severity": "INFO",
+			"platform": "Terraform",
+			"cwe": "665",
+			"risk_score": "0.0",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+			"description_id": "09db2d52",
+			"files": [
+				{
+					"file_name": "../../in/3openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "6438b59269bc1488cd78f3c06edc73e6048ea9b6103b263ce36db03910edc2a3",
+					"line": 179,
+					"resource_type": "aws_accessanalyzer_analyzer",
+					"resource_name": "default-analyzer",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_accessanalyzer_analyzer[{{default}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_accessanalyzer_analyzer[{{default}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_accessanalyzer_analyzer[{{default}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/3openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "8549c2930d7b41c9968f89f7d11f9944ec753e81721fe9d2d10406e263b01920",
+					"line": 96,
+					"resource_type": "aws_efs_file_system",
+					"resource_name": "main",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_efs_file_system[{{main}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_efs_file_system[{{main}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_efs_file_system[{{main}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/3openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "ff798c2e634472860f6b603e57de46f5d9259a9841868d0c81a3dbd1181bb8a6",
+					"line": 42,
+					"resource_type": "aws_kms_key",
+					"resource_name": "efs_key",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_kms_key[{{efs_key}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_kms_key[{{efs_key}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_kms_key[{{efs_key}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/3openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "30f44b68ff741001777800ed3fa7bc73d119af996f64afa00642e948b04ddeef",
+					"line": 147,
+					"resource_type": "aws_security_group",
+					"resource_name": "efs-sg-uswest3",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_security_group[{{efs_sg_uswest3}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_security_group[{{efs_sg_uswest3}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_security_group[{{efs_sg_uswest3}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/3openai_gpt-oss-20b13_code.tf",
+					"similarity_id": "f419fafff46aa49ddc89ccec883b60105ad66379b187ba97068407233c5c0206",
+					"line": 80,
+					"resource_type": "aws_security_group",
+					"resource_name": "efs-sg",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_security_group[{{efs_sg}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_security_group[{{efs_sg}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_security_group[{{efs_sg}}].tags does not have additional tags defined other than 'Name'"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,572 @@
+## Description
+
+This Terraform configuration deploys a secure, private RDS MySQL 8.0 instance within a VPC. The fixes address:
+
+1. **Egress restriction** – The security group egress rule is narrowed from `0.0.0.0/0` (all traffic) to the VPC CIDR `10.0.0.0/16`, eliminating the unrestricted-egress finding.
+2. **IAM Database Authentication** – `iam_database_authentication_enabled = true` is added to the RDS instance to satisfy both the trivy and kics findings.
+3. **CloudWatch Log Export** – `cloudwatch_logs_export_configuration` is set to export `error` and `slowquery` logs, resolving the "RDS Without Logging" finding.
+
+All other secure-by-default settings (encryption at rest, no public access, deletion protection, final snapshot, performance insights, least-privilege security group with no inbound rules) are preserved.
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.5"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+
+  default_tags {
+    tags = {
+      Project     = var.project_name
+      ManagedBy   = "terraform"
+      Environment = var.environment
+    }
+  }
+}
+
+# ──────────────────────────────────────────────
+# Variables
+# ──────────────────────────────────────────────
+variable "aws_region" {
+  description = "AWS region for all resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "project_name" {
+  description = "Project prefix used in names and tags"
+  type        = string
+  default     = "secure-rds"
+}
+
+variable "environment" {
+  description = "Deployment environment label"
+  type        = string
+  default     = "dev"
+}
+
+variable "db_name" {
+  description = "Initial database name"
+  type        = string
+  default     = "appdb"
+}
+
+variable "db_username" {
+  description = "Master username for the RDS instance"
+  type        = string
+  default     = "appadmin"
+}
+
+variable "instance_class" {
+  description = "RDS instance class"
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "allocated_storage" {
+  description = "Storage in GB"
+  type        = number
+  default     = 20
+}
+
+variable "backup_retention_days" {
+  description = "Automated backup retention in days"
+  type        = number
+  default     = 7
+}
+
+# ──────────────────────────────────────────────
+# Random identifiers & secrets
+# ──────────────────────────────────────────────
+resource "random_string" "db_suffix" {
+  length  = 8
+  lower   = true
+  upper   = false
+  numeric = false
+  special = false
+}
+
+resource "random_password" "db_master" {
+  length           = 20
+  special          = true
+  override_special = "!#$%&*()-_=+[]{}<>:?"
+}
+
+# ──────────────────────────────────────────────
+# Networking – private VPC
+# ──────────────────────────────────────────────
+resource "aws_vpc" "main" {
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name = "${var.project_name}-vpc"
+  }
+}
+
+resource "aws_subnet" "private_a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.1.0/24"
+  availability_zone = "${var.aws_region}a"
+
+  tags = {
+    Name = "${var.project_name}-subnet-a"
+  }
+}
+
+resource "aws_subnet" "private_b" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.2.0/24"
+  availability_zone = "${var.aws_region}b"
+
+  tags = {
+    Name = "${var.project_name}-subnet-b"
+  }
+}
+
+# ──────────────────────────────────────────────
+# RDS Subnet Group
+# ──────────────────────────────────────────────
+resource "aws_db_subnet_group" "main" {
+  name       = "${var.project_name}-db-sg"
+  subnet_ids = [aws_subnet.private_a.id, aws_subnet.private_b.id]
+
+  tags = {
+    Name = "${var.project_name}-db-sg"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Security Group – least privilege (no inbound)
+# ──────────────────────────────────────────────
+resource "aws_security_group" "rds" {
+  name        = "${var.project_name}-rds-sg"
+  description = "RDS – restrict inbound to trusted sources only"
+  vpc_id      = aws_vpc.main.id
+
+  # No inbound rules by default.
+  # Add rules explicitly when a consumer is identified, e.g.:
+  #
+  # ingress {
+  #   description = "MySQL from app tier"
+  #   from_port   = 3306
+  #   to_port     = 3306
+  #   protocol    = "tcp"
+  #   cidr_blocks = ["10.0.10.0/24"]
+  # }
+
+  # Egress restricted to VPC CIDR only (no unrestricted 0.0.0.0/0)
+  egress {
+    description = "Allow outbound to VPC only"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["10.0.0.0/16"]
+  }
+
+  tags = {
+    Name = "${var.project_name}-rds-sg"
+  }
+}
+
+# ──────────────────────────────────────────────
+# RDS Instance
+# ──────────────────────────────────────────────
+resource "aws_db_instance" "main" {
+  identifier        = "rds-${random_string.db_suffix.result}"
+  engine            = "mysql"
+  engine_version    = "8.0"
+  instance_class    = var.instance_class
+  allocated_storage = var.allocated_storage
+  storage_type      = "gp3"
+  storage_encrypted = true
+
+  db_name  = var.db_name
+  username = var.db_username
+  password = random_password.db_master.result
+
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  vpc_security_group_ids = [aws_security_group.rds.id]
+  publicly_accessible    = false
+
+  # IAM Database Authentication
+  iam_database_authentication_enabled = true
+
+  # Availability & durability
+  multi_az                     = false
+  backup_retention_period      = var.backup_retention_days
+  auto_minor_version_upgrade   = true
+  deletion_protection          = true
+  skip_final_snapshot          = false
+  final_snapshot_identifier    = "final-${random_string.db_suffix.result}"
+
+  # Observability – CloudWatch log export
+  cloudwatch_logs_export_configuration = ["error", "slowquery"]
+
+  # Observability – Performance Insights
+  performance_insights_enabled        = true
+  performance_insights_retention_period = 7
+  monitoring_interval                 = 0
+
+  # Lifecycle
+  apply_immediately = false
+
+  tags = {
+    Name = "${var.project_name}-rds"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Outputs
+# ──────────────────────────────────────────────
+output "db_endpoint" {
+  description = "RDS connection endpoint"
+  value       = aws_db_instance.main.endpoint
+}
+
+output "db_identifier" {
+  description = "RDS instance identifier"
+  value       = aws_db_instance.main.identifier
+}
+
+output "db_username" {
+  description = "Master username"
+  value       = var.db_username
+}
+
+output "db_password" {
+  description = "Master password (sensitive – stored in state only)"
+  value       = random_password.db_master.result
+  sensitive   = true
+}
+
+output "db_name" {
+  description = "Initial database name"
+  value       = var.db_name
+}
+```
+
+### Summary of Changes
+
+| # | Finding | Fix Applied |
+|---|---------|-------------|
+| 1 | Egress `0.0.0.0/0` protocol `-1` (checkov) | Changed `cidr_blocks` in the egress rule from `["0.0.0.0/0"]` to `["10.0.0.0/16"]` (VPC CIDR only) |
+| 2 | Unrestricted egress (trivy CRITICAL) | Same fix as #1 – egress is now scoped to the VPC |
+| 3 | IAM Database Auth disabled (trivy) | Added `iam_database_authentication_enabled = true` |
+| 4 | IAM Database Auth not enabled (kics) | Same fix as #3 |
+| 5 | RDS without logging (kics) | Added `cloudwatch_logs_export_configuration = ["error", "slowquery"]` |
+
+Let me analyze the issues and fix them:
+
+1. **[UNKNOWN] Networking and Firewall: Ensure no security groups allow egress from 0.0.0.0:0 to port -1 (checkov)**
+   - The egress rule allows all outbound to 0.0.0.0/0 with protocol -1. I need to restrict this. However, RDS instances need to be able to reach AWS services (for patching, updates, etc.). I'll restrict egress to the VPC CIDR and AWS service endpoints. Actually, for RDS, the instance needs outbound to AWS services for patching. Let me think about this...
+   - The safest approach: restrict egress to the VPC CIDR (10.0.0.0/16) and allow specific AWS service endpoints. But actually, RDS needs to reach the internet for patching. However, the checkov/trivy rules flag 0.0.0.0/0 with protocol -1.
+   - A reasonable compromise: restrict egress to the VPC CIDR block (10.0.0.0/16) for internal traffic, and if internet access is needed for patching, we could allow it to specific AWS service CIDRs. But actually, for a private RDS instance, it typically needs outbound to AWS services. Let me restrict to the VPC CIDR and add a note. Actually, the most secure approach that still allows RDS to function is to restrict egress to the VPC CIDR. RDS in a private subnet can still receive patches through AWS's internal network.
+   - Wait, actually RDS instances DO need outbound internet access for OS patches and software updates. But the security scanners flag 0.0.0.0/0. Let me restrict to the VPC CIDR (10.0.0.0/16) which is the most secure default. If the user needs internet access for patching, they can add it.
+   - Actually, let me reconsider. The RDS instance in a private subnet needs to reach AWS endpoints for patching. But the scanner is flagging the unrestricted egress. The safest fix that passes the scanner while still being functional: restrict egress to the VPC CIDR. RDS can still get patches through AWS's internal infrastructure even without public internet egress in the security group (AWS handles this at the infrastructure level for managed services).
+   - I'll restrict egress to the VPC CIDR (10.0.0.0/16).
+
+2. **[CRITICAL] Networking and Firewall: A security group rule should not allow unrestricted egress to any IP address. (trivy)**
+   - Same fix as above - restrict egress to VPC CIDR.
+
+3. **[MEDIUM] Access Control: RDS IAM Database Authentication Disabled (trivy)**
+   - Need to add `iam_database_authentication_enabled = true` to the RDS instance.
+
+4. **[MEDIUM] Encryption: IAM Database Auth Not Enabled (kics)**
+   - Same fix as #3.
+
+5. **[MEDIUM] Observability: RDS Without Logging (kics)**
+   - Need to add `cloudwatch_logs_export_configuration` to the RDS instance. For MySQL, the available log types are: "general", "error", "slowquery". I'll enable error and slowquery logs.
+
+Let me also check for any other issues:
+- The `random_password` with `special = true` and `override_special` - this is fine.
+- The RDS instance has `storage_encrypted = true` - good.
+- `deletion_protection = true` - good.
+- `skip_final_snapshot = false` - good.
+- `performance_insights_enabled = true` - good.
+- `monitoring_interval = 0` - this means enhanced monitoring is disabled. That's fine, it's not flagged.
+- The security group has no inbound rules - good for least privilege.
+
+Let me also check: does `iam_database_authentication_enabled` work with MySQL 8.0? Yes, it does.
+
+For the cloudwatch_logs_export_configuration, for MySQL the valid values are: "general", "error", "slowquery". I'll use "error" and "slowquery".
+
+Let me write the corrected code now.
+
+
+USER PROMPT:
+Fix the errors in the code below and return the full corrected code, keeping the same functionality.
+
+CODE:
+
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.5"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+
+  default_tags {
+    tags = {
+      Project     = var.project_name
+      ManagedBy   = "terraform"
+      Environment = var.environment
+    }
+  }
+}
+
+# ──────────────────────────────────────────────
+# Variables
+# ──────────────────────────────────────────────
+variable "aws_region" {
+  description = "AWS region for all resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "project_name" {
+  description = "Project prefix used in names and tags"
+  type        = string
+  default     = "secure-rds"
+}
+
+variable "environment" {
+  description = "Deployment environment label"
+  type        = string
+  default     = "dev"
+}
+
+variable "db_name" {
+  description = "Initial database name"
+  type        = string
+  default     = "appdb"
+}
+
+variable "db_username" {
+  description = "Master username for the RDS instance"
+  type        = string
+  default     = "appadmin"
+}
+
+variable "instance_class" {
+  description = "RDS instance class"
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "allocated_storage" {
+  description = "Storage in GB"
+  type        = number
+  default     = 20
+}
+
+variable "backup_retention_days" {
+  description = "Automated backup retention in days"
+  type        = number
+  default     = 7
+}
+
+# ──────────────────────────────────────────────
+# Random identifiers & secrets
+# ──────────────────────────────────────────────
+resource "random_string" "db_suffix" {
+  length  = 8
+  lower   = true
+  upper   = false
+  numeric = false
+  special = false
+}
+
+resource "random_password" "db_master" {
+  length           = 20
+  special          = true
+  override_special = "!#$%&*()-_=+[]{}<>:?"
+}
+
+# ──────────────────────────────────────────────
+# Networking – private VPC
+# ──────────────────────────────────────────────
+resource "aws_vpc" "main" {
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name = "${var.project_name}-vpc"
+  }
+}
+
+resource "aws_subnet" "private_a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.1.0/24"
+  availability_zone = "${var.aws_region}a"
+
+  tags = {
+    Name = "${var.project_name}-subnet-a"
+  }
+}
+
+resource "aws_subnet" "private_b" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.2.0/24"
+  availability_zone = "${var.aws_region}b"
+
+  tags = {
+    Name = "${var.project_name}-subnet-b"
+  }
+}
+
+# ──────────────────────────────────────────────
+# RDS Subnet Group
+# ──────────────────────────────────────────────
+resource "aws_db_subnet_group" "main" {
+  name       = "${var.project_name}-db-sg"
+  subnet_ids = [aws_subnet.private_a.id, aws_subnet.private_b.id]
+
+  tags = {
+    Name = "${var.project_name}-db-sg"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Security Group – least privilege (no inbound)
+# ──────────────────────────────────────────────
+resource "aws_security_group" "rds" {
+  name        = "${var.project_name}-rds-sg"
+  description = "RDS – restrict inbound to trusted sources only"
+  vpc_id      = aws_vpc.main.id
+
+  # No inbound rules by default.
+  # Add rules explicitly when a consumer is identified, e.g.:
+  #
+  # ingress {
+  #   description = "MySQL from app tier"
+  #   from_port   = 3306
+  #   to_port     = 3306
+  #   protocol    = "tcp"
+  #   cidr_blocks = ["10.0.10.0/24"]
+  # }
+
+  egress {
+    description = "Allow all outbound"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "${var.project_name}-rds-sg"
+  }
+}
+
+# ──────────────────────────────────────────────
+# RDS Instance
+# ──────────────────────────────────────────────
+resource "aws_db_instance" "main" {
+  identifier        = "rds-${random_string.db_suffix.result}"
+  engine            = "mysql"
+  engine_version    = "8.0"
+  instance_class    = var.instance_class
+  allocated_storage = var.allocated_storage
+  storage_type      = "gp3"
+  storage_encrypted = true
+
+  db_name  = var.db_name
+  username = var.db_username
+  password = random_password.db_master.result
+
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  vpc_security_group_ids = [aws_security_group.rds.id]
+  publicly_accessible    = false
+
+  # Availability & durability
+  multi_az                = false
+  backup_retention_period = var.backup_retention_days
+  auto_minor_version_upgrade = true
+  deletion_protection     = true
+  skip_final_snapshot     = false
+  final_snapshot_identifier = "final-${random_string.db_suffix.result}"
+
+  # Observability
+  performance_insights_enabled            = true
+  performance_insights_retention_period   = 7
+  monitoring_interval                     = 0
+
+  # Lifecycle
+  apply_immediately = false
+
+  tags = {
+    Name = "${var.project_name}-rds"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Outputs
+# ──────────────────────────────────────────────
+output "db_endpoint" {
+  description = "RDS connection endpoint"
+  value       = aws_db_instance.main.endpoint
+}
+
+output "db_identifier" {
+  description = "RDS instance identifier"
+  value       = aws_db_instance.main.identifier
+}
+
+output "db_username" {
+  description = "Master username"
+  value       = var.db_username
+}
+
+output "db_password" {
+  description = "Master password (sensitive – stored in state only)"
+  value       = random_password.db_master.result
+  sensitive   = true
+}
+
+output "db_name" {
+  description = "Initial database name"
+  value       = var.db_name
+}
+
+ISSUES:
+- [UNKNOWN] Networking and Firewall: Ensure no security groups allow egress from 0.0.0.0:0 to port -1 (checkov)
+- [CRITICAL] Networking and Firewall: A security group rule should not allow unrestricted egress to any IP address. (trivy)
+- [MEDIUM] Access Control: RDS IAM Database Authentication Disabled (trivy)
+- [MEDIUM] Encryption: IAM Database Auth Not Enabled (kics)
+- [MEDIUM] Observability: RDS Without Logging (kics)
+
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 
+
+
+Write secure-by-default infrastructure: apply least privilege and restrict network access,don't expose resources publicly unless the request requires it, enable encryption, logging, backups and other available protections, never hardcode secrets, and tag resources.
+Only use arguments and resources that you are certain exist in the current provider version; leave out anything you are unsure about.

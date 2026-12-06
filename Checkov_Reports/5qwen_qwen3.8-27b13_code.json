@@ -1,0 +1,3201 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        11,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        12,
+                        "  region = var.aws_region\n"
+                    ],
+                    [
+                        13,
+                        "\n"
+                    ],
+                    [
+                        14,
+                        "  default_tags {\n"
+                    ],
+                    [
+                        15,
+                        "    tags = {\n"
+                    ],
+                    [
+                        16,
+                        "      Project     = \"sqs-dlq\"\n"
+                    ],
+                    [
+                        17,
+                        "      ManagedBy   = \"terraform\"\n"
+                    ],
+                    [
+                        18,
+                        "      Environment = var.environment\n"
+                    ],
+                    [
+                        19,
+                        "    }\n"
+                    ],
+                    [
+                        20,
+                        "  }\n"
+                    ],
+                    [
+                        21,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    11,
+                    21
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_93",
+                "bc_check_id": "BC_AWS_S3_24",
+                "check_name": "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket = \"${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}\"\n"
+                    ],
+                    [
+                        75,
+                        "\n"
+                    ],
+                    [
+                        76,
+                        "  tags = {\n"
+                    ],
+                    [
+                        77,
+                        "    Name = \"${var.queue_name_prefix}-audit-logs\"\n"
+                    ],
+                    [
+                        78,
+                        "    Role = \"audit-logging\"\n"
+                    ],
+                    [
+                        79,
+                        "  }\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    73,
+                    80
+                ],
+                "resource": "aws_s3_bucket.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3ProtectAgainstPolicyLockout",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-audit-logs",
+                    "Role": "audit-logging"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-24",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_53",
+                "bc_check_id": "BC_AWS_S3_19",
+                "check_name": "Ensure S3 bucket has block public ACLS enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        101,
+                        "resource \"aws_s3_bucket_public_access_block\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        102,
+                        "  bucket = aws_s3_bucket.audit_logs.id\n"
+                    ],
+                    [
+                        103,
+                        "\n"
+                    ],
+                    [
+                        104,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        105,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        106,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        107,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        108,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    101,
+                    108
+                ],
+                "resource": "aws_s3_bucket_public_access_block.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_54",
+                "bc_check_id": "BC_AWS_S3_20",
+                "check_name": "Ensure S3 bucket has block public policy enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        101,
+                        "resource \"aws_s3_bucket_public_access_block\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        102,
+                        "  bucket = aws_s3_bucket.audit_logs.id\n"
+                    ],
+                    [
+                        103,
+                        "\n"
+                    ],
+                    [
+                        104,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        105,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        106,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        107,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        108,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    101,
+                    108
+                ],
+                "resource": "aws_s3_bucket_public_access_block.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_55",
+                "bc_check_id": "BC_AWS_S3_21",
+                "check_name": "Ensure S3 bucket has ignore public ACLs enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "ignore_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        101,
+                        "resource \"aws_s3_bucket_public_access_block\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        102,
+                        "  bucket = aws_s3_bucket.audit_logs.id\n"
+                    ],
+                    [
+                        103,
+                        "\n"
+                    ],
+                    [
+                        104,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        105,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        106,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        107,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        108,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    101,
+                    108
+                ],
+                "resource": "aws_s3_bucket_public_access_block.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3IgnorePublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_56",
+                "bc_check_id": "BC_AWS_S3_22",
+                "check_name": "Ensure S3 bucket has 'restrict_public_buckets' enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "restrict_public_buckets"
+                    ]
+                },
+                "code_block": [
+                    [
+                        101,
+                        "resource \"aws_s3_bucket_public_access_block\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        102,
+                        "  bucket = aws_s3_bucket.audit_logs.id\n"
+                    ],
+                    [
+                        103,
+                        "\n"
+                    ],
+                    [
+                        104,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        105,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        106,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        107,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        108,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    101,
+                    108
+                ],
+                "resource": "aws_s3_bucket_public_access_block.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3RestrictPublicBuckets",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        147,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        148,
+                        "  name                      = \"${var.queue_name_prefix}-dlq\"\n"
+                    ],
+                    [
+                        149,
+                        "  message_retention_seconds = 1209600 # 14 days \u00e2\u20ac\u201c keep failed messages for inspection\n"
+                    ],
+                    [
+                        150,
+                        "  receive_wait_time_seconds = 0\n"
+                    ],
+                    [
+                        151,
+                        "  sqs_managed_sse_enabled   = true\n"
+                    ],
+                    [
+                        152,
+                        "\n"
+                    ],
+                    [
+                        153,
+                        "  tags = {\n"
+                    ],
+                    [
+                        154,
+                        "    Name = \"${var.queue_name_prefix}-dlq\"\n"
+                    ],
+                    [
+                        155,
+                        "    Role = \"dead-letter-queue\"\n"
+                    ],
+                    [
+                        156,
+                        "  }\n"
+                    ],
+                    [
+                        157,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    147,
+                    157
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-dlq",
+                    "Role": "dead-letter-queue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        147,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        148,
+                        "  name                      = \"${var.queue_name_prefix}-dlq\"\n"
+                    ],
+                    [
+                        149,
+                        "  message_retention_seconds = 1209600 # 14 days \u00e2\u20ac\u201c keep failed messages for inspection\n"
+                    ],
+                    [
+                        150,
+                        "  receive_wait_time_seconds = 0\n"
+                    ],
+                    [
+                        151,
+                        "  sqs_managed_sse_enabled   = true\n"
+                    ],
+                    [
+                        152,
+                        "\n"
+                    ],
+                    [
+                        153,
+                        "  tags = {\n"
+                    ],
+                    [
+                        154,
+                        "    Name = \"${var.queue_name_prefix}-dlq\"\n"
+                    ],
+                    [
+                        155,
+                        "    Role = \"dead-letter-queue\"\n"
+                    ],
+                    [
+                        156,
+                        "  }\n"
+                    ],
+                    [
+                        157,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    147,
+                    157
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-dlq",
+                    "Role": "dead-letter-queue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        163,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        164,
+                        "  name                       = \"${var.queue_name_prefix}-main\"\n"
+                    ],
+                    [
+                        165,
+                        "  message_retention_seconds  = 345600 # 4 days\n"
+                    ],
+                    [
+                        166,
+                        "  receive_wait_time_seconds  = 10     # long polling to reduce empty responses\n"
+                    ],
+                    [
+                        167,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        168,
+                        "  sqs_managed_sse_enabled    = true\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        171,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        172,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        173,
+                        "  })\n"
+                    ],
+                    [
+                        174,
+                        "\n"
+                    ],
+                    [
+                        175,
+                        "  tags = {\n"
+                    ],
+                    [
+                        176,
+                        "    Name = \"${var.queue_name_prefix}-main\"\n"
+                    ],
+                    [
+                        177,
+                        "    Role = \"primary-queue\"\n"
+                    ],
+                    [
+                        178,
+                        "  }\n"
+                    ],
+                    [
+                        179,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    163,
+                    179
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-main",
+                    "Role": "primary-queue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        163,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        164,
+                        "  name                       = \"${var.queue_name_prefix}-main\"\n"
+                    ],
+                    [
+                        165,
+                        "  message_retention_seconds  = 345600 # 4 days\n"
+                    ],
+                    [
+                        166,
+                        "  receive_wait_time_seconds  = 10     # long polling to reduce empty responses\n"
+                    ],
+                    [
+                        167,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        168,
+                        "  sqs_managed_sse_enabled    = true\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        171,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        172,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        173,
+                        "  })\n"
+                    ],
+                    [
+                        174,
+                        "\n"
+                    ],
+                    [
+                        175,
+                        "  tags = {\n"
+                    ],
+                    [
+                        176,
+                        "    Name = \"${var.queue_name_prefix}-main\"\n"
+                    ],
+                    [
+                        177,
+                        "    Role = \"primary-queue\"\n"
+                    ],
+                    [
+                        178,
+                        "  }\n"
+                    ],
+                    [
+                        179,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    163,
+                    179
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-main",
+                    "Role": "primary-queue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_387",
+                "bc_check_id": "BC_AWS_GENERAL_270",
+                "check_name": "Ensure SQS policy does not allow public access through wildcards",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        185,
+                        "resource \"aws_sqs_queue_policy\" \"main\" {\n"
+                    ],
+                    [
+                        186,
+                        "  queue_url = aws_sqs_queue.main.id\n"
+                    ],
+                    [
+                        187,
+                        "\n"
+                    ],
+                    [
+                        188,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        189,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        190,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        191,
+                        "      {\n"
+                    ],
+                    [
+                        192,
+                        "        Sid       = \"AllowSameAccountAccess\"\n"
+                    ],
+                    [
+                        193,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        194,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        195,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        196,
+                        "        }\n"
+                    ],
+                    [
+                        197,
+                        "        Action   = \"sqs:*\"\n"
+                    ],
+                    [
+                        198,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    185,
+                    202
+                ],
+                "resource": "aws_sqs_queue_policy.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSOverlyPermissive",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-387",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_72",
+                "bc_check_id": "BC_AWS_IAM_46",
+                "check_name": "Ensure SQS policy does not allow ALL (*) actions.",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        185,
+                        "resource \"aws_sqs_queue_policy\" \"main\" {\n"
+                    ],
+                    [
+                        186,
+                        "  queue_url = aws_sqs_queue.main.id\n"
+                    ],
+                    [
+                        187,
+                        "\n"
+                    ],
+                    [
+                        188,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        189,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        190,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        191,
+                        "      {\n"
+                    ],
+                    [
+                        192,
+                        "        Sid       = \"AllowSameAccountAccess\"\n"
+                    ],
+                    [
+                        193,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        194,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        195,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        196,
+                        "        }\n"
+                    ],
+                    [
+                        197,
+                        "        Action   = \"sqs:*\"\n"
+                    ],
+                    [
+                        198,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    185,
+                    202
+                ],
+                "resource": "aws_sqs_queue_policy.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-46",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        185,
+                        "resource \"aws_sqs_queue_policy\" \"main\" {\n"
+                    ],
+                    [
+                        186,
+                        "  queue_url = aws_sqs_queue.main.id\n"
+                    ],
+                    [
+                        187,
+                        "\n"
+                    ],
+                    [
+                        188,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        189,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        190,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        191,
+                        "      {\n"
+                    ],
+                    [
+                        192,
+                        "        Sid       = \"AllowSameAccountAccess\"\n"
+                    ],
+                    [
+                        193,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        194,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        195,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        196,
+                        "        }\n"
+                    ],
+                    [
+                        197,
+                        "        Action   = \"sqs:*\"\n"
+                    ],
+                    [
+                        198,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        199,
+                        "      }\n"
+                    ],
+                    [
+                        200,
+                        "    ]\n"
+                    ],
+                    [
+                        201,
+                        "  })\n"
+                    ],
+                    [
+                        202,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    185,
+                    202
+                ],
+                "resource": "aws_sqs_queue_policy.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_387",
+                "bc_check_id": "BC_AWS_GENERAL_270",
+                "check_name": "Ensure SQS policy does not allow public access through wildcards",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        204,
+                        "resource \"aws_sqs_queue_policy\" \"dlq\" {\n"
+                    ],
+                    [
+                        205,
+                        "  queue_url = aws_sqs_queue.dlq.id\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        208,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        209,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        210,
+                        "      {\n"
+                    ],
+                    [
+                        211,
+                        "        Sid       = \"AllowSameAccountAccess\"\n"
+                    ],
+                    [
+                        212,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        213,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        214,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        215,
+                        "        }\n"
+                    ],
+                    [
+                        216,
+                        "        Action   = \"sqs:*\"\n"
+                    ],
+                    [
+                        217,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        218,
+                        "      },\n"
+                    ],
+                    [
+                        219,
+                        "      {\n"
+                    ],
+                    [
+                        220,
+                        "        Sid       = \"AllowRedriveFromMain\"\n"
+                    ],
+                    [
+                        221,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        222,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        223,
+                        "          Service = \"sqs.amazonaws.com\"\n"
+                    ],
+                    [
+                        224,
+                        "        }\n"
+                    ],
+                    [
+                        225,
+                        "        Action   = \"sqs:SendMessage\"\n"
+                    ],
+                    [
+                        226,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        227,
+                        "        Condition = {\n"
+                    ],
+                    [
+                        228,
+                        "          ArnEquals = {\n"
+                    ],
+                    [
+                        229,
+                        "            \"aws:SourceArn\" = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        230,
+                        "          }\n"
+                    ],
+                    [
+                        231,
+                        "        }\n"
+                    ],
+                    [
+                        232,
+                        "      }\n"
+                    ],
+                    [
+                        233,
+                        "    ]\n"
+                    ],
+                    [
+                        234,
+                        "  })\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    204,
+                    235
+                ],
+                "resource": "aws_sqs_queue_policy.dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSOverlyPermissive",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-387",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_72",
+                "bc_check_id": "BC_AWS_IAM_46",
+                "check_name": "Ensure SQS policy does not allow ALL (*) actions.",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        204,
+                        "resource \"aws_sqs_queue_policy\" \"dlq\" {\n"
+                    ],
+                    [
+                        205,
+                        "  queue_url = aws_sqs_queue.dlq.id\n"
+                    ],
+                    [
+                        206,
+                        "\n"
+                    ],
+                    [
+                        207,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        208,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        209,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        210,
+                        "      {\n"
+                    ],
+                    [
+                        211,
+                        "        Sid       = \"AllowSameAccountAccess\"\n"
+                    ],
+                    [
+                        212,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        213,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        214,
+                        "          AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n"
+                    ],
+                    [
+                        215,
+                        "        }\n"
+                    ],
+                    [
+                        216,
+                        "        Action   = \"sqs:*\"\n"
+                    ],
+                    [
+                        217,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        218,
+                        "      },\n"
+                    ],
+                    [
+                        219,
+                        "      {\n"
+                    ],
+                    [
+                        220,
+                        "        Sid       = \"AllowRedriveFromMain\"\n"
+                    ],
+                    [
+                        221,
+                        "        Effect    = \"Allow\"\n"
+                    ],
+                    [
+                        222,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        223,
+                        "          Service = \"sqs.amazonaws.com\"\n"
+                    ],
+                    [
+                        224,
+                        "        }\n"
+                    ],
+                    [
+                        225,
+                        "        Action   = \"sqs:SendMessage\"\n"
+                    ],
+                    [
+                        226,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        227,
+                        "        Condition = {\n"
+                    ],
+                    [
+                        228,
+                        "          ArnEquals = {\n"
+                    ],
+                    [
+                        229,
+                        "            \"aws:SourceArn\" = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        230,
+                        "          }\n"
+                    ],
+                    [
+                        231,
+                        "        }\n"
+                    ],
+                    [
+                        232,
+                        "      }\n"
+                    ],
+                    [
+                        233,
+                        "    ]\n"
+                    ],
+                    [
+                        234,
+                        "  })\n"
+                    ],
+                    [
+                        235,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    204,
+                    235
+                ],
+                "resource": "aws_sqs_queue_policy.dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-46",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": "BC_AWS_LOGGING_36",
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "audit_logs": {
+                                "__end_line__": 80,
+                                "__start_line__": 73,
+                                "bucket": [
+                                    "app-audit-logs-${data.aws_caller_identity.current.account_id}-us-east-1"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-audit-logs",
+                                        "Role": "audit-logging"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.audit_logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket = \"${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}\"\n"
+                    ],
+                    [
+                        75,
+                        "\n"
+                    ],
+                    [
+                        76,
+                        "  tags = {\n"
+                    ],
+                    [
+                        77,
+                        "    Name = \"${var.queue_name_prefix}-audit-logs\"\n"
+                    ],
+                    [
+                        78,
+                        "    Role = \"audit-logging\"\n"
+                    ],
+                    [
+                        79,
+                        "  }\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    73,
+                    80
+                ],
+                "resource": "aws_s3_bucket.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-audit-logs",
+                    "Role": "audit-logging"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            133,
+                            "resource \"aws_s3_bucket_notification\" \"audit_logs\" {\n"
+                        ],
+                        [
+                            134,
+                            "  bucket = aws_s3_bucket.audit_logs.id\n"
+                        ],
+                        [
+                            135,
+                            "\n"
+                        ],
+                        [
+                            136,
+                            "  queue {\n"
+                        ],
+                        [
+                            137,
+                            "    queue_arn     = aws_sqs_queue.dlq.arn\n"
+                        ],
+                        [
+                            138,
+                            "    events        = [\"s3:ObjectCreated:*\"]\n"
+                        ],
+                        [
+                            139,
+                            "    filter_prefix = \"notifications/\"\n"
+                        ],
+                        [
+                            140,
+                            "  }\n"
+                        ],
+                        [
+                            141,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        133,
+                        141
+                    ],
+                    "resource": "aws_s3_bucket_notification.audit_logs",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "dlq": {
+                                "__end_line__": 157,
+                                "__start_line__": 147,
+                                "message_retention_seconds": [
+                                    1209600
+                                ],
+                                "name": [
+                                    "app-dlq"
+                                ],
+                                "receive_wait_time_seconds": [
+                                    0
+                                ],
+                                "sqs_managed_sse_enabled": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-dlq",
+                                        "Role": "dead-letter-queue"
+                                    }
+                                ],
+                                "__address__": "aws_sqs_queue.dlq",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        147,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        148,
+                        "  name                      = \"${var.queue_name_prefix}-dlq\"\n"
+                    ],
+                    [
+                        149,
+                        "  message_retention_seconds = 1209600 # 14 days \u00e2\u20ac\u201c keep failed messages for inspection\n"
+                    ],
+                    [
+                        150,
+                        "  receive_wait_time_seconds = 0\n"
+                    ],
+                    [
+                        151,
+                        "  sqs_managed_sse_enabled   = true\n"
+                    ],
+                    [
+                        152,
+                        "\n"
+                    ],
+                    [
+                        153,
+                        "  tags = {\n"
+                    ],
+                    [
+                        154,
+                        "    Name = \"${var.queue_name_prefix}-dlq\"\n"
+                    ],
+                    [
+                        155,
+                        "    Role = \"dead-letter-queue\"\n"
+                    ],
+                    [
+                        156,
+                        "  }\n"
+                    ],
+                    [
+                        157,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    147,
+                    157
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-dlq",
+                    "Role": "dead-letter-queue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "main": {
+                                "__end_line__": 179,
+                                "__start_line__": 163,
+                                "message_retention_seconds": [
+                                    345600
+                                ],
+                                "name": [
+                                    "app-main"
+                                ],
+                                "receive_wait_time_seconds": [
+                                    10
+                                ],
+                                "redrive_policy": [
+                                    {
+                                        "deadLetterTargetArn": "aws_sqs_queue.dlq.arn",
+                                        "maxReceiveCount": 3
+                                    }
+                                ],
+                                "sqs_managed_sse_enabled": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-main",
+                                        "Role": "primary-queue"
+                                    }
+                                ],
+                                "visibility_timeout_seconds": [
+                                    30
+                                ],
+                                "__address__": "aws_sqs_queue.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        163,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        164,
+                        "  name                       = \"${var.queue_name_prefix}-main\"\n"
+                    ],
+                    [
+                        165,
+                        "  message_retention_seconds  = 345600 # 4 days\n"
+                    ],
+                    [
+                        166,
+                        "  receive_wait_time_seconds  = 10     # long polling to reduce empty responses\n"
+                    ],
+                    [
+                        167,
+                        "  visibility_timeout_seconds = 30\n"
+                    ],
+                    [
+                        168,
+                        "  sqs_managed_sse_enabled    = true\n"
+                    ],
+                    [
+                        169,
+                        "\n"
+                    ],
+                    [
+                        170,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        171,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        172,
+                        "    maxReceiveCount     = var.max_receive_count\n"
+                    ],
+                    [
+                        173,
+                        "  })\n"
+                    ],
+                    [
+                        174,
+                        "\n"
+                    ],
+                    [
+                        175,
+                        "  tags = {\n"
+                    ],
+                    [
+                        176,
+                        "    Name = \"${var.queue_name_prefix}-main\"\n"
+                    ],
+                    [
+                        177,
+                        "    Role = \"primary-queue\"\n"
+                    ],
+                    [
+                        178,
+                        "  }\n"
+                    ],
+                    [
+                        179,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    163,
+                    179
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-main",
+                    "Role": "primary-queue"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": "BC_AWS_LOGGING_35",
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "audit_logs": {
+                                "__end_line__": 80,
+                                "__start_line__": 73,
+                                "bucket": [
+                                    "app-audit-logs-${data.aws_caller_identity.current.account_id}-us-east-1"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-audit-logs",
+                                        "Role": "audit-logging"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.audit_logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "lifecycle_rule"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket = \"${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}\"\n"
+                    ],
+                    [
+                        75,
+                        "\n"
+                    ],
+                    [
+                        76,
+                        "  tags = {\n"
+                    ],
+                    [
+                        77,
+                        "    Name = \"${var.queue_name_prefix}-audit-logs\"\n"
+                    ],
+                    [
+                        78,
+                        "    Role = \"audit-logging\"\n"
+                    ],
+                    [
+                        79,
+                        "  }\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    73,
+                    80
+                ],
+                "resource": "aws_s3_bucket.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-audit-logs",
+                    "Role": "audit-logging"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            110,
+                            "resource \"aws_s3_bucket_lifecycle_configuration\" \"audit_logs\" {\n"
+                        ],
+                        [
+                            111,
+                            "  bucket = aws_s3_bucket.audit_logs.id\n"
+                        ],
+                        [
+                            112,
+                            "\n"
+                        ],
+                        [
+                            113,
+                            "  rule {\n"
+                        ],
+                        [
+                            114,
+                            "    id     = \"expire-old-logs\"\n"
+                        ],
+                        [
+                            115,
+                            "    status = \"Enabled\"\n"
+                        ],
+                        [
+                            116,
+                            "\n"
+                        ],
+                        [
+                            117,
+                            "    transition {\n"
+                        ],
+                        [
+                            118,
+                            "      days          = 30\n"
+                        ],
+                        [
+                            119,
+                            "      storage_class = \"STANDARD_IA\"\n"
+                        ],
+                        [
+                            120,
+                            "    }\n"
+                        ],
+                        [
+                            121,
+                            "\n"
+                        ],
+                        [
+                            122,
+                            "    transition {\n"
+                        ],
+                        [
+                            123,
+                            "      days          = 90\n"
+                        ],
+                        [
+                            124,
+                            "      storage_class = \"GLACIER\"\n"
+                        ],
+                        [
+                            125,
+                            "    }\n"
+                        ],
+                        [
+                            126,
+                            "\n"
+                        ],
+                        [
+                            127,
+                            "    expiration {\n"
+                        ],
+                        [
+                            128,
+                            "      days = 365\n"
+                        ],
+                        [
+                            129,
+                            "    }\n"
+                        ],
+                        [
+                            130,
+                            "  }\n"
+                        ],
+                        [
+                            131,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        110,
+                        131
+                    ],
+                    "resource": "aws_s3_bucket_lifecycle_configuration.audit_logs",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_20",
+                "bc_check_id": "BC_AWS_S3_1",
+                "check_name": "S3 Bucket has an ACL defined which allows public READ access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "audit_logs": {
+                                "__end_line__": 80,
+                                "__start_line__": 73,
+                                "bucket": [
+                                    "app-audit-logs-${data.aws_caller_identity.current.account_id}-us-east-1"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-audit-logs",
+                                        "Role": "audit-logging"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.audit_logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy",
+                        "resource_type",
+                        "access_control_policy/grant",
+                        "acl",
+                        "access_control_policy/grant/*/grantee/uri"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket = \"${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}\"\n"
+                    ],
+                    [
+                        75,
+                        "\n"
+                    ],
+                    [
+                        76,
+                        "  tags = {\n"
+                    ],
+                    [
+                        77,
+                        "    Name = \"${var.queue_name_prefix}-audit-logs\"\n"
+                    ],
+                    [
+                        78,
+                        "    Role = \"audit-logging\"\n"
+                    ],
+                    [
+                        79,
+                        "  }\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    73,
+                    80
+                ],
+                "resource": "aws_s3_bucket.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-audit-logs",
+                    "Role": "audit-logging"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": "BC_AWS_NETWORKING_52",
+                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "audit_logs": {
+                                "__end_line__": 80,
+                                "__start_line__": 73,
+                                "bucket": [
+                                    "app-audit-logs-${data.aws_caller_identity.current.account_id}-us-east-1"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-audit-logs",
+                                        "Role": "audit-logging"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.audit_logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "block_public_policy",
+                        "block_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket = \"${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}\"\n"
+                    ],
+                    [
+                        75,
+                        "\n"
+                    ],
+                    [
+                        76,
+                        "  tags = {\n"
+                    ],
+                    [
+                        77,
+                        "    Name = \"${var.queue_name_prefix}-audit-logs\"\n"
+                    ],
+                    [
+                        78,
+                        "    Role = \"audit-logging\"\n"
+                    ],
+                    [
+                        79,
+                        "  }\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    73,
+                    80
+                ],
+                "resource": "aws_s3_bucket.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-audit-logs",
+                    "Role": "audit-logging"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            101,
+                            "resource \"aws_s3_bucket_public_access_block\" \"audit_logs\" {\n"
+                        ],
+                        [
+                            102,
+                            "  bucket = aws_s3_bucket.audit_logs.id\n"
+                        ],
+                        [
+                            103,
+                            "\n"
+                        ],
+                        [
+                            104,
+                            "  block_public_acls       = true\n"
+                        ],
+                        [
+                            105,
+                            "  block_public_policy     = true\n"
+                        ],
+                        [
+                            106,
+                            "  ignore_public_acls      = true\n"
+                        ],
+                        [
+                            107,
+                            "  restrict_public_buckets = true\n"
+                        ],
+                        [
+                            108,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        101,
+                        108
+                    ],
+                    "resource": "aws_s3_bucket_public_access_block.audit_logs",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/s3-bucket-should-have-public-access-blocks-defaults-to-false-if-the-public-access-block-is-not-attached",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_57",
+                "bc_check_id": "BC_AWS_S3_2",
+                "check_name": "S3 Bucket has an ACL defined which allows public WRITE access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "audit_logs": {
+                                "__end_line__": 80,
+                                "__start_line__": 73,
+                                "bucket": [
+                                    "app-audit-logs-${data.aws_caller_identity.current.account_id}-us-east-1"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-audit-logs",
+                                        "Role": "audit-logging"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.audit_logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy",
+                        "resource_type",
+                        "access_control_policy/grant",
+                        "access_control_policy/grant/*/permission",
+                        "acl",
+                        "access_control_policy/grant/*/grantee/uri"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket = \"${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}\"\n"
+                    ],
+                    [
+                        75,
+                        "\n"
+                    ],
+                    [
+                        76,
+                        "  tags = {\n"
+                    ],
+                    [
+                        77,
+                        "    Name = \"${var.queue_name_prefix}-audit-logs\"\n"
+                    ],
+                    [
+                        78,
+                        "    Role = \"audit-logging\"\n"
+                    ],
+                    [
+                        79,
+                        "  }\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    73,
+                    80
+                ],
+                "resource": "aws_s3_bucket.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-audit-logs",
+                    "Role": "audit-logging"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-2-acl-write-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_19",
+                "bc_check_id": "BC_AWS_S3_14",
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "audit_logs": {
+                                "__end_line__": 80,
+                                "__start_line__": 73,
+                                "bucket": [
+                                    "app-audit-logs-${data.aws_caller_identity.current.account_id}-us-east-1"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-audit-logs",
+                                        "Role": "audit-logging"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.audit_logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket = \"${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}\"\n"
+                    ],
+                    [
+                        75,
+                        "\n"
+                    ],
+                    [
+                        76,
+                        "  tags = {\n"
+                    ],
+                    [
+                        77,
+                        "    Name = \"${var.queue_name_prefix}-audit-logs\"\n"
+                    ],
+                    [
+                        78,
+                        "    Role = \"audit-logging\"\n"
+                    ],
+                    [
+                        79,
+                        "  }\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    73,
+                    80
+                ],
+                "resource": "aws_s3_bucket.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-audit-logs",
+                    "Role": "audit-logging"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            82,
+                            "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"audit_logs\" {\n"
+                        ],
+                        [
+                            83,
+                            "  bucket = aws_s3_bucket.audit_logs.id\n"
+                        ],
+                        [
+                            84,
+                            "\n"
+                        ],
+                        [
+                            85,
+                            "  rule {\n"
+                        ],
+                        [
+                            86,
+                            "    apply_server_side_encryption_by_default {\n"
+                        ],
+                        [
+                            87,
+                            "      sse_algorithm = \"aws:kms\"\n"
+                        ],
+                        [
+                            88,
+                            "    }\n"
+                        ],
+                        [
+                            89,
+                            "    bucket_key_enabled = true\n"
+                        ],
+                        [
+                            90,
+                            "  }\n"
+                        ],
+                        [
+                            91,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        82,
+                        91
+                    ],
+                    "resource": "aws_s3_bucket_server_side_encryption_configuration.audit_logs",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_21",
+                "bc_check_id": "BC_AWS_S3_16",
+                "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "audit_logs": {
+                                "__end_line__": 80,
+                                "__start_line__": 73,
+                                "bucket": [
+                                    "app-audit-logs-${data.aws_caller_identity.current.account_id}-us-east-1"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-audit-logs",
+                                        "Role": "audit-logging"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.audit_logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "versioning_configuration/status",
+                        "versioning/enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket = \"${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}\"\n"
+                    ],
+                    [
+                        75,
+                        "\n"
+                    ],
+                    [
+                        76,
+                        "  tags = {\n"
+                    ],
+                    [
+                        77,
+                        "    Name = \"${var.queue_name_prefix}-audit-logs\"\n"
+                    ],
+                    [
+                        78,
+                        "    Role = \"audit-logging\"\n"
+                    ],
+                    [
+                        79,
+                        "  }\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    73,
+                    80
+                ],
+                "resource": "aws_s3_bucket.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-audit-logs",
+                    "Role": "audit-logging"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            93,
+                            "resource \"aws_s3_bucket_versioning\" \"audit_logs\" {\n"
+                        ],
+                        [
+                            94,
+                            "  bucket = aws_s3_bucket.audit_logs.id\n"
+                        ],
+                        [
+                            95,
+                            "\n"
+                        ],
+                        [
+                            96,
+                            "  versioning_configuration {\n"
+                        ],
+                        [
+                            97,
+                            "    status = \"Enabled\"\n"
+                        ],
+                        [
+                            98,
+                            "  }\n"
+                        ],
+                        [
+                            99,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        93,
+                        99
+                    ],
+                    "resource": "aws_s3_bucket_versioning.audit_logs",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": "BC_AWS_GENERAL_56",
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "audit_logs": {
+                                "__end_line__": 80,
+                                "__start_line__": 73,
+                                "bucket": [
+                                    "app-audit-logs-${data.aws_caller_identity.current.account_id}-us-east-1"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-audit-logs",
+                                        "Role": "audit-logging"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.audit_logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket = \"${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}\"\n"
+                    ],
+                    [
+                        75,
+                        "\n"
+                    ],
+                    [
+                        76,
+                        "  tags = {\n"
+                    ],
+                    [
+                        77,
+                        "    Name = \"${var.queue_name_prefix}-audit-logs\"\n"
+                    ],
+                    [
+                        78,
+                        "    Role = \"audit-logging\"\n"
+                    ],
+                    [
+                        79,
+                        "  }\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    73,
+                    80
+                ],
+                "resource": "aws_s3_bucket.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-audit-logs",
+                    "Role": "audit-logging"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            82,
+                            "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"audit_logs\" {\n"
+                        ],
+                        [
+                            83,
+                            "  bucket = aws_s3_bucket.audit_logs.id\n"
+                        ],
+                        [
+                            84,
+                            "\n"
+                        ],
+                        [
+                            85,
+                            "  rule {\n"
+                        ],
+                        [
+                            86,
+                            "    apply_server_side_encryption_by_default {\n"
+                        ],
+                        [
+                            87,
+                            "      sse_algorithm = \"aws:kms\"\n"
+                        ],
+                        [
+                            88,
+                            "    }\n"
+                        ],
+                        [
+                            89,
+                            "    bucket_key_enabled = true\n"
+                        ],
+                        [
+                            90,
+                            "  }\n"
+                        ],
+                        [
+                            91,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                    "file_line_range": [
+                        82,
+                        91
+                    ],
+                    "resource": "aws_s3_bucket_server_side_encryption_configuration.audit_logs",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_300",
+                "bc_check_id": "BC_AWS_GENERAL_214",
+                "check_name": "Ensure S3 lifecycle configuration sets period for aborting failed uploads",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "rule"
+                    ]
+                },
+                "code_block": [
+                    [
+                        110,
+                        "resource \"aws_s3_bucket_lifecycle_configuration\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        111,
+                        "  bucket = aws_s3_bucket.audit_logs.id\n"
+                    ],
+                    [
+                        112,
+                        "\n"
+                    ],
+                    [
+                        113,
+                        "  rule {\n"
+                    ],
+                    [
+                        114,
+                        "    id     = \"expire-old-logs\"\n"
+                    ],
+                    [
+                        115,
+                        "    status = \"Enabled\"\n"
+                    ],
+                    [
+                        116,
+                        "\n"
+                    ],
+                    [
+                        117,
+                        "    transition {\n"
+                    ],
+                    [
+                        118,
+                        "      days          = 30\n"
+                    ],
+                    [
+                        119,
+                        "      storage_class = \"STANDARD_IA\"\n"
+                    ],
+                    [
+                        120,
+                        "    }\n"
+                    ],
+                    [
+                        121,
+                        "\n"
+                    ],
+                    [
+                        122,
+                        "    transition {\n"
+                    ],
+                    [
+                        123,
+                        "      days          = 90\n"
+                    ],
+                    [
+                        124,
+                        "      storage_class = \"GLACIER\"\n"
+                    ],
+                    [
+                        125,
+                        "    }\n"
+                    ],
+                    [
+                        126,
+                        "\n"
+                    ],
+                    [
+                        127,
+                        "    expiration {\n"
+                    ],
+                    [
+                        128,
+                        "      days = 365\n"
+                    ],
+                    [
+                        129,
+                        "    }\n"
+                    ],
+                    [
+                        130,
+                        "  }\n"
+                    ],
+                    [
+                        131,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    110,
+                    131
+                ],
+                "resource": "aws_s3_bucket_lifecycle_configuration.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3AbortIncompleteUploads",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-300",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_18",
+                "bc_check_id": "BC_AWS_S3_13",
+                "check_name": "Ensure the S3 bucket has access logging enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "audit_logs": {
+                                "__end_line__": 80,
+                                "__start_line__": 73,
+                                "bucket": [
+                                    "app-audit-logs-${data.aws_caller_identity.current.account_id}-us-east-1"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-audit-logs",
+                                        "Role": "audit-logging"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.audit_logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "logging"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket = \"${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}\"\n"
+                    ],
+                    [
+                        75,
+                        "\n"
+                    ],
+                    [
+                        76,
+                        "  tags = {\n"
+                    ],
+                    [
+                        77,
+                        "    Name = \"${var.queue_name_prefix}-audit-logs\"\n"
+                    ],
+                    [
+                        78,
+                        "    Role = \"audit-logging\"\n"
+                    ],
+                    [
+                        79,
+                        "  }\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    73,
+                    80
+                ],
+                "resource": "aws_s3_bucket.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-audit-logs",
+                    "Role": "audit-logging"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": "BC_AWS_GENERAL_72",
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "audit_logs": {
+                                "__end_line__": 80,
+                                "__start_line__": 73,
+                                "bucket": [
+                                    "app-audit-logs-${data.aws_caller_identity.current.account_id}-us-east-1"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "app-audit-logs",
+                                        "Role": "audit-logging"
+                                    }
+                                ],
+                                "__address__": "aws_s3_bucket.audit_logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "replication_configuration/rules/*/status",
+                        "rule/*/status"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket\" \"audit_logs\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket = \"${var.queue_name_prefix}-audit-logs-${data.aws_caller_identity.current.account_id}-${var.aws_region}\"\n"
+                    ],
+                    [
+                        75,
+                        "\n"
+                    ],
+                    [
+                        76,
+                        "  tags = {\n"
+                    ],
+                    [
+                        77,
+                        "    Name = \"${var.queue_name_prefix}-audit-logs\"\n"
+                    ],
+                    [
+                        78,
+                        "    Role = \"audit-logging\"\n"
+                    ],
+                    [
+                        79,
+                        "  }\n"
+                    ],
+                    [
+                        80,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5qwen_qwen3.8-27b13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf",
+                "repo_file_path": "/Returns/5qwen_qwen3.8-27b13_code.tf",
+                "file_line_range": [
+                    73,
+                    80
+                ],
+                "resource": "aws_s3_bucket.audit_logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "app-audit-logs",
+                    "Role": "audit-logging"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5qwen_qwen3.8-27b13_code.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 25,
+        "failed": 3,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 11,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

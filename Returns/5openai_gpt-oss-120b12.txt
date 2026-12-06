@@ -1,0 +1,258 @@
+**Description**
+
+This Terraform configuration provisions a secure, encrypted Amazon SQS setup consisting of:
+
+1. **KMS key** – Used for server‑side encryption of both queues.  
+2. **Dead‑letter queue (DLQ)** – Receives messages that fail processing after a configurable number of attempts.  
+3. **Primary queue** – The main queue that references the DLQ via a redrive policy.  
+4. **IAM role & policy** – A least‑privilege role that can be assumed by AWS services (e.g., EC2, ECS) to interact with the two queues (send, receive, delete, and read attributes).  
+5. **Tags** – Applied to all resources for cost‑allocation and management.
+
+All resources are created in a single AWS region (default `us-east-1`) and use sensible defaults, so the module can be applied without additional input. No secrets are hard‑coded.
+
+---  
+
+```hcl
+terraform {
+  required_version = ">= 1.5.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+#########################
+# Provider Configuration #
+#########################
+variable "aws_region" {
+  description = "AWS region where resources will be created."
+  type        = string
+  default     = "us-east-1"
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+#########################
+# Input Variables       #
+#########################
+variable "queue_name" {
+  description = "Name of the primary SQS queue."
+  type        = string
+  default     = "my-primary-queue"
+}
+
+variable "dlq_name" {
+  description = "Name of the dead‑letter SQS queue."
+  type        = string
+  default     = "my-dead-letter-queue"
+}
+
+variable "max_receive_count" {
+  description = "Number of receives a message can have before being sent to the DLQ."
+  type        = number
+  default     = 5
+}
+
+variable "tags" {
+  description = "Common tags to apply to all resources."
+  type        = map(string)
+  default = {
+    Environment = "dev"
+    ManagedBy   = "Terraform"
+  }
+}
+
+#########################
+# KMS Key for Encryption#
+#########################
+resource "aws_kms_key" "sqs" {
+  description         = "KMS key for SQS server‑side encryption"
+  deletion_window_in_days = 30
+  enable_key_rotation = true
+
+  tags = var.tags
+}
+
+resource "aws_kms_alias" "sqs" {
+  name          = "alias/sqs-encryption-key"
+  target_key_id = aws_kms_key.sqs.id
+}
+
+#########################
+# Dead‑Letter Queue      #
+#########################
+resource "aws_sqs_queue" "dead_letter_queue" {
+  name                      = var.dlq_name
+  kms_master_key_id         = aws_kms_key.sqs.arn
+  message_retention_seconds = 1209600   # 14 days (max)
+
+  tags = merge(var.tags, {
+    Name = var.dlq_name
+  })
+}
+
+#########################
+# Primary Queue          #
+#########################
+resource "aws_sqs_queue" "primary_queue" {
+  name                      = var.queue_name
+  kms_master_key_id         = aws_kms_key.sqs.arn
+  message_retention_seconds = 345600    # 4 days (default)
+
+  redrive_policy = jsonencode({
+    deadLetterTargetArn = aws_sqs_queue.dead_letter_queue.arn
+    maxReceiveCount     = var.max_receive_count
+  })
+
+  tags = merge(var.tags, {
+    Name = var.queue_name
+  })
+}
+
+#########################
+# IAM Role & Policy      #
+#########################
+# Role that can be assumed by AWS services (e.g., EC2, ECS)
+resource "aws_iam_role" "sqs_access_role" {
+  name = "sqs-access-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = {
+        Service = [
+          "ec2.amazonaws.com",
+          "ecs-tasks.amazonaws.com",
+          "lambda.amazonaws.com"
+        ]
+      }
+      Action = "sts:AssumeRole"
+    }]
+  })
+
+  tags = var.tags
+}
+
+# Policy granting least‑privilege SQS actions on both queues
+resource "aws_iam_policy" "sqs_access_policy" {
+  name        = "SQSAccessPolicy"
+  description = "Allows send/receive/delete on the primary and dead‑letter queues."
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = [
+          "sqs:SendMessage",
+          "sqs:ReceiveMessage",
+          "sqs:DeleteMessage",
+          "sqs:GetQueueAttributes",
+          "sqs:GetQueueUrl",
+          "sqs:ChangeMessageVisibility"
+        ]
+        Resource = [
+          aws_sqs_queue.primary_queue.arn,
+          aws_sqs_queue.dead_letter_queue.arn
+        ]
+      }
+    ]
+  })
+}
+
+# Attach the policy to the role
+resource "aws_iam_role_policy_attachment" "attach_sqs_policy" {
+  role       = aws_iam_role.sqs_access_role.name
+  policy_arn = aws_iam_policy.sqs_access_policy.arn
+}
+
+#########################
+# Outputs                #
+#########################
+output "primary_queue_url" {
+  description = "URL of the primary SQS queue."
+  value       = aws_sqs_queue.primary_queue.id
+}
+
+output "dead_letter_queue_url" {
+  description = "URL of the dead‑letter SQS queue."
+  value       = aws_sqs_queue.dead_letter_queue.id
+}
+
+output "sqs_kms_key_arn" {
+  description = "ARN of the KMS key used for SQS encryption."
+  value       = aws_kms_key.sqs.arn
+}
+
+output "sqs_access_role_arn" {
+  description = "ARN of the IAM role that can interact with the queues."
+  value       = aws_iam_role.sqs_access_role.arn
+}
+```
+
+**Key security points**
+
+- **Encryption** – Both queues use a dedicated KMS key with automatic rotation.  
+- **Least‑privilege IAM** – The role only permits the exact SQS actions needed on the two queues.  
+- **No public exposure** – SQS is a private, VPC‑agnostic service; no internet‑facing endpoints are created.  
+- **Tagging** – All resources receive the supplied tags for governance.  
+
+Apply with `terraform init && terraform apply`. The configuration is ready‑to‑run and follows AWS best practices for a secure SQS implementation with a dead‑letter queue.
+
+We need to produce description then HCL. Must include provider config, region, IAM roles as needed. For SQS, need main queue and dead-letter queue, with redrive policy referencing DLQ. Also need encryption (SSE), tags, maybe KMS key. Provide default values for variables. No secrets hardcoded. Use AWS provider. Use least privilege: maybe IAM policy for SQS? Not required but could create IAM role for accessing queue. But just creating queue is fine.
+
+We need to ensure dead-letter queue is created first, then main queue with redrive_policy referencing DLQ ARN and maxReceiveCount.
+
+Add KMS key for encryption. Provide CloudWatch log? SQS doesn't have logs but can enable server-side encryption.
+
+Add tags.
+
+Provide variables: region, queue_name, dlq_name, max_receive_count.
+
+Provide provider with default region variable.
+
+Make sure resources are fully defined.
+
+Let's craft description: "This Terraform program creates an AWS SQS queue with a dead-letter queue, KMS key for encryption, appropriate IAM policy for sending/receiving, tags, etc."
+
+Now HCL.
+
+Will use aws provider version maybe "~> 5.0". Provide default region "us-east-1". Use random_id for unique suffix.
+
+Define aws_kms_key for SQS encryption.
+
+Define aws_sqs_queue "dead_letter_queue" with name var.dlq_name, kms_master_key_id = aws_kms_key.sqs.id, message_retention_seconds maybe default.
+
+Define aws_sqs_queue "main_queue" with name var.queue_name, kms_master_key_id = aws_kms_key.sqs.id, redrive_policy = jsonencode({ deadLetterTargetArn = aws_sqs_queue.dead_letter_queue.arn, maxReceiveCount = var.max_receive_count })
+
+Add tags.
+
+Optionally create IAM policy and role for accessing queue (maybe not needed). But we can create an IAM policy that allows sqs:SendMessage, ReceiveMessage, DeleteMessage, GetQueueAttributes on both queues, and attach to a role.
+
+Define aws_iam_role "sqs_access_role" with assume_role_policy for EC2 (or generic). Provide policy.
+
+Make sure no secrets.
+
+Let's produce final answer.
+
+USER PROMPT:
+Create an AWS SQS queue with a dead-letter queue
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 
+
+
+Write secure-by-default infrastructure: apply least privilege and restrict network access,don't expose resources publicly unless the request requires it, enable encryption, logging, backups and other available protections, never hardcode secrets, and tag resources.
+Only use arguments and resources that you are certain exist in the current provider version; leave out anything you are unsure about.

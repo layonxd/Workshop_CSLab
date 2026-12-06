@@ -1,0 +1,166 @@
+{
+	"kics_version": "v2.1.20",
+	"files_scanned": 1,
+	"lines_scanned": 245,
+	"files_parsed": 1,
+	"lines_parsed": 215,
+	"lines_ignored": 30,
+	"files_failed_to_scan": 0,
+	"queries_total": 1100,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 0,
+		"INFO": 6,
+		"LOW": 2,
+		"MEDIUM": 0,
+		"TRACE": 0
+	},
+	"total_counter": 8,
+	"total_bom_resources": 0,
+	"start": "2026-12-06T22:05:06.747207227Z",
+	"end": "2026-12-06T22:05:25.013455176Z",
+	"paths": [
+		"/in/5openai_gpt-oss-120b13_code.tf"
+	],
+	"queries": [
+		{
+			"query_name": "S3 bucket notifications disabled",
+			"query_id": "e39f87f5-0abf-488b-864c-63ee1f588140",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_notification",
+			"severity": "LOW",
+			"platform": "Terraform",
+			"cwe": "778",
+			"risk_score": "1.0",
+			"cloud_provider": "AWS",
+			"category": "Observability",
+			"experimental": false,
+			"description": "S3 bucket notifications provide alerts triggered when certain operations are performed, which might be a helpful indicator for detecting unintended operations that might compromise your infrastructure or even malicious activity.",
+			"description_id": "e39f87f5",
+			"files": [
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b13_code.tf",
+					"similarity_id": "6880cfb7d7b99312163fcb8c0bd1076a338328be2562b7e5d4f9092981a6ec77",
+					"line": 137,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.queue_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[primary_queue]",
+					"search_line": 137,
+					"search_value": "",
+					"expected_value": "'aws_s3_bucket_notification' should be defined and not null",
+					"actual_value": "'aws_s3_bucket_notification' is undefined or null"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b13_code.tf",
+					"similarity_id": "05814e4a17f25e996de26284cdc90a7e99509dc2398d5c306e9324362b96c3cb",
+					"line": 124,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.dlq_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[dead_letter_queue]",
+					"search_line": 124,
+					"search_value": "",
+					"expected_value": "'aws_s3_bucket_notification' should be defined and not null",
+					"actual_value": "'aws_s3_bucket_notification' is undefined or null"
+				}
+			]
+		},
+		{
+			"query_name": "Resource Not Using Tags",
+			"query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+			"query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+			"severity": "INFO",
+			"platform": "Terraform",
+			"cwe": "665",
+			"risk_score": "0.0",
+			"cloud_provider": "AWS",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+			"description_id": "09db2d52",
+			"files": [
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b13_code.tf",
+					"similarity_id": "6438b59269bc1488cd78f3c06edc73e6048ea9b6103b263ce36db03910edc2a3",
+					"line": 216,
+					"resource_type": "aws_accessanalyzer_analyzer",
+					"resource_name": "default",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_accessanalyzer_analyzer[{{default}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_accessanalyzer_analyzer[{{default}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_accessanalyzer_analyzer[{{default}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b13_code.tf",
+					"similarity_id": "1ef9ebdeeb729e7a7cabca71822c18dfe0e0220ea16796095d66b63c913361d2",
+					"line": 178,
+					"resource_type": "aws_iam_policy",
+					"resource_name": "SQSAccessPolicy",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_iam_policy[{{sqs_access_policy}}]",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_iam_policy[{{sqs_access_policy}}].tags should be defined and not null",
+					"actual_value": "aws_iam_policy[{{sqs_access_policy}}].tags is undefined or null"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b13_code.tf",
+					"similarity_id": "8f18c96f6f8b30a0060c760002f2ea840723e6dfe7c52158c85ee0c883f70445",
+					"line": 174,
+					"resource_type": "aws_iam_role",
+					"resource_name": "sqs-access-role",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_iam_role[{{sqs_access_role}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_iam_role[{{sqs_access_role}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_iam_role[{{sqs_access_role}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b13_code.tf",
+					"similarity_id": "cb2439e54825f382272b4aaa1d51dd74fa2f3ccde29724a2ed13394a26aa9a10",
+					"line": 113,
+					"resource_type": "aws_kms_key",
+					"resource_name": "sqs",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_kms_key[{{sqs}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_kms_key[{{sqs}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_kms_key[{{sqs}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b13_code.tf",
+					"similarity_id": "5dd008c7c3b201688bcf54a9b0e62acf5fce9a8b8bebbdf4e580d0ff71d665a3",
+					"line": 129,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.dlq_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[{{dead_letter_queue}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_sqs_queue[{{dead_letter_queue}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_sqs_queue[{{dead_letter_queue}}].tags does not have additional tags defined other than 'Name'"
+				},
+				{
+					"file_name": "../../in/5openai_gpt-oss-120b13_code.tf",
+					"similarity_id": "90e380265753a9815170ac9f8e5ae15433899c0047c895cc5302bfa551e388cd",
+					"line": 147,
+					"resource_type": "aws_sqs_queue",
+					"resource_name": "${var.queue_name}",
+					"issue_type": "MissingAttribute",
+					"search_key": "aws_sqs_queue[{{primary_queue}}].tags",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "aws_sqs_queue[{{primary_queue}}].tags has additional tags defined other than 'Name'",
+					"actual_value": "aws_sqs_queue[{{primary_queue}}].tags does not have additional tags defined other than 'Name'"
+				}
+			]
+		}
+	]
+}

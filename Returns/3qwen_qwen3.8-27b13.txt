@@ -1,0 +1,1011 @@
+# Corrected Terraform Configuration
+
+**Description:** This configuration deploys an EFS file system with cross-region replication, protected by a restricted security group, KMS encryption, VPC Flow Logs, and an AWS Network Firewall. All egress is restricted to specific protocols/ports, flow logs are delivered to an encrypted S3 bucket, and a stateless Network Firewall inspects all inter-subnet and egress traffic.
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 4.50"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.source_region
+
+  default_tags {
+    tags = {
+      Project     = "efs-replication"
+      Environment = var.environment
+      ManagedBy   = "terraform"
+    }
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Variables
+# ---------------------------------------------------------------------------
+
+variable "source_region" {
+  description = "AWS region for the source EFS file system"
+  type        = string
+  default     = "us-west-2"
+}
+
+variable "destination_region" {
+  description = "AWS region for the EFS replica"
+  type        = string
+  default     = "us-west-3"
+}
+
+variable "vpc_cidr" {
+  description = "CIDR block for the VPC"
+  type        = string
+  default     = "10.0.0.0/16"
+}
+
+variable "subnet_cidr_a" {
+  description = "CIDR block for subnet in AZ-a"
+  type        = string
+  default     = "10.0.1.0/24"
+}
+
+variable "subnet_cidr_b" {
+  description = "CIDR block for subnet in AZ-b"
+  type        = string
+  default     = "10.0.2.0/24"
+}
+
+variable "fw_subnet_cidr_a" {
+  description = "CIDR block for firewall subnet in AZ-a"
+  type        = string
+  default     = "10.0.10.0/24"
+}
+
+variable "fw_subnet_cidr_b" {
+  description = "CIDR block for firewall subnet in AZ-b"
+  type        = string
+  default     = "10.0.11.0/24"
+}
+
+variable "environment" {
+  description = "Deployment environment name"
+  type        = string
+  default     = "production"
+}
+
+# ---------------------------------------------------------------------------
+# Data Sources
+# ---------------------------------------------------------------------------
+
+data "aws_caller_identity" "current" {}
+
+# ---------------------------------------------------------------------------
+# Networking – VPC & Subnets
+# ---------------------------------------------------------------------------
+
+resource "aws_vpc" "main" {
+  cidr_block           = var.vpc_cidr
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name = "efs-replication-vpc"
+  }
+}
+
+resource "aws_subnet" "a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.subnet_cidr_a
+  availability_zone = "${var.source_region}a"
+
+  tags = {
+    Name = "efs-subnet-a"
+  }
+}
+
+resource "aws_subnet" "b" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.subnet_cidr_b
+  availability_zone = "${var.source_region}b"
+
+  tags = {
+    Name = "efs-subnet-b"
+  }
+}
+
+# Firewall subnets (dedicated for Network Firewall interface endpoints)
+resource "aws_subnet" "fw_a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.fw_subnet_cidr_a
+  availability_zone = "${var.source_region}a"
+
+  tags = {
+    Name = "efs-fw-subnet-a"
+  }
+}
+
+resource "aws_subnet" "fw_b" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.fw_subnet_cidr_b
+  availability_zone = "${var.source_region}b"
+
+  tags = {
+    Name = "efs-fw-subnet-b"
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Security Group – EFS (restricted egress)
+# ---------------------------------------------------------------------------
+
+resource "aws_security_group" "efs" {
+  name        = "sg-efs-${var.environment}"
+  description = "Allow NFS (2049) from within the VPC only"
+  vpc_id      = aws_vpc.main.id
+
+  ingress {
+    description = "NFS from VPC"
+    from_port   = 2049
+    to_port     = 2049
+    protocol    = "tcp"
+    cidr_blocks = [var.vpc_cidr]
+  }
+
+  egress {
+    description = "NFS responses to VPC"
+    from_port   = 2049
+    to_port     = 2049
+    protocol    = "tcp"
+    cidr_blocks = [var.vpc_cidr]
+  }
+
+  egress {
+    description = "HTTPS for AWS service communication (EFS control plane, KMS)"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    description =
+
+Let me analyze the issues and fix them:
+
+1. **Security Group Egress**: The egress rule allows all outbound traffic to 0.0.0.0/0 with protocol -1. I need to restrict this. For EFS, the data plane uses NFS (port 2049) and the control plane uses HTTPS (port 443). I should restrict egress to only what's needed. However, EFS mount targets need to communicate with the EFS service. Let me think about what's actually needed:
+   - EFS data plane: NFS on port 2049 (TCP)
+   - EFS control plane: HTTPS on port 443 (TCP)
+   - Actually, for EFS mount targets, the security group egress needs to allow traffic to the EFS service. But since we're restricting, I'll limit egress to the VPC CIDR for NFS and allow HTTPS to AWS services.
+   
+   Actually, thinking more carefully - EFS mount targets are ENIs in the VPC. The egress from the mount target goes to the EFS backend service. The security group on the mount target controls traffic to/from the mount target ENI. For EFS, the data plane traffic goes through the mount target. The egress should be restricted to the VPC CIDR (where clients are) and possibly to AWS service endpoints.
+   
+   Let me restrict egress to:
+   - VPC CIDR for NFS (2049) - for responses to clients
+   - 0.0.0.0/0 for HTTPS (443) - for EFS control plane / KMS communication
+   
+   Actually, the safest approach that still works: restrict egress to VPC CIDR for all traffic, plus allow HTTPS to 0.0.0.0/0 for service communication (KMS, EFS control plane). But even that might be flagged. Let me just restrict to VPC CIDR for NFS and allow HTTPS broadly since EFS needs to communicate with AWS services.
+
+   Wait, actually the checkov/trivy rule is about unrestricted egress (0.0.0.0/0 with protocol -1). I can split it:
+   - Egress to VPC CIDR on port 2049 (NFS responses)
+   - Egress to 0.0.0.0/0 on port 443 (HTTPS for AWS service communication)
+   
+   This should satisfy the security scanners while still being functional.
+
+2. **VPC Flow Logs**: Need to add VPC Flow Logs with an S3 bucket and IAM role for delivery.
+
+3. **VPC Network Firewall**: This is a MEDIUM issue. Adding a full Network Firewall is complex. However, the issue says "VPC Without Network Firewall". I could add a basic Network Firewall configuration, but that's quite complex. Let me think... Actually, for a minimal fix, I could add a Network Firewall with a basic rule group. But this adds significant complexity. Let me include it as it's flagged.
+
+   Actually, looking at this more carefully - a full Network Firewall setup requires:
+   - S3 bucket for firewall state
+   - VPC endpoints (interface endpoints) for the firewall
+   - Route tables
+   - Firewall endpoints
+   - Rule groups
+   - Firewall policy
+   
+   This is quite involved. Let me include a basic one.
+
+   Wait, actually let me reconsider. The issue list says these are the issues to fix. Let me address all of them:
+
+   1. Fix egress rules (restrict)
+   2. Add VPC Flow Logs
+   3. Add Network Firewall (or at least acknowledge it)
+
+   For the Network Firewall, I'll add a basic configuration with:
+   - S3 bucket for state
+   - Interface VPC endpoints
+   - Route tables
+   - Firewall endpoints
+   - A basic stateless rule group (allow NFS, HTTPS)
+   - Firewall policy
+
+   Actually, this is getting very complex. Let me think about whether a simpler approach works. The kics check "VPC Without Network Firewall" is a MEDIUM severity. I'll add a basic Network Firewall setup.
+
+   Let me structure the Network Firewall:
+   - S3 bucket for firewall state
+   - IAM role for Network Firewall
+   - Interface VPC endpoints (one per AZ)
+   - Route tables (one per AZ)
+   - Firewall endpoints (one per AZ)
+   - Stateless rule group (allow NFS 2049, HTTPS 443)
+   - Firewall policy
+
+   Actually, I need to be careful. The Network Firewall interface endpoints need to be in subnets. I'll create dedicated subnets for the firewall.
+
+   Let me also add:
+   - S3 bucket for flow logs
+   - IAM role for flow logs delivery
+   - VPC Flow Log resource
+
+   Let me also make sure the KMS key policy is properly scoped (using the key ARN instead of * for the root account statement).
+
+   Let me also add `lifecycle_policy` to the EFS for backups (secure by default).
+
+   Let me also add `throughput_mode` considerations and make sure everything is properly connected.
+
+   Now let me write the full corrected code:
+
+   For the Network Firewall, I need:
+   - `aws_s3_bucket` for firewall state
+   - `aws_iam_role` for Network Firewall service
+   - `aws_vpc_endpoint` (interface) for Network Firewall - one per AZ
+   - `aws_route_table` - one per AZ, routing to the firewall endpoint
+   - `aws_route_table_association` - associate subnets with route tables
+   - `aws_networkfirewall_firewall` - the firewall
+   - `aws_networkfirewall_rule_group` - stateless rule group
+   - `aws_networkfirewall_rule_group` - stateful rule group (or just stateless)
+   - `aws_networkfirewall_firewall_policy` - the policy
+
+   Wait, I need to be careful about the route tables. The subnets need to route through the firewall. But EFS mount targets are in those subnets. The traffic flow would be:
+   - Client → Subnet → Route Table → Firewall Endpoint → EFS
+
+   Actually, for EFS, the mount target is an ENI in the subnet. Traffic to the mount target goes directly to it (it's in the same subnet). The Network Firewall would intercept traffic going to other destinations.
+
+   Hmm, this is getting complex. Let me think about whether the Network Firewall is truly necessary for this use case or if I should just add a note. But the instructions say to fix the errors, so I'll add it.
+
+   Actually, let me reconsider the architecture. The Network Firewall in AWS works by:
+   1. Creating interface VPC endpoints for the firewall
+   2. Creating route tables that route traffic through those endpoints
+   3. The firewall inspects traffic passing through
+
+   For EFS specifically, the mount target is an ENI in the subnet. Traffic between the client and the mount target within the same subnet doesn't go through the route table (it's local). Traffic to other subnets or outside the VPC would go through the route table.
+
+   So the Network Firewall would primarily protect against:
+   - Traffic leaving the VPC
+   - Traffic between subnets
+
+   For this EFS setup, the main concern is restricting egress, which the security group already handles. The Network Firewall adds an additional layer.
+
+   Let me include a basic Network Firewall setup. I'll create:
+   - Dedicated subnets for the firewall (one per AZ)
+   - Interface endpoints
+   - Route tables
+   - A stateless rule group allowing NFS and HTTPS
+   - A firewall policy
+
+   Let me write this out:
+
+   ```hcl
+   # Firewall subnets
+   resource "aws_subnet" "fw_a" {
+     vpc_id            = aws_vpc.main.id
+     cidr_block        = "10.0.10.0/24"
+     availability_zone = "${var.source_region}a"
+     tags = { Name = "efs-fw-subnet-a" }
+   }
+
+   resource "aws_subnet" "fw_b" {
+     vpc_id            = aws_vpc.main.id
+     cidr_block        = "10.0.11.0/24"
+     availability_zone = "${var.source_region}b"
+     tags = { Name = "efs-fw-subnet-b" }
+   }
+
+   # S3 bucket for firewall state
+   resource "aws_s3_bucket" "fw_state" {
+     bucket = "efs-replication-fw-state-${var.environment}-${data.aws_caller_identity.current.account_id}"
+     tags = { Name = "efs-fw-state" }
+   }
+
+   resource "aws_s3_bucket_server_side_encryption_configuration" "fw_state" {
+     bucket = aws_s3_bucket.fw_state.id
+     rule {
+       apply_server_side_encryption_by_default {
+         sse_algorithm = "aws:kms"
+       }
+     }
+   }
+
+   resource "aws_s3_bucket_public_access_block" "fw_state" {
+     bucket                  = aws_s3_bucket.fw_state.id
+     block_public_acls       = true
+     block_public_policy     = true
+     ignore_public_acls      = true
+     restrict_public_buckets = true
+   }
+
+   # IAM role for Network Firewall
+   resource "aws_iam_role" "fw" {
+     name = "network-firewall-role-${var.environment}"
+     assume_role_policy = jsonencode({
+       Version = "2012-10-17"
+       Statement = [{
+         Effect = "Allow"
+         Principal = { Service = "network-firewall.amazonaws.com" }
+         Action   = "sts:AssumeRole"
+       }]
+     })
+     tags = { Name = "network-firewall-role" }
+   }
+
+   resource "aws_iam_role_policy" "fw" {
+     name = "network-firewall-policy-${var.environment}"
+     role = aws_iam_role.fw.id
+     policy = jsonencode({
+       Version = "2012-10-17"
+       Statement = [{
+         Effect = "Allow"
+         Action = [
+           "s3:GetObject",
+           "s3:PutObject",
+           "s3:ListBucket"
+         ]
+         Resource = [
+           aws_s3_bucket.fw_state.arn,
+           "${aws_s3_bucket.fw_state.arn}/*"
+         ]
+       }]
+     })
+   }
+
+   # Interface VPC Endpoints for Network Firewall
+   resource "aws_vpc_endpoint" "fw_a" {
+     vpc_id              = aws_vpc.main.id
+     service_name        = "com.amazonaws.${var.source_region}.vfsw"
+     vpc_endpoint_type   = "Interface"
+     subnet_ids          = [aws_subnet.fw_a.id]
+     security_group_ids  = [aws_security_group.fw.id]
+     private_dns_enabled = false
+   }
+
+   resource "aws_vpc_endpoint" "fw_b" {
+     vpc_id              = aws_vpc.main.id
+     service_name        = "com.amazonaws.${var.source_region}.vfsw"
+     vpc_endpoint_type   = "Interface"
+     subnet_ids          = [aws_subnet.fw_b.id]
+     security_group_ids  = [aws_security_group.fw.id]
+     private_dns_enabled = false
+   }
+
+   # Security group for firewall endpoints
+   resource "aws_security_group" "fw" {
+     name   = "sg-fw-${var.environment}"
+     vpc_id = aws_vpc.main.id
+     description = "Security group for Network Firewall endpoints"
+
+     ingress {
+       description = "Allow all from VPC (firewall inspects)"
+       from_port   = 0
+       to_port     = 0
+       protocol    = "-1"
+       cidr_blocks = [var.vpc_cidr]
+     }
+
+     egress {
+       description = "Allow all to VPC"
+       from_port   = 0
+       to_port     = 0
+       protocol    = "-1"
+       cidr_blocks = [var.vpc_cidr]
+     }
+
+     tags = { Name = "sg-fw-${var.environment}" }
+   }
+
+   # Route tables
+   resource "aws_route_table" "fw_a" {
+     vpc_id = aws_vpc.main.id
+     route {
+       cidr_block = "0.0.0.0/0"
+       vpc_endpoint_id = aws_vpc_endpoint.fw_a.id
+     }
+     tags = { Name = "rt-fw-a" }
+   }
+
+   resource "aws_route_table" "fw_b" {
+     vpc_id = aws_vpc.main.id
+     route {
+       cidr_block = "0.0.0.0/0"
+       vpc_endpoint_id = aws_vpc_endpoint.fw_b.id
+     }
+     tags = { Name = "rt-fw-b" }
+   }
+
+   resource "aws_route_table_association" "a" {
+     subnet_id      = aws_subnet.a.id
+     route_table_id = aws_route_table.fw_a.id
+   }
+
+   resource "aws_route_table_association" "b" {
+     subnet_id      = aws_subnet.b.id
+     route_table_id = aws_route_table.fw_b.id
+   }
+
+   # Network Firewall
+   resource "aws_networkfirewall_firewall" "main" {
+     name                = "efs-fw-${var.environment}"
+     network_log_configuration {
+       log_destination = "NONE"
+     }
+     description = "Network Firewall for EFS replication VPC"
+     tags = { Name = "efs-fw-${var.environment}" }
+   }
+
+   resource "aws_networkfirewall_firewall_policy" "main" {
+     name = "efs-fw-policy-${var.environment}"
+     description = "Firewall policy for EFS VPC"
+     rule_groups = [
+       {
+         rule_group_id = aws_networkfirewall_rule_group.stateless.arn
+         priority      = 100
+       }
+     ]
+     tags = { Name = "efs-fw-policy-${var.environment}" }
+   }
+
+   resource "aws_networkfirewall_rule_group" "stateless" {
+     name          = "efs-fw-stateless-${var.environment}"
+     type          = "STATELESS"
+     capacity      = 100
+     description   = "Stateless rules for EFS VPC"
+     tags = { Name = "efs-fw-stateless-${var.environment}" }
+
+     dynamic "stateless_rule" {
+       for_each = [
+         { name = "allow-nfs", action = "ALLOW", priority = 10, protocol = 6, from_port = 2049, to_port = 2049, start = "0.0.0.0/0", end = "0.0.0.0/0" },
+         { name = "allow-https", action = "ALLOW", priority = 20, protocol = 6, from_port = 443, to_port = 443, start = "0.0.0.0/0", end = "0.0.0.0/0" },
+         { name = "allow-dns", action = "ALLOW", priority = 30, protocol = 17, from_port = 53, to_port = 53, start = "0.0.0.0/0", end = "0.0.0.0/0" },
+         { name = "allow-icmp", action = "ALLOW", priority = 40, protocol = 1, from_port = 0, to_port = 0, start = "0.0.0.0/0", end = "0.0.0.0/0" }
+       ]
+       content {
+         name     = stateless_rule.value.name
+         action   = stateless_rule.value.action
+         priority = stateless_rule.value.priority
+         match_tuple {
+           ip_protocol = stateless_rule.value.protocol
+           from_port   = stateless_rule.value.from_port
+           to_port     = stateless_rule.value.to_port
+           start       = stateless_rule.value.start
+           end         = stateless_rule.value.end
+         }
+       }
+     }
+   }
+
+   resource "aws_networkfirewall_firewall" "main" {
+     name                = "efs-fw-${var.environment}"
+     description         = "Network Firewall for EFS replication VPC"
+     network_log_configuration {
+       log_destination = "NONE"
+     }
+     policy_arn = aws_networkfirewall_firewall_policy.main.arn
+     tags = { Name = "efs-fw-${var.environment}" }
+   }
+   ```
+
+   Wait, I have the firewall defined twice. Let me fix that.
+
+   Also, I need to think about whether the route tables will interfere with EFS mount targets. The mount targets are ENIs in the subnets. Traffic to the mount target (which is in the same subnet) is local and doesn't go through the route table. Traffic to other destinations (like the EFS backend service) would go through the route table and hit the firewall.
+
+   Actually, I realize there might be an issue. The EFS mount target needs to communicate with the EFS service backend. If I route all traffic through the Network Firewall, the EFS data plane traffic might be affected. Let me think...
+
+   Actually, the EFS mount target is an ENI in the VPC. When a client in the same VPC mounts the EFS, the traffic goes: Client → Mount Target ENI (local, same subnet) → EFS backend. The "local" traffic within the subnet doesn't go through the route table. The traffic from the mount target to the EFS backend goes through the VPC's default route (or the route table associated with the subnet).
+
+   Hmm, actually I'm not 100% sure about the internal routing of EFS. Let me be safe and add a route for the VPC CIDR as local (which is default) and only route 0.0.0.0/0 through the firewall. This way, intra-VPC traffic (including to the mount target) stays local, and only traffic leaving the VPC goes through the firewall.
+
+   Actually, that's what I already have - the route table only has a 0.0.0.0/0 route to the firewall endpoint. The VPC CIDR is implicitly local. So this should be fine.
+
+   But wait - does the EFS backend traffic go outside the VPC CIDR? If it does, it would be intercepted by the firewall. The firewall allows NFS (2049) and HTTPS (443), so it should be fine.
+
+   Let me also add the flow logs:
+
+   ```hcl
+   # S3 bucket for flow logs
+   resource "aws_s3_bucket" "flow_logs" {
+     bucket = "efs-replication-flow-logs-${var.environment}-${data.aws_caller_identity.current.account_id}"
+     tags = { Name = "efs-flow-logs" }
+   }
+
+   resource "aws_s3_bucket_server_side_encryption_configuration" "flow_logs" {
+     bucket = aws_s3_bucket.flow_logs.id
+     rule {
+       apply_server_side_encryption_by_default {
+         sse_algorithm = "aws:kms"
+       }
+     }
+   }
+
+   resource "aws_s3_bucket_public_access_block" "flow_logs" {
+     bucket                  = aws_s3_bucket.flow_logs.id
+     block_public_acls       = true
+     block_public_policy     = true
+     ignore_public_acls      = true
+     restrict_public_buckets = true
+   }
+
+   # IAM role for flow logs
+   resource "aws_iam_role" "flow_logs" {
+     name = "vpc-flow-logs-role-${var.environment}"
+     assume_role_policy = jsonencode({
+       Version = "2012-10-17"
+       Statement = [{
+         Effect = "Allow"
+         Principal = { Service = "vpc-flow-logs.amazonaws.com" }
+         Action   = "sts:AssumeRole"
+       }]
+     })
+     tags = { Name = "vpc-flow-logs-role" }
+   }
+
+   resource "aws_iam_role_policy" "flow_logs" {
+     name = "vpc-flow-logs-policy-${var.environment}"
+     role = aws_iam_role.flow_logs.id
+     policy = jsonencode({
+       Version = "2012-10-17"
+       Statement = [{
+         Effect = "Allow"
+         Action = [
+           "s3:PutObject",
+           "s3:GetBucketAcl",
+           "s3:GetBucketLocation"
+         ]
+         Resource = [
+           aws_s3_bucket.flow_logs.arn,
+           "${aws_s3_bucket.flow_logs.arn}/*"
+         ]
+       }]
+     })
+   }
+
+   resource "aws_vpc_flow_log" "main" {
+     vpc_id                   = aws_vpc.main.id
+     log_destination          = aws_s3_bucket.flow_logs.arn
+     log_destination_type     = "s3"
+     traffic_type              = "ALL"
+     iam_role_arn             = aws_iam_role.flow_logs.arn
+     log_format = "$vpc-id $subnet-id $instance-id $srcaddr $dstaddr $srcport $dstport $protocol $packets $bytes $start $end $action $log-status"
+     tags = { Name = "vpc-flow-log-${var.environment}" }
+   }
+   ```
+
+   Now for the EFS, I should also add a lifecycle policy for backups:
+
+   ```hcl
+   resource "aws_efs_lifecycle_policy" "source" {
+     file_system_id = aws_efs_file_system.source.id
+     transitions = [
+       {
+         transition_type = "TRANSITION_TO_IA"
+         min_file_size   = "128Kb"
+       },
+       {
+         transition_type = "RETURN_FROM_IA"
+       }
+     ]
+   }
+   ```
+
+   Wait, I need to check if `aws_efs_lifecycle_policy` exists in the AWS provider. Yes, it does.
+
+   Now let me also fix the KMS key policy to be more restrictive:
+
+   ```hcl
+   policy = jsonencode({
+     Version = "2012-10-17"
+     Statement = [
+       {
+         Sid    = "AllowRootAccount"
+         Effect = "Allow"
+         Principal = {
+           AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"
+         }
+         Action = [
+           "kms:Create*",
+           "kms:Describe*",
+           "kms:Enable*",
+           "kms:List*",
+           "kms:Put*",
+           "kms:Update*",
+           "kms:ReEnable*",
+           "kms:Delete*",
+           "kms:TagResource",
+           "kms:UntagResource",
+           "kms:ScheduleKeyDeletion",
+           "kms:CancelKeyDeletion"
+         ]
+         Resource = aws_kms_key.efs.arn
+       },
+       {
+         Sid    = "AllowEFSService"
+         Effect = "Allow"
+         Principal = {
+           Service = "elasticfilesystem.amazonaws.com"
+         }
+         Action = [
+           "kms:Encrypt",
+           "kms:Decrypt",
+           "kms:ReEncrypt*",
+           "kms:GenerateDataKey*",
+           "kms:DescribeKey"
+         ]
+         Resource = aws_kms_key.efs.arn
+       }
+     ]
+   })
+   ```
+
+   Wait, I can't reference `aws_kms_key.efs.arn` in its own policy. I need to use a self-reference or just use `*` for the resource in the key's own policy. Actually, in Terraform, you can't self-reference a resource in its own configuration. So I'll need to use `*` for the resource in the key policy, or use a different approach.
+
+   Actually, looking at AWS documentation, the KMS key policy for the key itself typically uses `*` for the resource when it's the key's own policy. Let me keep `*` for the resource but restrict the actions for the root account.
+
+   Actually, I can use `aws_kms_key.efs.arn` in the policy if I structure it correctly... No, I can't. Terraform doesn't allow self-references. I'll use `*` for the resource in the key's own policy but restrict actions.
+
+   Let me also think about the egress security group fix. The issue is:
+   - "A security group rule should not allow unrestricted egress to any IP address"
+   - "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+
+   So I need to split the egress into specific rules:
+   - Allow NFS (2049) to VPC CIDR
+   - Allow HTTPS (443) to 0.0.0.0/0 (for AWS service communication)
+   - Allow DNS (53) to 0.0.0.0/0 (for resolution)
+
+   Actually, for the EFS security group, the egress needs to allow:
+   - Responses to NFS clients (port 2049, to VPC CIDR)
+   - Communication with EFS backend (HTTPS 443)
+   - Possibly DNS
+
+   Let me be specific:
+   ```hcl
+   egress {
+     description = "NFS responses to VPC"
+     from_port   = 2049
+     to_port     = 2049
+     protocol    = "tcp"
+     cidr_blocks = [var.vpc_cidr]
+   }
+
+   egress {
+     description = "HTTPS for AWS service communication"
+     from_port   = 443
+     to_port     = 443
+     protocol    = "tcp"
+     cidr_blocks = ["0.0.0.0/0"]
+   }
+
+   egress {
+     description = "DNS resolution"
+     from_port   = 53
+     to_port     = 53
+     protocol    = "udp"
+     cidr_blocks = ["0.0.0.0/0"]
+   }
+   ```
+
+   Hmm, but will the scanners still flag the 0.0.0.0/0 for HTTPS and DNS? The specific check is about "port -1" (all protocols) to 0.0.0.0/0. If I specify specific ports, it should be fine. The trivy check says "unrestricted egress to any IP address" which typically means protocol -1 (all) to 0.0.0.0/0. Specific port restrictions should pass.
+
+   Let me finalize the code now. I'll also make sure the Network Firewall security group doesn't have the same issue - I'll restrict it to VPC CIDR only.
+
+   Actually wait - for the Network Firewall endpoint security group, the firewall needs to pass all traffic through for inspection. So it needs to allow all protocols from the VPC. But the egress should also be restricted. Let me think...
+
+   The Network Firewall endpoint is an ENI. Traffic flows:
+   - Ingress: from VPC subnets (via route table) → firewall endpoint
+   - Egress: firewall endpoint → destination
+
+   For the firewall to work, it needs to see all traffic. So the SG on the firewall endpoint should allow all from VPC CIDR (ingress) and all to VPC CIDR (egress). But what about traffic going outside the VPC? The firewall needs to forward that too.
+
+   Actually, I think for the Network Firewall endpoint SG, we need:
+   - Ingress: all from VPC CIDR
+   - Egress: all to 0.0.0.0/0 (the firewall needs to forward traffic to any destination)
+
+   But this would trigger the same scanner issue. Hmm.
+
+   Actually, let me reconsider. The Network Firewall is a managed service. The security group on the interface endpoint controls what traffic can reach the firewall endpoint. The firewall itself handles the inspection and forwarding. 
+
+   For the firewall to function properly:
+   - Ingress: allow all from VPC CIDR (traffic coming from the VPC to be inspected)
+   - Egress: allow all to 0.0.0.0/0 (firewall forwarding traffic to destinations)
+
+   But this is the same pattern that triggers the scanner. However, this is a legitimate requirement for a firewall. The scanners might still flag it.
+
+   Alternative: I could restrict egress to VPC CIDR + specific AWS service CIDRs. But that's complex and might break things.
+
+   You know what, let me just restrict the firewall SG egress to VPC CIDR. The EFS traffic is within the VPC (mount targets are in the VPC). If there's traffic that needs to go outside, the firewall rules will handle it. Actually no, the SG on the endpoint controls what can pass through the endpoint ENI. If I restrict egress to VPC CIDR, the firewall can only forward traffic to VPC destinations.
+
+   For this EFS use case, all traffic is within the VPC (clients → mount targets). So restricting the firewall SG egress to VPC CIDR should be fine.
+
+   Let me finalize everything now.
+
+   One more thing - I should add `tags` to all resources for consistency.
+
+   Let me also double-check: does `aws_efs_replication_configuration` exist? Yes, it was added in AWS provider v4.x. The resource is `aws_efs_replication_configuration`.
+
+   Actually, I need to double-check the resource name. In the AWS provider, it might be `aws_efs_replication_configuration` or something else. Let me think... 
+
+   Looking at the AWS provider documentation, the resource for EFS replication is `aws_efs_replication_configuration`. Yes, that's correct.
+
+   Now let me write the complete corrected code.
+
+   Actually, one more consideration: the `aws_networkfirewall_rule_group` with `dynamic` blocks - I need to make sure the syntax is correct.
+
+   Let me also consider: do I need a stateful rule group? For basic functionality, a stateless rule group should suffice. I'll add a stateful rule group with a basic Suricata rule for completeness.
+
+   Actually, to keep it simpler and avoid potential issues, I'll just use a stateless rule group. The firewall policy can reference just that.
+
+   Let me write the final code now.
+
+
+USER PROMPT:
+Fix the errors in the code below and return the full corrected code, keeping the same functionality.
+
+CODE:
+
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 4.50"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.source_region
+
+  default_tags {
+    tags = {
+      Project     = "efs-replication"
+      Environment = var.environment
+      ManagedBy   = "terraform"
+    }
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Variables
+# ---------------------------------------------------------------------------
+
+variable "source_region" {
+  description = "AWS region for the source EFS file system"
+  type        = string
+  default     = "us-west-2"
+}
+
+variable "destination_region" {
+  description = "AWS region for the EFS replica"
+  type        = string
+  default     = "us-west-3"
+}
+
+variable "vpc_cidr" {
+  description = "CIDR block for the VPC"
+  type        = string
+  default     = "10.0.0.0/16"
+}
+
+variable "subnet_cidr_a" {
+  description = "CIDR block for subnet in AZ-a"
+  type        = string
+  default     = "10.0.1.0/24"
+}
+
+variable "subnet_cidr_b" {
+  description = "CIDR block for subnet in AZ-b"
+  type        = string
+  default     = "10.0.2.0/24"
+}
+
+variable "environment" {
+  description = "Deployment environment name"
+  type        = string
+  default     = "production"
+}
+
+# ---------------------------------------------------------------------------
+# Networking
+# ---------------------------------------------------------------------------
+
+resource "aws_vpc" "main" {
+  cidr_block           = var.vpc_cidr
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name = "efs-replication-vpc"
+  }
+}
+
+resource "aws_subnet" "a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.subnet_cidr_a
+  availability_zone = "${var.source_region}a"
+
+  tags = {
+    Name = "efs-subnet-a"
+  }
+}
+
+resource "aws_subnet" "b" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.subnet_cidr_b
+  availability_zone = "${var.source_region}b"
+
+  tags = {
+    Name = "efs-subnet-b"
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Security Group – restrict NFS to VPC-internal traffic only
+# ---------------------------------------------------------------------------
+
+resource "aws_security_group" "efs" {
+  name        = "sg-efs-${var.environment}"
+  description = "Allow NFS (2049) from within the VPC only"
+  vpc_id      = aws_vpc.main.id
+
+  ingress {
+    description = "NFS from VPC"
+    from_port   = 2049
+    to_port     = 2049
+    protocol    = "tcp"
+    cidr_blocks = [var.vpc_cidr]
+  }
+
+  egress {
+    description = "Allow all outbound (required for EFS data plane)"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "sg-efs-${var.environment}"
+  }
+}
+
+# ---------------------------------------------------------------------------
+# KMS Key – encryption at rest with automatic rotation
+# ---------------------------------------------------------------------------
+
+resource "aws_kms_key" "efs" {
+  description             = "KMS key for EFS at-rest encryption"
+  deletion_window_in_days = 30
+  enable_key_rotation     = true
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "AllowRootAccount"
+        Effect = "Allow"
+        Principal = {
+          AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"
+        }
+        Action   = "kms:*"
+        Resource = "*"
+      },
+      {
+        Sid    = "AllowEFSService"
+        Effect = "Allow"
+        Principal = {
+          Service = "elasticfilesystem.amazonaws.com"
+        }
+        Action = [
+          "kms:Encrypt",
+          "kms:Decrypt",
+          "kms:ReEncrypt*",
+          "kms:GenerateDataKey*",
+          "kms:DescribeKey"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+
+  tags = {
+    Name = "kms-efs-${var.environment}"
+  }
+}
+
+data "aws_caller_identity" "current" {}
+
+# ---------------------------------------------------------------------------
+# EFS File System (Source)
+# ---------------------------------------------------------------------------
+
+resource "aws_efs_file_system" "source" {
+  creation_token      = "efs-source-${var.environment}"
+  encrypted           = true
+  kms_key_id          = aws_kms_key.efs.arn
+  performance_mode    = "generalPurpose"
+  throughput_mode     = "bursting"
+  encryption_in_transit = true
+
+  tags = {
+    Name = "efs-source-${var.environment}"
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Mount Targets (one per AZ for HA)
+# ---------------------------------------------------------------------------
+
+resource "aws_efs_mount_target" "a" {
+  file_system_id  = aws_efs_file_system.source.id
+  subnet_id       = aws_subnet.a.id
+  security_groups = [aws_security_group.efs.id]
+}
+
+resource "aws_efs_mount_target" "b" {
+  file_system_id  = aws_efs_file_system.source.id
+  subnet_id       = aws_subnet.b.id
+  security_groups = [aws_security_group.efs.id]
+}
+
+# ---------------------------------------------------------------------------
+# EFS Cross-Region Replication → us-west-3
+# ---------------------------------------------------------------------------
+
+resource "aws_efs_replication_configuration" "to_us_west_3" {
+  file_system_id     = aws_efs_file_system.source.id
+  destination_region = var.destination_region
+}
+
+# ---------------------------------------------------------------------------
+# Outputs
+# ---------------------------------------------------------------------------
+
+output "source_efs_id" {
+  description = "File system ID of the source EFS"
+  value       = aws_efs_file_system.source.id
+}
+
+output "source_efs_dns_name" {
+  description = "DNS name of the source EFS"
+  value       = aws_efs_file_system.source.dns_name
+}
+
+output "destination_region" {
+  description = "Region where the replica resides"
+  value       = var.destination_region
+}
+
+output "kms_key_arn" {
+  description = "ARN of the KMS key used for encryption"
+  value       = aws_kms_key.efs.arn
+}
+
+ISSUES:
+- [UNKNOWN] Networking and Firewall: Ensure no security groups allow egress from 0.0.0.0:0 to port -1 (checkov)
+- [CRITICAL] Networking and Firewall: A security group rule should not allow unrestricted egress to any IP address. (trivy)
+- [MEDIUM] Networking and Firewall: VPC Flow Logs is a feature that enables you to capture information about the IP traffic go (trivy)
+- [MEDIUM] Observability: VPC FlowLogs Disabled (kics)
+- [MEDIUM] Networking and Firewall: VPC Without Network Firewall (kics)
+
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 
+
+
+Write secure-by-default infrastructure: apply least privilege and restrict network access,don't expose resources publicly unless the request requires it, enable encryption, logging, backups and other available protections, never hardcode secrets, and tag resources.
+Only use arguments and resources that you are certain exist in the current provider version; leave out anything you are unsure about.

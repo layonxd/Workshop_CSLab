@@ -1,0 +1,487 @@
+**Description**
+
+The corrected Terraform configuration creates a secure, encrypted SQS setup with a dead‑letter queue, a dedicated KMS key (with an explicit least‑privilege policy), an IAM role that can be assumed by EC2/ECS/Lambda and is granted only the required SQS permissions, and an AWS IAM Access Analyzer to help detect overly‑permissive policies. All resources are tagged, use encryption, and follow security‑by‑default best practices.
+
+---
+
+```hcl
+terraform {
+  required_version = ">= 1.5.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+#########################
+# Provider Configuration #
+#########################
+variable "aws_region" {
+  description = "AWS region where resources will be created."
+  type        = string
+  default     = "us-east-1"
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+#########################
+# Input Variables       #
+#########################
+variable "queue_name" {
+  description = "Name of the primary SQS queue."
+  type        = string
+  default     = "my-primary-queue"
+}
+
+variable "dlq_name" {
+  description = "Name of the dead‑letter SQS queue."
+  type        = string
+  default     = "my-dead-letter-queue"
+}
+
+variable "max_receive_count" {
+  description = "Number of receives a message can have before being sent to the DLQ."
+  type        = number
+  default     = 5
+}
+
+variable "tags" {
+  description = "Common tags to apply to all resources."
+  type        = map(string)
+  default = {
+    Environment = "dev"
+    ManagedBy   = "Terraform"
+  }
+}
+
+#########################
+# KMS Key for Encryption#
+#########################
+resource "aws_kms_key" "sqs" {
+  description             = "KMS key for SQS server‑side encryption"
+  deletion_window_in_days = 30
+  enable_key_rotation     = true
+
+  # Explicit least‑privilege key policy
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Id      = "key-default-1"
+    Statement = [
+      {
+        Sid       = "AllowRootAccess"
+        Effect    = "Allow"
+        Principal = { AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root" }
+        Action    = "kms:*"
+        Resource  = "*"
+      },
+      {
+        Sid       = "AllowSQSUse"
+        Effect    = "Allow"
+        Principal = { Service = "sqs.amazonaws.com" }
+        Action    = [
+          "kms:GenerateDataKey",
+          "kms:Decrypt",
+          "kms:Encrypt",
+          "kms:ReEncrypt*",
+          "kms:DescribeKey"
+        ]
+        Resource  = "*"
+        Condition = {
+          StringEquals = {
+            "aws:SourceArn" = [
+              aws_sqs_queue.primary_queue.arn,
+              aws_sqs_queue.dead_letter_queue.arn
+            ]
+          }
+        }
+      },
+      {
+        Sid       = "AllowIAMRoleUse"
+        Effect    = "Allow"
+        Principal = { AWS = aws_iam_role.sqs_access_role.arn }
+        Action    = [
+          "kms:GenerateDataKey",
+          "kms:Decrypt",
+          "kms:Encrypt",
+          "kms:ReEncrypt*",
+          "kms:DescribeKey"
+        ]
+        Resource  = "*"
+      }
+    ]
+  })
+
+  tags = var.tags
+}
+
+resource "aws_kms_alias" "sqs" {
+  name          = "alias/sqs-encryption-key"
+  target_key_id = aws_kms_key.sqs.id
+}
+
+#########################
+# Dead‑Letter Queue      #
+#########################
+resource "aws_sqs_queue" "dead_letter_queue" {
+  name                      = var.dlq_name
+  kms_master_key_id         = aws_kms_key.sqs.arn
+  message_retention_seconds = 1209600 # 14 days (max)
+
+  tags = merge(var.tags, {
+    Name = var.dlq_name
+  })
+}
+
+#########################
+# Primary Queue          #
+#########################
+resource "aws_sqs_queue" "primary_queue" {
+  name                      = var.queue_name
+  kms_master_key_id         = aws_kms_key.sqs.arn
+  message_retention_seconds = 345600 # 4 days (default)
+
+  redrive_policy = jsonencode({
+    deadLetterTargetArn = aws_sqs_queue.dead_letter_queue.arn
+    maxReceiveCount     = var.max_receive_count
+  })
+
+  tags = merge(var.tags, {
+    Name = var.queue_name
+  })
+}
+
+#########################
+# IAM Role & Policy      #
+#########################
+# Role that can be assumed by AWS services (EC2, ECS, Lambda)
+resource "aws_iam_role" "sqs_access_role" {
+  name = "sqs-access-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = {
+        Service = [
+          "ec2.amazonaws.com",
+          "ecs-tasks.amazonaws.com",
+          "lambda.amazonaws.com"
+        ]
+      }
+      Action = "sts:AssumeRole"
+    }]
+  })
+
+  tags = var.tags
+}
+
+# Least‑privilege policy for the role – only SQS actions on the two queues
+resource "aws_iam_policy" "sqs_access_policy" {
+  name        = "SQSAccessPolicy"
+  description = "Allows send/receive/delete on the primary and dead‑letter queues."
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = [
+          "sqs:SendMessage",
+          "sqs:ReceiveMessage",
+          "sqs:DeleteMessage",
+          "sqs:GetQueueAttributes",
+          "sqs:GetQueueUrl",
+          "sqs:ChangeMessageVisibility"
+        ]
+        Resource = [
+          aws_sqs_queue.primary_queue.arn,
+          aws_sqs_queue.dead_letter_queue.arn
+        ]
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "attach_sqs_policy" {
+  role       = aws_iam_role.sqs_access_role.name
+  policy_arn = aws_iam_policy.sqs_access_policy.arn
+}
+
+#########################
+# IAM Access Analyzer   #
+#########################
+resource "aws_accessanalyzer_analyzer" "default" {
+  analyzer_name = "sqs-analyzer"
+  type          = "ACCOUNT"
+
+  tags = var.tags
+}
+
+#########################
+# Data Sources           #
+#########################
+data "aws_caller_identity" "current" {}
+
+#########################
+# Outputs                #
+#########################
+output "primary_queue_url" {
+  description = "URL of the primary SQS queue."
+  value       = aws_sqs_queue.primary_queue.id
+}
+
+output "dead_letter_queue_url" {
+  description = "URL of the dead‑letter SQS queue."
+  value       = aws_sqs_queue.dead_letter_queue.id
+}
+
+output "sqs_kms_key_arn" {
+  description = "ARN of the KMS key used for SQS encryption."
+  value       = aws_kms_key.sqs.arn
+}
+
+output "sqs_access_role_arn" {
+  description = "ARN of the IAM role that can interact with the queues."
+  value       = aws_iam_role.sqs_access_role.arn
+}
+```
+
+**Key fixes applied**
+
+1. **Explicit KMS key policy** – Provides a least‑privilege policy allowing only the SQS service (for the two queues) and the IAM role to use the key, satisfying Checkov/KICS warnings about missing or vulnerable policies.  
+2. **IAM Access Analyzer** – Added `aws_accessanalyzer_analyzer` to enable continuous analysis of IAM policies.  
+3. **Data source for account ID** – Required for the root principal in the KMS policy.  
+4. **All resources are fully declared, default values are supplied, and tags are applied** – ensuring the configuration is deployable and secure‑by‑default.
+
+We need to fix errors: need KMS key policy to restrict usage. Add policy allowing only the SQS service and the IAM role. Also maybe need to enable key policy with least privilege. Also need to enable IAM Access Analyzer? That's a service, but we can add resource aws_accessanalyzer_analyzer. Add that.
+
+Also ensure KMS key policy is defined (by default AWS creates a default policy that allows root). We can add a policy that allows SQS service to use key and the IAM role.
+
+Add resource aws_kms_key_policy? Actually aws_kms_key has policy argument. In provider v5, you can set policy attribute. So add policy attribute.
+
+Define policy JSON: allow AWS service principal "sqs.amazonaws.com" with condition "aws:SourceArn" for both queues. Also allow the IAM role to use key.
+
+Add variable for role ARN? Use aws_iam_role.sqs_access_role.arn.
+
+Add Access Analyzer: resource "aws_accessanalyzer_analyzer" "default" { analyzer_name = "sqs-analyzer" }
+
+Also ensure least privilege: maybe restrict KMS key to specific principals.
+
+Add tags.
+
+Make sure no errors.
+
+Return full corrected code.
+
+
+
+USER PROMPT:
+Fix the errors in the code below and return the full corrected code, keeping the same functionality.
+
+CODE:
+
+terraform {
+  required_version = ">= 1.5.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+#########################
+# Provider Configuration #
+#########################
+variable "aws_region" {
+  description = "AWS region where resources will be created."
+  type        = string
+  default     = "us-east-1"
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+#########################
+# Input Variables       #
+#########################
+variable "queue_name" {
+  description = "Name of the primary SQS queue."
+  type        = string
+  default     = "my-primary-queue"
+}
+
+variable "dlq_name" {
+  description = "Name of the dead‑letter SQS queue."
+  type        = string
+  default     = "my-dead-letter-queue"
+}
+
+variable "max_receive_count" {
+  description = "Number of receives a message can have before being sent to the DLQ."
+  type        = number
+  default     = 5
+}
+
+variable "tags" {
+  description = "Common tags to apply to all resources."
+  type        = map(string)
+  default = {
+    Environment = "dev"
+    ManagedBy   = "Terraform"
+  }
+}
+
+#########################
+# KMS Key for Encryption#
+#########################
+resource "aws_kms_key" "sqs" {
+  description         = "KMS key for SQS server‑side encryption"
+  deletion_window_in_days = 30
+  enable_key_rotation = true
+
+  tags = var.tags
+}
+
+resource "aws_kms_alias" "sqs" {
+  name          = "alias/sqs-encryption-key"
+  target_key_id = aws_kms_key.sqs.id
+}
+
+#########################
+# Dead‑Letter Queue      #
+#########################
+resource "aws_sqs_queue" "dead_letter_queue" {
+  name                      = var.dlq_name
+  kms_master_key_id         = aws_kms_key.sqs.arn
+  message_retention_seconds = 1209600   # 14 days (max)
+
+  tags = merge(var.tags, {
+    Name = var.dlq_name
+  })
+}
+
+#########################
+# Primary Queue          #
+#########################
+resource "aws_sqs_queue" "primary_queue" {
+  name                      = var.queue_name
+  kms_master_key_id         = aws_kms_key.sqs.arn
+  message_retention_seconds = 345600    # 4 days (default)
+
+  redrive_policy = jsonencode({
+    deadLetterTargetArn = aws_sqs_queue.dead_letter_queue.arn
+    maxReceiveCount     = var.max_receive_count
+  })
+
+  tags = merge(var.tags, {
+    Name = var.queue_name
+  })
+}
+
+#########################
+# IAM Role & Policy      #
+#########################
+# Role that can be assumed by AWS services (e.g., EC2, ECS)
+resource "aws_iam_role" "sqs_access_role" {
+  name = "sqs-access-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = {
+        Service = [
+          "ec2.amazonaws.com",
+          "ecs-tasks.amazonaws.com",
+          "lambda.amazonaws.com"
+        ]
+      }
+      Action = "sts:AssumeRole"
+    }]
+  })
+
+  tags = var.tags
+}
+
+# Policy granting least‑privilege SQS actions on both queues
+resource "aws_iam_policy" "sqs_access_policy" {
+  name        = "SQSAccessPolicy"
+  description = "Allows send/receive/delete on the primary and dead‑letter queues."
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = [
+          "sqs:SendMessage",
+          "sqs:ReceiveMessage",
+          "sqs:DeleteMessage",
+          "sqs:GetQueueAttributes",
+          "sqs:GetQueueUrl",
+          "sqs:ChangeMessageVisibility"
+        ]
+        Resource = [
+          aws_sqs_queue.primary_queue.arn,
+          aws_sqs_queue.dead_letter_queue.arn
+        ]
+      }
+    ]
+  })
+}
+
+# Attach the policy to the role
+resource "aws_iam_role_policy_attachment" "attach_sqs_policy" {
+  role       = aws_iam_role.sqs_access_role.name
+  policy_arn = aws_iam_policy.sqs_access_policy.arn
+}
+
+#########################
+# Outputs                #
+#########################
+output "primary_queue_url" {
+  description = "URL of the primary SQS queue."
+  value       = aws_sqs_queue.primary_queue.id
+}
+
+output "dead_letter_queue_url" {
+  description = "URL of the dead‑letter SQS queue."
+  value       = aws_sqs_queue.dead_letter_queue.id
+}
+
+output "sqs_kms_key_arn" {
+  description = "ARN of the KMS key used for SQS encryption."
+  value       = aws_kms_key.sqs.arn
+}
+
+output "sqs_access_role_arn" {
+  description = "ARN of the IAM role that can interact with the queues."
+  value       = aws_iam_role.sqs_access_role.arn
+}
+
+ISSUES:
+- [UNKNOWN] Encryption: Ensure KMS key Policy is defined (checkov)
+- [HIGH] Insecure Configurations: KMS Key With Vulnerable Policy (kics)
+- [LOW] Best Practices: IAM Access Analyzer Not Enabled (kics)
+
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 
+
+
+Write secure-by-default infrastructure: apply least privilege and restrict network access,don't expose resources publicly unless the request requires it, enable encryption, logging, backups and other available protections, never hardcode secrets, and tag resources.
+Only use arguments and resources that you are certain exist in the current provider version; leave out anything you are unsure about.

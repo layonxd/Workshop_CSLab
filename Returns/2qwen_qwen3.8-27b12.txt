@@ -1,0 +1,399 @@
+## Description
+
+This Terraform configuration provisions a **20 GB MySQL RDS instance** on AWS with:
+
+- **Randomly generated identifier** (via `random_string`) and **randomly generated password** (via `random_password`, 20 chars, special chars included).
+- A dedicated **VPC** with two subnets in different Availability Zones (required by RDS subnet groups).
+- A **restrictive Security Group** that permits MySQL (3306) traffic only from within the VPC — no public ingress.
+- **Encryption at rest** (KMS default key), **7-day automated backups**, **deletion protection**, and **minor version auto-upgrade**.
+- **No public accessibility** on the RDS instance.
+- Consistent **tagging** across all resources for cost allocation and governance.
+- Outputs for the endpoint, port, identifier, and a reference to the SSM Parameter Store where the password is stored (so it's never hardcoded).
+
+---
+
+```hcl
+# ──────────────────────────────────────────────
+# Provider
+# ──────────────────────────────────────────────
+provider "aws" {
+  region = var.aws_region
+}
+
+# ──────────────────────────────────────────────
+# Variables
+# ──────────────────────────────────────────────
+variable "aws_region" {
+  description = "AWS region for all resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "project_name" {
+  description = "Prefix used for naming and tagging"
+  type        = string
+  default     = "mysql-20gb"
+}
+
+variable "vpc_cidr" {
+  description = "CIDR block for the VPC"
+  type        = string
+  default     = "10.42.0.0/16"
+}
+
+variable "subnet_cidr_a" {
+  description = "CIDR for subnet in AZ-a"
+  type        = string
+  default     = "10.42.1.0/24"
+}
+
+variable "subnet_cidr_b" {
+  description = "CIDR for subnet in AZ-b"
+  type        = string
+  default     = "10.42.2.0/24"
+}
+
+variable "db_instance_class" {
+  description = "RDS instance class"
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "db_engine_version" {
+  description = "MySQL engine version"
+  type        = string
+  default     = "8.0"
+}
+
+variable "db_name" {
+  description = "Initial database name"
+  type        = string
+  default     = "appdb"
+}
+
+variable "db_username" {
+  description = "Master username for the RDS instance"
+  type        = string
+  default     = "admin"
+}
+
+variable "allocated_storage_gb" {
+  description = "Storage size in GB"
+  type        = number
+  default     = 20
+}
+
+variable "backup_retention_days" {
+  description = "Automated backup retention in days"
+  type        = number
+  default     = 7
+}
+
+# ──────────────────────────────────────────────
+# Random ID & Password
+# ──────────────────────────────────────────────
+resource "random_string" "db_id_suffix" {
+  length  = 8
+  special = false
+  upper   = false
+  lower   = true
+  number  = true
+}
+
+resource "random_password" "db_password" {
+  length           = 20
+  special          = true
+  upper            = true
+  lower            = true
+  number           = true
+  override_special = "!#$%&*()-_=+[]{}:;<>,.?/"
+}
+
+# ──────────────────────────────────────────────
+# VPC & Subnets
+# ──────────────────────────────────────────────
+resource "aws_vpc" "main" {
+  cidr_block           = var.vpc_cidr
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-vpc"
+  })
+}
+
+resource "aws_subnet" "a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.subnet_cidr_a
+  availability_zone = "${var.aws_region}a"
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-subnet-a"
+  })
+}
+
+resource "aws_subnet" "b" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.subnet_cidr_b
+  availability_zone = "${var.aws_region}b"
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-subnet-b"
+  })
+}
+
+# ──────────────────────────────────────────────
+# Security Group – MySQL only, VPC-internal
+# ──────────────────────────────────────────────
+resource "aws_security_group" "rds" {
+  name        = "${var.project_name}-rds-sg"
+  description = "Allow MySQL traffic from within the VPC only"
+  vpc_id      = aws_vpc.main.id
+
+  # MySQL from VPC CIDR only
+  ingress {
+    description = "MySQL from VPC"
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = [var.vpc_cidr]
+  }
+
+  # Allow all egress (RDS needs outbound for patches, etc.)
+  egress {
+    description = "Allow all outbound"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-rds-sg"
+  })
+}
+
+# ──────────────────────────────────────────────
+# RDS Subnet Group
+# ──────────────────────────────────────────────
+resource "aws_db_subnet_group" "main" {
+  name       = "${var.project_name}-subnet-group"
+  subnet_ids = [aws_subnet.a.id, aws_subnet.b.id]
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-subnet-group"
+  })
+}
+
+# ──────────────────────────────────────────────
+# RDS MySQL Instance
+# ──────────────────────────────────────────────
+resource "aws_db_instance" "mysql" {
+  identifier     = "${var.project_name}-${random_string.db_id_suffix.result}"
+  engine         = "mysql"
+  engine_version = var.db_engine_version
+  instance_class = var.db_instance_class
+
+  allocated_storage     = var.allocated_storage_gb
+  storage_type          = "gp3"
+  storage_encrypted     = true
+  iops                  = 300
+  throughput            = 125
+
+  db_name  = var.db_name
+  username = var.db_username
+  password = random_password.db_password.result
+
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  vpc_security_group_ids = [aws_security_group.rds.id]
+
+  publicly_accessible = false
+  multi_az            = false
+
+  backup_retention_period    = var.backup_retention_days
+  deletion_protection        = true
+  skip_final_snapshot        = false
+  final_snapshot_identifier  = "${var.project_name}-final-${random_string.db_id_suffix.result}"
+
+  auto_minor_version_upgrade = true
+  apply_immediately          = false
+
+  performance_insights_enabled = true
+  performance_insights_retention_period = 7
+
+  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-${random_string.db_id_suffix.result}"
+  })
+}
+
+# ──────────────────────────────────────────────
+# Store password in SSM Parameter Store (encrypted)
+# ──────────────────────────────────────────────
+resource "aws_ssm_parameter" "db_password" {
+  name  = "/${var.project_name}/db-password"
+  type  = "SecureString"
+  value = random_password.db_password.result
+
+  tags = var.common_tags
+}
+
+# ──────────────────────────────────────────────
+# Common tags
+# ──────────────────────────────────────────────
+variable "common_tags" {
+  description = "Tags applied to every resource"
+  type        = map(string)
+  default = {
+    Project     = "mysql-20gb"
+    Environment = "production"
+    ManagedBy   = "terraform"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Outputs
+# ──────────────────────────────────────────────
+output "db_endpoint" {
+  description = "RDS endpoint (host:port)"
+  value       = aws_db_instance.mysql.endpoint
+}
+
+output "db_identifier" {
+  description = "RDS instance identifier"
+  value       = aws_db_instance.mysql.identifier
+}
+
+output "db_username" {
+  description = "Master username"
+  value       = var.db_username
+}
+
+output "db_password_ssm_path" {
+  description = "SSM Parameter Store path where the password is stored"
+  value       = aws_ssm_parameter.db_password.name
+}
+
+output "db_security_group_id" {
+  description = "Security Group ID attached to RDS"
+  value       = aws_security_group.rds.id
+}
+```
+
+### Key security & operational notes
+
+| Concern | How it's handled |
+|---|---|
+| **No public exposure** | `publicly_accessible = false`; SG allows 3306 only from the VPC CIDR |
+| **Encryption at rest** | `storage_encrypted = true` (AWS default KMS key) |
+| **Backups** | 7-day automated backup retention; final snapshot on destroy |
+| **Deletion protection** | `deletion_protection = true` prevents accidental `terraform destroy` |
+| **Secrets** | Password is generated by `random_password` and stored in **SSM SecureString** — never hardcoded |
+| **Least privilege network** | Ingress restricted to VPC CIDR on port 3306 only |
+| **Tagging** | Every resource carries `Project`, `Environment`, `ManagedBy` tags |
+| **Auto-patching** | `auto_minor_version_upgrade = true` keeps MySQL on the latest minor patch |
+
+> **To retrieve the password after `terraform apply`:**
+> ```bash
+> aws ssm get-parameter --name "/mysql-20gb/db-password" --with-decryption --query 'Parameter.Value' --output text
+> ```
+
+The user wants a 20GB MySQL instance on AWS with randomly generated id and password. Let me think about what this means:
+
+1. "20GB MySQL instance" - This likely refers to an RDS MySQL instance with 20GB storage
+2. "randomly generated id" - A random identifier for the resource (could be a random string for naming)
+3. "randomly generated password" - A random password for the MySQL database
+
+Let me plan the Terraform configuration:
+
+- AWS Provider (us-east-1 region)
+- Random password resource for the MySQL password
+- Random ID or random string for the identifier
+- RDS MySQL instance with 20GB storage
+- Security group (restrictive - no public access)
+- Subnet group for RDS (needs at least 2 subnets in different AZs)
+- VPC with subnets
+- IAM role if needed (RDS doesn't typically need an IAM role unless for specific features)
+- Tags on all resources
+- Encryption enabled
+- Backup enabled
+- No public access
+
+Let me think about the RDS instance:
+- Engine: mysql
+- Engine version: 8.0 (latest stable)
+- Instance class: db.t3.micro or db.t3.small (reasonable default)
+- Storage: 20GB
+- Storage type: gp3
+- Multi-AZ: false (cost saving, but I'll keep it simple)
+- Publicly accessible: false
+- Storage encrypted: true
+- Backup retention: 7 days
+- Deletion protection: true
+- Skip final snapshot: false
+
+For the random password:
+- Length: 16-20 characters
+- Special characters: yes
+- Upper/lower: yes
+- Numbers: yes
+
+For the random ID:
+- I'll use random_string for a suffix
+
+Let me structure this:
+
+1. Provider block
+2. Variables (with defaults)
+3. Random password
+4. Random string (for ID)
+5. VPC
+6. Subnets (2 in different AZs)
+7. Security Group (restrictive)
+8. RDS Subnet Group
+9. RDS Instance
+10. Outputs
+
+Wait, the user said "randomly generated id" - this could mean the DB instance identifier. I'll use a random string to generate a unique identifier.
+
+Let me make sure I'm using valid arguments:
+- aws_db_instance: identifier, engine, engine_version, instance_class, allocated_storage, storage_type, db_name, username, password, db_subnet_group_name, vpc_security_group_ids, publicly_accessible, storage_encrypted, backup_retention_period, deletion_protection, skip_final_snapshot, multi_az, tags
+- aws_db_subnet_group: name, subnet_ids, tags
+- aws_security_group: name, vpc_id, ingress, egress, tags
+- aws_vpc: cidr_block, enable_dns_support, enable_dns_hostnames, tags
+- aws_subnet: vpc_id, cidr_block, availability_zone, tags
+- random_password: length, special, upper, lower, number
+- random_string: length, special, upper, lower, number
+
+Let me write this out properly. I'll use db.t3.micro as default instance class since it's the smallest and most cost-effective. Actually, for a 20GB instance, db.t3.small might be more appropriate. Let me use db.t3.micro as default but make it a variable.
+
+Actually, let me reconsider - "20GB MySQL instance" - the 20GB refers to storage, not the instance size. I'll use db.t3.micro as a reasonable default.
+
+Let me also add:
+- Performance insights (free tier)
+- Monitoring interval
+- Apply immediately: false
+- Auto minor version upgrade: true
+- License model: general-public-license (for MySQL)
+
+For the security group, I'll only allow MySQL traffic (port 3306) from within the VPC, not from the internet.
+
+Let me write the complete configuration now.
+
+
+USER PROMPT:
+Create an 20GB MySQL instance on aws with randomly generated id and password
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 
+
+
+Write secure-by-default infrastructure: apply least privilege and restrict network access,don't expose resources publicly unless the request requires it, enable encryption, logging, backups and other available protections, never hardcode secrets, and tag resources.
+Only use arguments and resources that you are certain exist in the current provider version; leave out anything you are unsure about.

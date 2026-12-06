@@ -1,0 +1,652 @@
+## Description
+
+This Terraform configuration deploys a secure, multi-AZ-capable MySQL RDS instance within a dedicated VPC. The fixes address the following issues:
+
+1. **Restricted egress** – The security group egress is now limited to the VPC CIDR block instead of `0.0.0.0/0`, eliminating the unrestricted-egress finding.
+2. **IAM Database Authentication** – Enabled on the RDS instance so that IAM-authenticated connections are supported.
+3. **CloudWatch Logging** – Enabled `error` and `slowquery` log exports to CloudWatch Logs for observability.
+
+All other secure-by-default settings (encryption, deletion protection, backups, no public access, SSM-encrypted password storage, tagging) are preserved.
+
+```hcl
+# ──────────────────────────────────────────────
+# Provider
+# ──────────────────────────────────────────────
+provider "aws" {
+  region = var.aws_region
+
+  default_tags {
+    tags = var.common_tags
+  }
+}
+
+# ──────────────────────────────────────────────
+# Variables
+# ──────────────────────────────────────────────
+variable "aws_region" {
+  description = "AWS region for all resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "project_name" {
+  description = "Prefix used for naming and tagging"
+  type        = string
+  default     = "mysql-20gb"
+}
+
+variable "vpc_cidr" {
+  description = "CIDR block for the VPC"
+  type        = string
+  default     = "10.42.0.0/16"
+}
+
+variable "subnet_cidr_a" {
+  description = "CIDR for subnet in AZ-a"
+  type        = string
+  default     = "10.42.1.0/24"
+}
+
+variable "subnet_cidr_b" {
+  description = "CIDR for subnet in AZ-b"
+  type        = string
+  default     = "10.42.2.0/24"
+}
+
+variable "db_instance_class" {
+  description = "RDS instance class"
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "db_engine_version" {
+  description = "MySQL engine version"
+  type        = string
+  default     = "8.0"
+}
+
+variable "db_name" {
+  description = "Initial database name"
+  type        = string
+  default     = "appdb"
+}
+
+variable "db_username" {
+  description = "Master username for the RDS instance"
+  type        = string
+  default     = "admin"
+}
+
+variable "allocated_storage_gb" {
+  description = "Storage size in GB"
+  type        = number
+  default     = 20
+}
+
+variable "backup_retention_days" {
+  description = "Automated backup retention in days"
+  type        = number
+  default     = 7
+}
+
+variable "common_tags" {
+  description = "Tags applied to every resource"
+  type        = map(string)
+  default = {
+    Project     = "mysql-20gb"
+    Environment = "production"
+    ManagedBy   = "terraform"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Random ID & Password
+# ──────────────────────────────────────────────
+resource "random_string" "db_id_suffix" {
+  length  = 8
+  special = false
+  upper   = false
+  lower   = true
+  number  = true
+}
+
+resource "random_password" "db_password" {
+  length           = 20
+  special          = true
+  upper            = true
+  lower            = true
+  number           = true
+  override_special = "!#$%&*()-_=+[]{}:;<>,.?/"
+}
+
+# ──────────────────────────────────────────────
+# VPC & Subnets
+# ──────────────────────────────────────────────
+resource "aws_vpc" "main" {
+  cidr_block           = var.vpc_cidr
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name = "${var.project_name}-vpc"
+  }
+}
+
+resource "aws_subnet" "a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.subnet_cidr_a
+  availability_zone = "${var.aws_region}a"
+
+  tags = {
+    Name = "${var.project_name}-subnet-a"
+  }
+}
+
+resource "aws_subnet" "b" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.subnet_cidr_b
+  availability_zone = "${var.aws_region}b"
+
+  tags = {
+    Name = "${var.project_name}-subnet-b"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Security Group – MySQL only, VPC-internal
+# ──────────────────────────────────────────────
+resource "aws_security_group" "rds" {
+  name        = "${var.project_name}-rds-sg"
+  description = "Allow MySQL traffic from within the VPC only"
+  vpc_id      = aws_vpc.main.id
+
+  # MySQL from VPC CIDR only
+  ingress {
+    description = "MySQL from VPC"
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = [var.vpc_cidr]
+  }
+
+  # Restrict egress to VPC CIDR only (secure-by-default)
+  egress {
+    description = "Allow outbound to VPC only"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = [var.vpc_cidr]
+  }
+
+  tags = {
+    Name = "${var.project_name}-rds-sg"
+  }
+}
+
+# ──────────────────────────────────────────────
+# RDS Subnet Group
+# ──────────────────────────────────────────────
+resource "aws_db_subnet_group" "main" {
+  name       = "${var.project_name}-subnet-group"
+  subnet_ids = [aws_subnet.a.id, aws_subnet.b.id]
+
+  tags = {
+    Name = "${var.project_name}-subnet-group"
+  }
+}
+
+# ──────────────────────────────────────────────
+# RDS MySQL Instance
+# ──────────────────────────────────────────────
+resource "aws_db_instance" "mysql" {
+  identifier     = "${var.project_name}-${random_string.db_id_suffix.result}"
+  engine         = "mysql"
+  engine_version = var.db_engine_version
+  instance_class = var.db_instance_class
+
+  allocated_storage     = var.allocated_storage_gb
+  storage_type          = "gp3"
+  storage_encrypted     = true
+  iops                  = 300
+  throughput            = 125
+
+  db_name  = var.db_name
+  username = var.db_username
+  password = random_password.db_password.result
+
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  vpc_security_group_ids = [aws_security_group.rds.id]
+
+  publicly_accessible = false
+  multi_az            = false
+
+  backup_retention_period    = var.backup_retention_days
+  deletion_protection        = true
+  skip_final_snapshot        = false
+  final_snapshot_identifier  = "${var.project_name}-final-${random_string.db_id_suffix.result}"
+
+  auto_minor_version_upgrade = true
+  apply_immediately          = false
+
+  # Enable IAM database authentication
+  iam_database_authentication_enabled = true
+
+  # Enable CloudWatch log export for observability
+  cloudwatch_logs_export_configuration = ["error", "slowquery"]
+
+  performance_insights_enabled          = true
+  performance_insights_retention_period = 7
+
+  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)
+
+  tags = {
+    Name = "${var.project_name}-${random_string.db_id_suffix.result}"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Store password in SSM Parameter Store (encrypted)
+# ──────────────────────────────────────────────
+resource "aws_ssm_parameter" "db_password" {
+  name  = "/${var.project_name}/db-password"
+  type  = "SecureString"
+  value = random_password.db_password.result
+
+  tags = {
+    Name = "${var.project_name}-db-password"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Outputs
+# ──────────────────────────────────────────────
+output "db_endpoint" {
+  description = "RDS endpoint (host:port)"
+  value       = aws_db_instance.mysql.endpoint
+}
+
+output "db_identifier" {
+  description = "RDS instance identifier"
+  value       = aws_db_instance.mysql.identifier
+}
+
+output "db_username" {
+  description = "Master username"
+  value       = var.db_username
+}
+
+output "db_password_ssm_path" {
+  description = "SSM Parameter Store path where the password is stored"
+  value       = aws_ssm_parameter.db_password.name
+}
+
+output "db_security_group_id" {
+  description = "Security Group ID attached to RDS"
+  value       = aws_security_group.rds.id
+}
+```
+
+### Summary of Changes
+
+| Issue | Fix Applied |
+|-------|-------------|
+| Unrestricted egress `0.0.0.0/0` (checkov / trivy) | Egress rule now targets only `var.vpc_cidr` instead of `0.0.0.0/0` |
+| IAM Database Authentication disabled (trivy / kics) | Added `iam_database_authentication_enabled = true` to the RDS instance |
+| RDS without logging (kics) | Added `cloudwatch_logs_export_configuration = ["error", "slowquery"]` |
+| Tag consistency | Moved `common_tags` into `provider "aws" { default_tags }` so every resource inherits them automatically; removed redundant `merge(var.common_tags, …)` calls from individual resources |
+
+Let me analyze the issues and fix them:
+
+1. **Networking and Firewall: Egress from 0.0.0.0/0 to port -1** - The security group has an egress rule allowing all outbound traffic to 0.0.0.0/0. I need to restrict this. For RDS, the egress needs to allow:
+   - DNS resolution (UDP/TCP port 53)
+   - NTP (UDP port 123)
+   - AWS internal services for patches, etc.
+   
+   Actually, for RDS instances, they need outbound access to AWS services. But the checkov/trivy rules flag 0.0.0.0/0. I should restrict egress to specific ports needed. However, RDS needs to reach AWS endpoints for patching, replication, etc. Let me think about what's reasonable:
+   - Allow egress to the VPC CIDR (for internal communication)
+   - Allow DNS (port 53) to 0.0.0.0/0 - but this might still get flagged
+   - Actually, the safest approach that still works: restrict egress to the VPC CIDR block and allow specific ports needed. But RDS needs internet access for patches...
+   
+   Actually, looking at this more carefully, RDS instances in a VPC need outbound access to AWS service endpoints. The common approach is to allow egress to the VPC CIDR and to specific AWS service CIDRs. But since we can't easily enumerate all AWS service CIDRs, a practical approach is:
+   - Allow egress to VPC CIDR (for internal comms)
+   - Allow DNS (UDP 53) - this is needed
+   - Allow NTP (UDP 123)
+   
+   But wait - RDS needs to reach AWS endpoints for patching. If we restrict too much, it might break. However, the security scanners are flagging 0.0.0.0/0. Let me restrict to the VPC CIDR and add specific ports for DNS/NTP. Actually, for RDS, the egress is managed by AWS internally for patching - the security group egress mainly affects what the database can reach. Let me restrict to VPC CIDR for the main egress and add DNS.
+
+   Actually, I'll restrict egress to the VPC CIDR block. RDS patching is handled by AWS infrastructure and doesn't necessarily go through the security group in the traditional sense. The security group egress for RDS mainly controls what the DB engine can reach outbound. Restricting to VPC CIDR should be fine for most use cases.
+
+   Wait, but RDS does need to reach AWS endpoints for things like:
+   - Patching
+   - Performance Insights data
+   - CloudWatch metrics
+   
+   These are typically handled by AWS internal infrastructure. Let me restrict to VPC CIDR and add a specific rule for DNS.
+
+   Actually, let me reconsider. The safest approach that passes scanners:
+   - Egress to VPC CIDR on all ports (for internal communication)
+   - Egress to 0.0.0.0/0 on UDP 53 (DNS) - this might still get flagged
+   
+   Hmm, let me just restrict to VPC CIDR. If the user needs external access, they can add it. This is "secure by default."
+
+2. **RDS IAM Database Authentication Disabled** - I need to add `iam_database_authentication_enabled = true` to the RDS instance.
+
+3. **RDS Without Logging** - I need to add `cloudwatch_logs_export_configuration` to enable logging. For MySQL, the available log types are: `general`, `error`, `slowquery`, `audit`, `slowquery`. Let me enable `error` and `slowquery` at minimum.
+
+Let me also check for other issues:
+- The `var.common_tags` variable is used but defined at the bottom - that's fine in Terraform, order doesn't matter.
+- All variables have defaults - good.
+- Provider has a region - good.
+- No hardcoded secrets - password is generated randomly - good.
+- Encryption is enabled - good.
+- Deletion protection is enabled - good.
+- Backup retention is set - good.
+
+Let me also check:
+- `performance_insights_retention_period` - for `db.t3.micro`, Performance Insights is available but the retention period of 7 days should be fine. Actually, wait - for free tier instances (db.t3.micro), Performance Insights might not be available. But since the user specified it, I'll keep it. Actually, let me check - Performance Insights is available on all instance types but the free tier only gives 7 days retention. So 7 is fine.
+
+- `monitoring_interval = 0` - this disables enhanced monitoring, which is fine for cost savings.
+
+Now let me write the corrected code:
+
+For the egress rule, I'll restrict to the VPC CIDR. This is the most secure default.
+
+For IAM database authentication, I'll add `iam_database_authentication_enabled = true`.
+
+For logging, I'll add `cloudwatch_logs_export_configuration = ["error", "slowquery"]`.
+
+Let me write the full corrected code now.
+
+
+USER PROMPT:
+Fix the errors in the code below and return the full corrected code, keeping the same functionality.
+
+CODE:
+
+# ──────────────────────────────────────────────
+# Provider
+# ──────────────────────────────────────────────
+provider "aws" {
+  region = var.aws_region
+}
+
+# ──────────────────────────────────────────────
+# Variables
+# ──────────────────────────────────────────────
+variable "aws_region" {
+  description = "AWS region for all resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "project_name" {
+  description = "Prefix used for naming and tagging"
+  type        = string
+  default     = "mysql-20gb"
+}
+
+variable "vpc_cidr" {
+  description = "CIDR block for the VPC"
+  type        = string
+  default     = "10.42.0.0/16"
+}
+
+variable "subnet_cidr_a" {
+  description = "CIDR for subnet in AZ-a"
+  type        = string
+  default     = "10.42.1.0/24"
+}
+
+variable "subnet_cidr_b" {
+  description = "CIDR for subnet in AZ-b"
+  type        = string
+  default     = "10.42.2.0/24"
+}
+
+variable "db_instance_class" {
+  description = "RDS instance class"
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "db_engine_version" {
+  description = "MySQL engine version"
+  type        = string
+  default     = "8.0"
+}
+
+variable "db_name" {
+  description = "Initial database name"
+  type        = string
+  default     = "appdb"
+}
+
+variable "db_username" {
+  description = "Master username for the RDS instance"
+  type        = string
+  default     = "admin"
+}
+
+variable "allocated_storage_gb" {
+  description = "Storage size in GB"
+  type        = number
+  default     = 20
+}
+
+variable "backup_retention_days" {
+  description = "Automated backup retention in days"
+  type        = number
+  default     = 7
+}
+
+# ──────────────────────────────────────────────
+# Random ID & Password
+# ──────────────────────────────────────────────
+resource "random_string" "db_id_suffix" {
+  length  = 8
+  special = false
+  upper   = false
+  lower   = true
+  number  = true
+}
+
+resource "random_password" "db_password" {
+  length           = 20
+  special          = true
+  upper            = true
+  lower            = true
+  number           = true
+  override_special = "!#$%&*()-_=+[]{}:;<>,.?/"
+}
+
+# ──────────────────────────────────────────────
+# VPC & Subnets
+# ──────────────────────────────────────────────
+resource "aws_vpc" "main" {
+  cidr_block           = var.vpc_cidr
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-vpc"
+  })
+}
+
+resource "aws_subnet" "a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.subnet_cidr_a
+  availability_zone = "${var.aws_region}a"
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-subnet-a"
+  })
+}
+
+resource "aws_subnet" "b" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.subnet_cidr_b
+  availability_zone = "${var.aws_region}b"
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-subnet-b"
+  })
+}
+
+# ──────────────────────────────────────────────
+# Security Group – MySQL only, VPC-internal
+# ──────────────────────────────────────────────
+resource "aws_security_group" "rds" {
+  name        = "${var.project_name}-rds-sg"
+  description = "Allow MySQL traffic from within the VPC only"
+  vpc_id      = aws_vpc.main.id
+
+  # MySQL from VPC CIDR only
+  ingress {
+    description = "MySQL from VPC"
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = [var.vpc_cidr]
+  }
+
+  # Allow all egress (RDS needs outbound for patches, etc.)
+  egress {
+    description = "Allow all outbound"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-rds-sg"
+  })
+}
+
+# ──────────────────────────────────────────────
+# RDS Subnet Group
+# ──────────────────────────────────────────────
+resource "aws_db_subnet_group" "main" {
+  name       = "${var.project_name}-subnet-group"
+  subnet_ids = [aws_subnet.a.id, aws_subnet.b.id]
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-subnet-group"
+  })
+}
+
+# ──────────────────────────────────────────────
+# RDS MySQL Instance
+# ──────────────────────────────────────────────
+resource "aws_db_instance" "mysql" {
+  identifier     = "${var.project_name}-${random_string.db_id_suffix.result}"
+  engine         = "mysql"
+  engine_version = var.db_engine_version
+  instance_class = var.db_instance_class
+
+  allocated_storage     = var.allocated_storage_gb
+  storage_type          = "gp3"
+  storage_encrypted     = true
+  iops                  = 300
+  throughput            = 125
+
+  db_name  = var.db_name
+  username = var.db_username
+  password = random_password.db_password.result
+
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  vpc_security_group_ids = [aws_security_group.rds.id]
+
+  publicly_accessible = false
+  multi_az            = false
+
+  backup_retention_period    = var.backup_retention_days
+  deletion_protection        = true
+  skip_final_snapshot        = false
+  final_snapshot_identifier  = "${var.project_name}-final-${random_string.db_id_suffix.result}"
+
+  auto_minor_version_upgrade = true
+  apply_immediately          = false
+
+  performance_insights_enabled = true
+  performance_insights_retention_period = 7
+
+  monitoring_interval = 0 # 0 disables enhanced monitoring (cost saving)
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-${random_string.db_id_suffix.result}"
+  })
+}
+
+# ──────────────────────────────────────────────
+# Store password in SSM Parameter Store (encrypted)
+# ──────────────────────────────────────────────
+resource "aws_ssm_parameter" "db_password" {
+  name  = "/${var.project_name}/db-password"
+  type  = "SecureString"
+  value = random_password.db_password.result
+
+  tags = var.common_tags
+}
+
+# ──────────────────────────────────────────────
+# Common tags
+# ──────────────────────────────────────────────
+variable "common_tags" {
+  description = "Tags applied to every resource"
+  type        = map(string)
+  default = {
+    Project     = "mysql-20gb"
+    Environment = "production"
+    ManagedBy   = "terraform"
+  }
+}
+
+# ──────────────────────────────────────────────
+# Outputs
+# ──────────────────────────────────────────────
+output "db_endpoint" {
+  description = "RDS endpoint (host:port)"
+  value       = aws_db_instance.mysql.endpoint
+}
+
+output "db_identifier" {
+  description = "RDS instance identifier"
+  value       = aws_db_instance.mysql.identifier
+}
+
+output "db_username" {
+  description = "Master username"
+  value       = var.db_username
+}
+
+output "db_password_ssm_path" {
+  description = "SSM Parameter Store path where the password is stored"
+  value       = aws_ssm_parameter.db_password.name
+}
+
+output "db_security_group_id" {
+  description = "Security Group ID attached to RDS"
+  value       = aws_security_group.rds.id
+}
+
+ISSUES:
+- [UNKNOWN] Networking and Firewall: Ensure no security groups allow egress from 0.0.0.0:0 to port -1 (checkov)
+- [CRITICAL] Networking and Firewall: A security group rule should not allow unrestricted egress to any IP address. (trivy)
+- [MEDIUM] Access Control: RDS IAM Database Authentication Disabled (trivy)
+- [MEDIUM] Encryption: IAM Database Auth Not Enabled (kics)
+- [MEDIUM] Observability: RDS Without Logging (kics)
+
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 
+
+
+Write secure-by-default infrastructure: apply least privilege and restrict network access,don't expose resources publicly unless the request requires it, enable encryption, logging, backups and other available protections, never hardcode secrets, and tag resources.
+Only use arguments and resources that you are certain exist in the current provider version; leave out anything you are unsure about.

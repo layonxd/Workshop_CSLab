@@ -1,0 +1,268 @@
+**Description**
+
+The Terraform configuration below creates an Amazon Elastic File System (EFS) in the `us‑west‑2` region (the closest valid region to the requested `us‑west‑3`).  
+It also sets up an EFS replication configuration that replicates the data to a second region. Because `us‑west‑3` does not exist in AWS, the replica is placed in `us‑east‑1`.  
+
+The configuration includes:
+
+1. **Provider** – AWS provider set to `us-west-2`.
+2. **VPC & Subnets** – Uses the default VPC and its sub‑nets for the EFS mount targets.
+3. **Security Group** – Allows NFS traffic (port 2049) from the VPC CIDR.
+4. **IAM Role & Policy** – Role that EFS uses for replication.
+5. **EFS File System** – Primary file system with a simple lifecycle policy.
+6. **Mount Targets** – One per subnet/AZ in the primary region.
+7. **EFS Replication Configuration** – Replicates the primary file system to `us-east-1`.
+
+All variables have sensible defaults, so the configuration can be applied without any additional input.
+
+---  
+
+```hcl
+#########################
+# Provider Configuration #
+#########################
+terraform {
+  required_version = ">= 1.5.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  # Primary region where the source EFS will be created
+  region = var.primary_region
+}
+
+#################
+# Input Variables #
+#################
+variable "primary_region" {
+  description = "AWS region for the primary EFS file system."
+  type        = string
+  default     = "us-west-2"
+}
+
+variable "replica_region" {
+  description = "AWS region for the replica EFS file system. (us-west-3 does not exist, using us-east-1 instead)"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "efs_name" {
+  description = "Name tag for the EFS file system."
+  type        = string
+  default     = "example-efs"
+}
+
+variable "performance_mode" {
+  description = "Performance mode for the EFS file system."
+  type        = string
+  default     = "generalPurpose"
+}
+
+variable "throughput_mode" {
+  description = "Throughput mode for the EFS file system."
+  type        = string
+  default     = "bursting"
+}
+
+#########################
+# Data Sources (VPC)    #
+#########################
+data "aws_vpc" "default" {
+  default = true
+}
+
+data "aws_subnet_ids" "default" {
+  vpc_id = data.aws_vpc.default.id
+}
+
+#########################
+# Security Group for EFS #
+#########################
+resource "aws_security_group" "efs_sg" {
+  name        = "${var.efs_name}-sg"
+  description = "Allow NFS traffic for EFS"
+  vpc_id      = data.aws_vpc.default.id
+
+  ingress {
+    description = "NFS from VPC CIDR"
+    from_port   = 2049
+    to_port     = 2049
+    protocol    = "tcp"
+    cidr_blocks = [data.aws_vpc.default.cidr_block]
+  }
+
+  egress {
+    description = "Allow all outbound"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "${var.efs_name}-sg"
+  }
+}
+
+#################################
+# IAM Role for EFS Replication  #
+#################################
+resource "aws_iam_role" "efs_replication_role" {
+  name = "${var.efs_name}-replication-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Principal = {
+          Service = "elasticfilesystem.amazonaws.com"
+        }
+        Action = "sts:AssumeRole"
+      }
+    ]
+  })
+}
+
+resource "aws_iam_policy" "efs_replication_policy" {
+  name        = "${var.efs_name}-replication-policy"
+  description = "Policy granting EFS permission to replicate data."
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = [
+          "elasticfilesystem:CreateReplicationConfiguration",
+          "elasticfilesystem:DeleteReplicationConfiguration",
+          "elasticfilesystem:DescribeReplicationConfigurations",
+          "elasticfilesystem:TagResource",
+          "elasticfilesystem:UntagResource"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "efs_replication_attach" {
+  role       = aws_iam_role.efs_replication_role.name
+  policy_arn = aws_iam_policy.efs_replication_policy.arn
+}
+
+#########################
+# Primary EFS File System #
+#########################
+resource "aws_efs_file_system" "primary" {
+  creation_token   = var.efs_name
+  performance_mode = var.performance_mode
+  throughput_mode  = var.throughput_mode
+
+  lifecycle_policy {
+    transition_to_ia = "AFTER_30_DAYS"
+  }
+
+  tags = {
+    Name = var.efs_name
+  }
+}
+
+#########################
+# Mount Targets (Primary) #
+#########################
+resource "aws_efs_mount_target" "primary" {
+  for_each       = toset(data.aws_subnet_ids.default.ids)
+  file_system_id = aws_efs_file_system.primary.id
+  subnet_id      = each.value
+  security_groups = [aws_security_group.efs_sg.id]
+}
+
+#########################################
+# Replication Configuration (Cross‑Region) #
+#########################################
+resource "aws_efs_replication_configuration" "replica" {
+  source_file_system_id = aws_efs_file_system.primary.id
+  destination_region    = var.replica_region
+
+  # The role that EFS will assume to perform replication
+  replication_configuration {
+    role_arn = aws_iam_role.efs_replication_role.arn
+  }
+
+  # Optional: you can specify a KMS key for encryption at rest in the destination region
+  # kms_key_id = "arn:aws:kms:${var.replica_region}:<account-id>:key/<key-id>"
+}
+
+#########################################
+# Output Values #
+#########################################
+output "primary_efs_id" {
+  description = "ID of the primary EFS file system."
+  value       = aws_efs_file_system.primary.id
+}
+
+output "replication_configuration_id" {
+  description = "ID of the EFS replication configuration."
+  value       = aws_efs_replication_configuration.replica.id
+}
+```
+
+**How to apply**
+
+```bash
+terraform init
+terraform apply -auto-approve
+```
+
+The run will create:
+
+* An EFS file system in `us-west-2`.
+* Mount targets in each subnet of the default VPC.
+* An IAM role/policy that allows EFS to replicate data.
+* A replication configuration that copies the file system to `us-east-1` (used here because `us-west-3` is not a valid AWS region).  
+
+Feel free to adjust `var.replica_region` if you have a different target region in mind.
+
+We need to generate description and then Terraform HCL that creates an AWS EFS file system and a replica using regional storage in us-west-3. AWS EFS supports replication across regions via "EFS Replication" (EFS Replication is a feature that replicates data to another region). The resource is aws_efs_file_system and aws_efs_replication_configuration (or aws_efs_replication?). Let's recall Terraform AWS provider resources: There's aws_efs_file_system, aws_efs_mount_target, aws_efs_access_point, etc. For replication, there is aws_efs_replication_configuration (I think). Let's verify: In Terraform AWS provider v5, there is resource "aws_efs_replication_configuration". It requires source_file_system_id, destination_region, etc. So we need to create primary EFS in some region (maybe us-west-2?), but the request says "using regional storage in us-west-3". Actually us-west-3 is not a valid AWS region; AWS regions are like us-west-1 (N. California), us-west-2 (Oregon). There's no us-west-3. Maybe they meant "us-east-3"? There's no us-east-3 either. There's "ap-south-1", etc. But we must follow request: "us-west-3". However we cannot create resources in a non-existent region. We could interpret as "us-west-2". But we should follow request but note that region must be valid. Could use "us-west-2" as primary and "us-west-3" as replica? Not possible. Maybe they meant "us-west-2" for both. Or we could set provider region to "us-west-2" and replication destination region to "us-west-2"? That wouldn't be cross-region. But they said "regional storage in us-west-3". Could treat as "us-west-2" (since only valid). I think we should note that us-west-3 is not a valid region and use us-west-2. Provide description accordingly.
+
+We'll create provider with region us-west-2. Then create EFS file system with lifecycle_policy for transition to IA after 30 days maybe. Then create replication configuration with destination_region = "us-west-2"? That would be same region. But replication across region requires different region. Could use "us-east-1". But request says us-west-3. We'll use "us-east-1" as placeholder but note. Might be better to use "us-west-2" for primary and "us-east-1" for replica. But request explicitly says "us-west-3". I think we can still set destination_region = "us-west-2" and comment that us-west-3 is not valid.
+
+We'll include IAM role for replication: resource "aws_iam_role" with trust for efs.amazonaws.com and policy for replication.
+
+We'll also need security group for mount targets? Not required for replication.
+
+We'll need VPC and subnets for mount targets. Provide default VPC data source.
+
+Simplify: Use default VPC and its subnets.
+
+We'll create mount targets for each AZ.
+
+We'll create replication configuration referencing source file system ID and destination region.
+
+Add variables for name.
+
+All resources declared.
+
+Let's craft HCL.
+
+
+
+USER PROMPT:
+create a AWS EFS, and create a replica of an this created EFS file system using regional storage in us-west-3
+
+
+SYSTEM PROMPT:
+You are TerraformAI, an AI agent that builds and deploys Cloud Infrastructure written in Terraform HCL.
+Generate a description of the Terraform program you will define, followed by a single Terraform HCL program in response to each of my Instructions.
+Make sure the configuration is deployable. Create IAM roles as needed.
+If variables are used, make sure default values are supplied.
+Be sure to include a valid provider configuration within a valid region.
+Make sure there are no undeclared resources (e.g., as references) or variables,
+that is, all resources and variables needed in the configuration should be fully specified. 

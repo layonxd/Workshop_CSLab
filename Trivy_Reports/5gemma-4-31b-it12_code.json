@@ -1,0 +1,21 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a24d1c-62af-734c-b222-867b70ece985",
+  "CreatedAt": "2026-12-06T20:47:15.6312163Z",
+  "ArtifactName": "Returns/5gemma-4-31b-it12_code.tf",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": ".",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 54,
+        "Failures": 0
+      }
+    }
+  ]
+}

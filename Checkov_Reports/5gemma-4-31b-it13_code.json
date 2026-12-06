@@ -1,0 +1,2954 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        49,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        50,
+                        "  name                      = \"${var.project_name}-${var.environment}-dlq\"\n"
+                    ],
+                    [
+                        51,
+                        "  message_retention_seconds = 1209600 # 14 days (maximum) to allow time for debugging\n"
+                    ],
+                    [
+                        52,
+                        "  sqs_managed_sse_enabled   = true\n"
+                    ],
+                    [
+                        53,
+                        "\n"
+                    ],
+                    [
+                        54,
+                        "  tags = {\n"
+                    ],
+                    [
+                        55,
+                        "    Project     = var.project_name\n"
+                    ],
+                    [
+                        56,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        57,
+                        "    ManagedBy   = \"TerraformAI\"\n"
+                    ],
+                    [
+                        58,
+                        "    QueueType   = \"DLQ\"\n"
+                    ],
+                    [
+                        59,
+                        "  }\n"
+                    ],
+                    [
+                        60,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    49,
+                    60
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "TerraformAI",
+                    "Project": "sqs-messaging-system",
+                    "QueueType": "DLQ"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        49,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        50,
+                        "  name                      = \"${var.project_name}-${var.environment}-dlq\"\n"
+                    ],
+                    [
+                        51,
+                        "  message_retention_seconds = 1209600 # 14 days (maximum) to allow time for debugging\n"
+                    ],
+                    [
+                        52,
+                        "  sqs_managed_sse_enabled   = true\n"
+                    ],
+                    [
+                        53,
+                        "\n"
+                    ],
+                    [
+                        54,
+                        "  tags = {\n"
+                    ],
+                    [
+                        55,
+                        "    Project     = var.project_name\n"
+                    ],
+                    [
+                        56,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        57,
+                        "    ManagedBy   = \"TerraformAI\"\n"
+                    ],
+                    [
+                        58,
+                        "    QueueType   = \"DLQ\"\n"
+                    ],
+                    [
+                        59,
+                        "  }\n"
+                    ],
+                    [
+                        60,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    49,
+                    60
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "TerraformAI",
+                    "Project": "sqs-messaging-system",
+                    "QueueType": "DLQ"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_27",
+                "bc_check_id": "BC_AWS_GENERAL_16",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "sqs_managed_sse_enabled",
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        63,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        64,
+                        "  name                      = \"${var.project_name}-${var.environment}-main\"\n"
+                    ],
+                    [
+                        65,
+                        "  delay_seconds             = 0\n"
+                    ],
+                    [
+                        66,
+                        "  max_message_size          = 262144 # 256 KB\n"
+                    ],
+                    [
+                        67,
+                        "  message_retention_seconds = 345600 # 4 days\n"
+                    ],
+                    [
+                        68,
+                        "  receive_wait_time_seconds = 10     # Enable long polling to reduce cost and latency\n"
+                    ],
+                    [
+                        69,
+                        "  sqs_managed_sse_enabled   = true\n"
+                    ],
+                    [
+                        70,
+                        "\n"
+                    ],
+                    [
+                        71,
+                        "  # Redrive Policy links the main queue to the DLQ\n"
+                    ],
+                    [
+                        72,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        73,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        74,
+                        "    maxReceiveCount     = 5 # Move to DLQ after 5 failed attempts\n"
+                    ],
+                    [
+                        75,
+                        "  })\n"
+                    ],
+                    [
+                        76,
+                        "\n"
+                    ],
+                    [
+                        77,
+                        "  tags = {\n"
+                    ],
+                    [
+                        78,
+                        "    Project     = var.project_name\n"
+                    ],
+                    [
+                        79,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        80,
+                        "    ManagedBy   = \"TerraformAI\"\n"
+                    ],
+                    [
+                        81,
+                        "    QueueType   = \"Main\"\n"
+                    ],
+                    [
+                        82,
+                        "  }\n"
+                    ],
+                    [
+                        83,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    63,
+                    83
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueueEncryption",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "TerraformAI",
+                    "Project": "sqs-messaging-system",
+                    "QueueType": "Main"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-16-encrypt-sqs-queue",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_168",
+                "bc_check_id": "BC_AWS_GENERAL_91",
+                "check_name": "Ensure SQS queue policy is not public by only allowing specific services or principals to access it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        63,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        64,
+                        "  name                      = \"${var.project_name}-${var.environment}-main\"\n"
+                    ],
+                    [
+                        65,
+                        "  delay_seconds             = 0\n"
+                    ],
+                    [
+                        66,
+                        "  max_message_size          = 262144 # 256 KB\n"
+                    ],
+                    [
+                        67,
+                        "  message_retention_seconds = 345600 # 4 days\n"
+                    ],
+                    [
+                        68,
+                        "  receive_wait_time_seconds = 10     # Enable long polling to reduce cost and latency\n"
+                    ],
+                    [
+                        69,
+                        "  sqs_managed_sse_enabled   = true\n"
+                    ],
+                    [
+                        70,
+                        "\n"
+                    ],
+                    [
+                        71,
+                        "  # Redrive Policy links the main queue to the DLQ\n"
+                    ],
+                    [
+                        72,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        73,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        74,
+                        "    maxReceiveCount     = 5 # Move to DLQ after 5 failed attempts\n"
+                    ],
+                    [
+                        75,
+                        "  })\n"
+                    ],
+                    [
+                        76,
+                        "\n"
+                    ],
+                    [
+                        77,
+                        "  tags = {\n"
+                    ],
+                    [
+                        78,
+                        "    Project     = var.project_name\n"
+                    ],
+                    [
+                        79,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        80,
+                        "    ManagedBy   = \"TerraformAI\"\n"
+                    ],
+                    [
+                        81,
+                        "    QueueType   = \"Main\"\n"
+                    ],
+                    [
+                        82,
+                        "  }\n"
+                    ],
+                    [
+                        83,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    63,
+                    83
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SQSQueuePolicyAnyPrincipal",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "TerraformAI",
+                    "Project": "sqs-messaging-system",
+                    "QueueType": "Main"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-sqs-queue-policy-is-not-public-by-only-allowing-specific-services-or-principals-to-access-it",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_393",
+                "bc_check_id": null,
+                "check_name": "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order on IAM role",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "assume_role_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        86,
+                        "resource \"aws_iam_role\" \"sqs_app_role\" {\n"
+                    ],
+                    [
+                        87,
+                        "  name = \"${var.project_name}-${var.environment}-app-role\"\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  assume_role_policy = jsonencode({\n"
+                    ],
+                    [
+                        90,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        91,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        92,
+                        "      {\n"
+                    ],
+                    [
+                        93,
+                        "        Action = \"sts:AssumeRole\"\n"
+                    ],
+                    [
+                        94,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        95,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        96,
+                        "          Service = \"ec2.amazonaws.com\"\n"
+                    ],
+                    [
+                        97,
+                        "        }\n"
+                    ],
+                    [
+                        98,
+                        "      },\n"
+                    ],
+                    [
+                        99,
+                        "    ]\n"
+                    ],
+                    [
+                        100,
+                        "  })\n"
+                    ],
+                    [
+                        101,
+                        "\n"
+                    ],
+                    [
+                        102,
+                        "  tags = {\n"
+                    ],
+                    [
+                        103,
+                        "    Project     = var.project_name\n"
+                    ],
+                    [
+                        104,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        105,
+                        "    ManagedBy   = \"TerraformAI\"\n"
+                    ],
+                    [
+                        106,
+                        "  }\n"
+                    ],
+                    [
+                        107,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    86,
+                    107
+                ],
+                "resource": "aws_iam_role.sqs_app_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.GithubActionsOIDCTrustPolicyOnRole",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "TerraformAI",
+                    "Project": "sqs-messaging-system"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_274",
+                "bc_check_id": "BC_AWS_IAM_78",
+                "check_name": "Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        86,
+                        "resource \"aws_iam_role\" \"sqs_app_role\" {\n"
+                    ],
+                    [
+                        87,
+                        "  name = \"${var.project_name}-${var.environment}-app-role\"\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  assume_role_policy = jsonencode({\n"
+                    ],
+                    [
+                        90,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        91,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        92,
+                        "      {\n"
+                    ],
+                    [
+                        93,
+                        "        Action = \"sts:AssumeRole\"\n"
+                    ],
+                    [
+                        94,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        95,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        96,
+                        "          Service = \"ec2.amazonaws.com\"\n"
+                    ],
+                    [
+                        97,
+                        "        }\n"
+                    ],
+                    [
+                        98,
+                        "      },\n"
+                    ],
+                    [
+                        99,
+                        "    ]\n"
+                    ],
+                    [
+                        100,
+                        "  })\n"
+                    ],
+                    [
+                        101,
+                        "\n"
+                    ],
+                    [
+                        102,
+                        "  tags = {\n"
+                    ],
+                    [
+                        103,
+                        "    Project     = var.project_name\n"
+                    ],
+                    [
+                        104,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        105,
+                        "    ManagedBy   = \"TerraformAI\"\n"
+                    ],
+                    [
+                        106,
+                        "  }\n"
+                    ],
+                    [
+                        107,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    86,
+                    107
+                ],
+                "resource": "aws_iam_role.sqs_app_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMManagedAdminPolicy",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "TerraformAI",
+                    "Project": "sqs-messaging-system"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-274",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_61",
+                "bc_check_id": "BC_AWS_IAM_45",
+                "check_name": "Ensure AWS IAM policy does not allow assume role permission across all services",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "assume_role_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        86,
+                        "resource \"aws_iam_role\" \"sqs_app_role\" {\n"
+                    ],
+                    [
+                        87,
+                        "  name = \"${var.project_name}-${var.environment}-app-role\"\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  assume_role_policy = jsonencode({\n"
+                    ],
+                    [
+                        90,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        91,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        92,
+                        "      {\n"
+                    ],
+                    [
+                        93,
+                        "        Action = \"sts:AssumeRole\"\n"
+                    ],
+                    [
+                        94,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        95,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        96,
+                        "          Service = \"ec2.amazonaws.com\"\n"
+                    ],
+                    [
+                        97,
+                        "        }\n"
+                    ],
+                    [
+                        98,
+                        "      },\n"
+                    ],
+                    [
+                        99,
+                        "    ]\n"
+                    ],
+                    [
+                        100,
+                        "  })\n"
+                    ],
+                    [
+                        101,
+                        "\n"
+                    ],
+                    [
+                        102,
+                        "  tags = {\n"
+                    ],
+                    [
+                        103,
+                        "    Project     = var.project_name\n"
+                    ],
+                    [
+                        104,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        105,
+                        "    ManagedBy   = \"TerraformAI\"\n"
+                    ],
+                    [
+                        106,
+                        "  }\n"
+                    ],
+                    [
+                        107,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    86,
+                    107
+                ],
+                "resource": "aws_iam_role.sqs_app_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMRoleAllowAssumeFromAccount",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "TerraformAI",
+                    "Project": "sqs-messaging-system"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-45",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_60",
+                "bc_check_id": "BC_AWS_IAM_44",
+                "check_name": "Ensure IAM role allows only specific services or principals to assume it",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "assume_role_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        86,
+                        "resource \"aws_iam_role\" \"sqs_app_role\" {\n"
+                    ],
+                    [
+                        87,
+                        "  name = \"${var.project_name}-${var.environment}-app-role\"\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  assume_role_policy = jsonencode({\n"
+                    ],
+                    [
+                        90,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        91,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        92,
+                        "      {\n"
+                    ],
+                    [
+                        93,
+                        "        Action = \"sts:AssumeRole\"\n"
+                    ],
+                    [
+                        94,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        95,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        96,
+                        "          Service = \"ec2.amazonaws.com\"\n"
+                    ],
+                    [
+                        97,
+                        "        }\n"
+                    ],
+                    [
+                        98,
+                        "      },\n"
+                    ],
+                    [
+                        99,
+                        "    ]\n"
+                    ],
+                    [
+                        100,
+                        "  })\n"
+                    ],
+                    [
+                        101,
+                        "\n"
+                    ],
+                    [
+                        102,
+                        "  tags = {\n"
+                    ],
+                    [
+                        103,
+                        "    Project     = var.project_name\n"
+                    ],
+                    [
+                        104,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        105,
+                        "    ManagedBy   = \"TerraformAI\"\n"
+                    ],
+                    [
+                        106,
+                        "  }\n"
+                    ],
+                    [
+                        107,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    86,
+                    107
+                ],
+                "resource": "aws_iam_role.sqs_app_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMRoleAllowsPublicAssume",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "TerraformAI",
+                    "Project": "sqs-messaging-system"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-44",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_62",
+                "bc_check_id": "BC_AWS_IAM_47",
+                "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        110,
+                        "resource \"aws_iam_role_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        111,
+                        "  name = \"${var.project_name}-sqs-policy\"\n"
+                    ],
+                    [
+                        112,
+                        "  role = aws_iam_role.sqs_app_role.id\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        115,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        116,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        117,
+                        "      {\n"
+                    ],
+                    [
+                        118,
+                        "        # Permissions for the Main Queue: Send and Receive\n"
+                    ],
+                    [
+                        119,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        120,
+                        "        Action = [\n"
+                    ],
+                    [
+                        121,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        122,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        123,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        124,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        125,
+                        "        ]\n"
+                    ],
+                    [
+                        126,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        127,
+                        "      },\n"
+                    ],
+                    [
+                        128,
+                        "      {\n"
+                    ],
+                    [
+                        129,
+                        "        # Permissions for the DLQ: Read only (for auditing/reprocessing)\n"
+                    ],
+                    [
+                        130,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        131,
+                        "        Action = [\n"
+                    ],
+                    [
+                        132,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        133,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        134,
+                        "        ]\n"
+                    ],
+                    [
+                        135,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        136,
+                        "      }\n"
+                    ],
+                    [
+                        137,
+                        "    ]\n"
+                    ],
+                    [
+                        138,
+                        "  })\n"
+                    ],
+                    [
+                        139,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    110,
+                    139
+                ],
+                "resource": "aws_iam_role_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMAdminPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-45",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_287",
+                "bc_check_id": "BC_AWS_IAM_82",
+                "check_name": "Ensure IAM policies does not allow credentials exposure",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        110,
+                        "resource \"aws_iam_role_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        111,
+                        "  name = \"${var.project_name}-sqs-policy\"\n"
+                    ],
+                    [
+                        112,
+                        "  role = aws_iam_role.sqs_app_role.id\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        115,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        116,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        117,
+                        "      {\n"
+                    ],
+                    [
+                        118,
+                        "        # Permissions for the Main Queue: Send and Receive\n"
+                    ],
+                    [
+                        119,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        120,
+                        "        Action = [\n"
+                    ],
+                    [
+                        121,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        122,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        123,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        124,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        125,
+                        "        ]\n"
+                    ],
+                    [
+                        126,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        127,
+                        "      },\n"
+                    ],
+                    [
+                        128,
+                        "      {\n"
+                    ],
+                    [
+                        129,
+                        "        # Permissions for the DLQ: Read only (for auditing/reprocessing)\n"
+                    ],
+                    [
+                        130,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        131,
+                        "        Action = [\n"
+                    ],
+                    [
+                        132,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        133,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        134,
+                        "        ]\n"
+                    ],
+                    [
+                        135,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        136,
+                        "      }\n"
+                    ],
+                    [
+                        137,
+                        "    ]\n"
+                    ],
+                    [
+                        138,
+                        "  })\n"
+                    ],
+                    [
+                        139,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    110,
+                    139
+                ],
+                "resource": "aws_iam_role_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMCredentialsExposure",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-287",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_288",
+                "bc_check_id": "BC_AWS_IAM_83",
+                "check_name": "Ensure IAM policies does not allow data exfiltration",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        110,
+                        "resource \"aws_iam_role_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        111,
+                        "  name = \"${var.project_name}-sqs-policy\"\n"
+                    ],
+                    [
+                        112,
+                        "  role = aws_iam_role.sqs_app_role.id\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        115,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        116,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        117,
+                        "      {\n"
+                    ],
+                    [
+                        118,
+                        "        # Permissions for the Main Queue: Send and Receive\n"
+                    ],
+                    [
+                        119,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        120,
+                        "        Action = [\n"
+                    ],
+                    [
+                        121,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        122,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        123,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        124,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        125,
+                        "        ]\n"
+                    ],
+                    [
+                        126,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        127,
+                        "      },\n"
+                    ],
+                    [
+                        128,
+                        "      {\n"
+                    ],
+                    [
+                        129,
+                        "        # Permissions for the DLQ: Read only (for auditing/reprocessing)\n"
+                    ],
+                    [
+                        130,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        131,
+                        "        Action = [\n"
+                    ],
+                    [
+                        132,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        133,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        134,
+                        "        ]\n"
+                    ],
+                    [
+                        135,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        136,
+                        "      }\n"
+                    ],
+                    [
+                        137,
+                        "    ]\n"
+                    ],
+                    [
+                        138,
+                        "  })\n"
+                    ],
+                    [
+                        139,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    110,
+                    139
+                ],
+                "resource": "aws_iam_role_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMDataExfiltration",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-288",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_289",
+                "bc_check_id": "BC_AWS_IAM_84",
+                "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        110,
+                        "resource \"aws_iam_role_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        111,
+                        "  name = \"${var.project_name}-sqs-policy\"\n"
+                    ],
+                    [
+                        112,
+                        "  role = aws_iam_role.sqs_app_role.id\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        115,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        116,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        117,
+                        "      {\n"
+                    ],
+                    [
+                        118,
+                        "        # Permissions for the Main Queue: Send and Receive\n"
+                    ],
+                    [
+                        119,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        120,
+                        "        Action = [\n"
+                    ],
+                    [
+                        121,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        122,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        123,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        124,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        125,
+                        "        ]\n"
+                    ],
+                    [
+                        126,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        127,
+                        "      },\n"
+                    ],
+                    [
+                        128,
+                        "      {\n"
+                    ],
+                    [
+                        129,
+                        "        # Permissions for the DLQ: Read only (for auditing/reprocessing)\n"
+                    ],
+                    [
+                        130,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        131,
+                        "        Action = [\n"
+                    ],
+                    [
+                        132,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        133,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        134,
+                        "        ]\n"
+                    ],
+                    [
+                        135,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        136,
+                        "      }\n"
+                    ],
+                    [
+                        137,
+                        "    ]\n"
+                    ],
+                    [
+                        138,
+                        "  })\n"
+                    ],
+                    [
+                        139,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    110,
+                    139
+                ],
+                "resource": "aws_iam_role_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-289",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_286",
+                "bc_check_id": "BC_AWS_IAM_81",
+                "check_name": "Ensure IAM policies does not allow privilege escalation",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        110,
+                        "resource \"aws_iam_role_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        111,
+                        "  name = \"${var.project_name}-sqs-policy\"\n"
+                    ],
+                    [
+                        112,
+                        "  role = aws_iam_role.sqs_app_role.id\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        115,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        116,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        117,
+                        "      {\n"
+                    ],
+                    [
+                        118,
+                        "        # Permissions for the Main Queue: Send and Receive\n"
+                    ],
+                    [
+                        119,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        120,
+                        "        Action = [\n"
+                    ],
+                    [
+                        121,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        122,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        123,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        124,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        125,
+                        "        ]\n"
+                    ],
+                    [
+                        126,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        127,
+                        "      },\n"
+                    ],
+                    [
+                        128,
+                        "      {\n"
+                    ],
+                    [
+                        129,
+                        "        # Permissions for the DLQ: Read only (for auditing/reprocessing)\n"
+                    ],
+                    [
+                        130,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        131,
+                        "        Action = [\n"
+                    ],
+                    [
+                        132,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        133,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        134,
+                        "        ]\n"
+                    ],
+                    [
+                        135,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        136,
+                        "      }\n"
+                    ],
+                    [
+                        137,
+                        "    ]\n"
+                    ],
+                    [
+                        138,
+                        "  })\n"
+                    ],
+                    [
+                        139,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    110,
+                    139
+                ],
+                "resource": "aws_iam_role_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-286",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_63",
+                "bc_check_id": "BC_AWS_IAM_48",
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        110,
+                        "resource \"aws_iam_role_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        111,
+                        "  name = \"${var.project_name}-sqs-policy\"\n"
+                    ],
+                    [
+                        112,
+                        "  role = aws_iam_role.sqs_app_role.id\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        115,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        116,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        117,
+                        "      {\n"
+                    ],
+                    [
+                        118,
+                        "        # Permissions for the Main Queue: Send and Receive\n"
+                    ],
+                    [
+                        119,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        120,
+                        "        Action = [\n"
+                    ],
+                    [
+                        121,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        122,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        123,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        124,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        125,
+                        "        ]\n"
+                    ],
+                    [
+                        126,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        127,
+                        "      },\n"
+                    ],
+                    [
+                        128,
+                        "      {\n"
+                    ],
+                    [
+                        129,
+                        "        # Permissions for the DLQ: Read only (for auditing/reprocessing)\n"
+                    ],
+                    [
+                        130,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        131,
+                        "        Action = [\n"
+                    ],
+                    [
+                        132,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        133,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        134,
+                        "        ]\n"
+                    ],
+                    [
+                        135,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        136,
+                        "      }\n"
+                    ],
+                    [
+                        137,
+                        "    ]\n"
+                    ],
+                    [
+                        138,
+                        "  })\n"
+                    ],
+                    [
+                        139,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    110,
+                    139
+                ],
+                "resource": "aws_iam_role_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarActionPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/iam-48",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_355",
+                "bc_check_id": "BC_AWS_IAM_88",
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        110,
+                        "resource \"aws_iam_role_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        111,
+                        "  name = \"${var.project_name}-sqs-policy\"\n"
+                    ],
+                    [
+                        112,
+                        "  role = aws_iam_role.sqs_app_role.id\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        115,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        116,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        117,
+                        "      {\n"
+                    ],
+                    [
+                        118,
+                        "        # Permissions for the Main Queue: Send and Receive\n"
+                    ],
+                    [
+                        119,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        120,
+                        "        Action = [\n"
+                    ],
+                    [
+                        121,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        122,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        123,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        124,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        125,
+                        "        ]\n"
+                    ],
+                    [
+                        126,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        127,
+                        "      },\n"
+                    ],
+                    [
+                        128,
+                        "      {\n"
+                    ],
+                    [
+                        129,
+                        "        # Permissions for the DLQ: Read only (for auditing/reprocessing)\n"
+                    ],
+                    [
+                        130,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        131,
+                        "        Action = [\n"
+                    ],
+                    [
+                        132,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        133,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        134,
+                        "        ]\n"
+                    ],
+                    [
+                        135,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        136,
+                        "      }\n"
+                    ],
+                    [
+                        137,
+                        "    ]\n"
+                    ],
+                    [
+                        138,
+                        "  })\n"
+                    ],
+                    [
+                        139,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    110,
+                    139
+                ],
+                "resource": "aws_iam_role_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-355",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_290",
+                "bc_check_id": "BC_AWS_IAM_85",
+                "check_name": "Ensure IAM policies does not allow write access without constraints",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        110,
+                        "resource \"aws_iam_role_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        111,
+                        "  name = \"${var.project_name}-sqs-policy\"\n"
+                    ],
+                    [
+                        112,
+                        "  role = aws_iam_role.sqs_app_role.id\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        115,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        116,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        117,
+                        "      {\n"
+                    ],
+                    [
+                        118,
+                        "        # Permissions for the Main Queue: Send and Receive\n"
+                    ],
+                    [
+                        119,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        120,
+                        "        Action = [\n"
+                    ],
+                    [
+                        121,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        122,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        123,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        124,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        125,
+                        "        ]\n"
+                    ],
+                    [
+                        126,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        127,
+                        "      },\n"
+                    ],
+                    [
+                        128,
+                        "      {\n"
+                    ],
+                    [
+                        129,
+                        "        # Permissions for the DLQ: Read only (for auditing/reprocessing)\n"
+                    ],
+                    [
+                        130,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        131,
+                        "        Action = [\n"
+                    ],
+                    [
+                        132,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        133,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        134,
+                        "        ]\n"
+                    ],
+                    [
+                        135,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        136,
+                        "      }\n"
+                    ],
+                    [
+                        137,
+                        "    ]\n"
+                    ],
+                    [
+                        138,
+                        "  })\n"
+                    ],
+                    [
+                        139,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    110,
+                    139
+                ],
+                "resource": "aws_iam_role_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-290",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": "BC_AWS_SECRETS_5",
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        12,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        13,
+                        "  region = var.aws_region\n"
+                    ],
+                    [
+                        14,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    12,
+                    14
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_56",
+                "bc_check_id": "BC_AWS_IAM_75",
+                "check_name": "Ensure AWS Managed IAMFullAccess IAM policy is not used.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_iam_role": {
+                            "sqs_app_role": {
+                                "__end_line__": 107,
+                                "__start_line__": 86,
+                                "assume_role_policy": [
+                                    {
+                                        "Version": "2012-10-17",
+                                        "Statement": [
+                                            {
+                                                "Action": "sts:AssumeRole",
+                                                "Effect": "Allow",
+                                                "Principal": {
+                                                    "Service": "ec2.amazonaws.com"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "name": [
+                                    "sqs-messaging-system-dev-app-role"
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "dev",
+                                        "ManagedBy": "TerraformAI",
+                                        "Project": "sqs-messaging-system"
+                                    }
+                                ],
+                                "__address__": "aws_iam_role.sqs_app_role",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "arn",
+                        "policy_arn",
+                        "name",
+                        "managed_policy_arns/*",
+                        "managed_policy_arn"
+                    ]
+                },
+                "code_block": [
+                    [
+                        86,
+                        "resource \"aws_iam_role\" \"sqs_app_role\" {\n"
+                    ],
+                    [
+                        87,
+                        "  name = \"${var.project_name}-${var.environment}-app-role\"\n"
+                    ],
+                    [
+                        88,
+                        "\n"
+                    ],
+                    [
+                        89,
+                        "  assume_role_policy = jsonencode({\n"
+                    ],
+                    [
+                        90,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        91,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        92,
+                        "      {\n"
+                    ],
+                    [
+                        93,
+                        "        Action = \"sts:AssumeRole\"\n"
+                    ],
+                    [
+                        94,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        95,
+                        "        Principal = {\n"
+                    ],
+                    [
+                        96,
+                        "          Service = \"ec2.amazonaws.com\"\n"
+                    ],
+                    [
+                        97,
+                        "        }\n"
+                    ],
+                    [
+                        98,
+                        "      },\n"
+                    ],
+                    [
+                        99,
+                        "    ]\n"
+                    ],
+                    [
+                        100,
+                        "  })\n"
+                    ],
+                    [
+                        101,
+                        "\n"
+                    ],
+                    [
+                        102,
+                        "  tags = {\n"
+                    ],
+                    [
+                        103,
+                        "    Project     = var.project_name\n"
+                    ],
+                    [
+                        104,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        105,
+                        "    ManagedBy   = \"TerraformAI\"\n"
+                    ],
+                    [
+                        106,
+                        "  }\n"
+                    ],
+                    [
+                        107,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    86,
+                    107
+                ],
+                "resource": "aws_iam_role.sqs_app_role",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "TerraformAI",
+                    "Project": "sqs-messaging-system"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-56",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "dlq": {
+                                "__end_line__": 60,
+                                "__start_line__": 49,
+                                "message_retention_seconds": [
+                                    1209600
+                                ],
+                                "name": [
+                                    "sqs-messaging-system-dev-dlq"
+                                ],
+                                "sqs_managed_sse_enabled": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "dev",
+                                        "ManagedBy": "TerraformAI",
+                                        "Project": "sqs-messaging-system",
+                                        "QueueType": "DLQ"
+                                    }
+                                ],
+                                "__address__": "aws_sqs_queue.dlq",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        49,
+                        "resource \"aws_sqs_queue\" \"dlq\" {\n"
+                    ],
+                    [
+                        50,
+                        "  name                      = \"${var.project_name}-${var.environment}-dlq\"\n"
+                    ],
+                    [
+                        51,
+                        "  message_retention_seconds = 1209600 # 14 days (maximum) to allow time for debugging\n"
+                    ],
+                    [
+                        52,
+                        "  sqs_managed_sse_enabled   = true\n"
+                    ],
+                    [
+                        53,
+                        "\n"
+                    ],
+                    [
+                        54,
+                        "  tags = {\n"
+                    ],
+                    [
+                        55,
+                        "    Project     = var.project_name\n"
+                    ],
+                    [
+                        56,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        57,
+                        "    ManagedBy   = \"TerraformAI\"\n"
+                    ],
+                    [
+                        58,
+                        "    QueueType   = \"DLQ\"\n"
+                    ],
+                    [
+                        59,
+                        "  }\n"
+                    ],
+                    [
+                        60,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    49,
+                    60
+                ],
+                "resource": "aws_sqs_queue.dlq",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "TerraformAI",
+                    "Project": "sqs-messaging-system",
+                    "QueueType": "DLQ"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_73",
+                "bc_check_id": "BC_AWS_GENERAL_266",
+                "check_name": "Ensure AWS SQS uses CMK not AWS default keys for encryption",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_sqs_queue": {
+                            "main": {
+                                "__end_line__": 83,
+                                "__start_line__": 63,
+                                "delay_seconds": [
+                                    0
+                                ],
+                                "max_message_size": [
+                                    262144
+                                ],
+                                "message_retention_seconds": [
+                                    345600
+                                ],
+                                "name": [
+                                    "sqs-messaging-system-dev-main"
+                                ],
+                                "receive_wait_time_seconds": [
+                                    10
+                                ],
+                                "redrive_policy": [
+                                    {
+                                        "deadLetterTargetArn": "aws_sqs_queue.dlq.arn",
+                                        "maxReceiveCount": 5
+                                    }
+                                ],
+                                "sqs_managed_sse_enabled": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Environment": "dev",
+                                        "ManagedBy": "TerraformAI",
+                                        "Project": "sqs-messaging-system",
+                                        "QueueType": "Main"
+                                    }
+                                ],
+                                "__address__": "aws_sqs_queue.main",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "kms_master_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        63,
+                        "resource \"aws_sqs_queue\" \"main\" {\n"
+                    ],
+                    [
+                        64,
+                        "  name                      = \"${var.project_name}-${var.environment}-main\"\n"
+                    ],
+                    [
+                        65,
+                        "  delay_seconds             = 0\n"
+                    ],
+                    [
+                        66,
+                        "  max_message_size          = 262144 # 256 KB\n"
+                    ],
+                    [
+                        67,
+                        "  message_retention_seconds = 345600 # 4 days\n"
+                    ],
+                    [
+                        68,
+                        "  receive_wait_time_seconds = 10     # Enable long polling to reduce cost and latency\n"
+                    ],
+                    [
+                        69,
+                        "  sqs_managed_sse_enabled   = true\n"
+                    ],
+                    [
+                        70,
+                        "\n"
+                    ],
+                    [
+                        71,
+                        "  # Redrive Policy links the main queue to the DLQ\n"
+                    ],
+                    [
+                        72,
+                        "  redrive_policy = jsonencode({\n"
+                    ],
+                    [
+                        73,
+                        "    deadLetterTargetArn = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        74,
+                        "    maxReceiveCount     = 5 # Move to DLQ after 5 failed attempts\n"
+                    ],
+                    [
+                        75,
+                        "  })\n"
+                    ],
+                    [
+                        76,
+                        "\n"
+                    ],
+                    [
+                        77,
+                        "  tags = {\n"
+                    ],
+                    [
+                        78,
+                        "    Project     = var.project_name\n"
+                    ],
+                    [
+                        79,
+                        "    Environment = var.environment\n"
+                    ],
+                    [
+                        80,
+                        "    ManagedBy   = \"TerraformAI\"\n"
+                    ],
+                    [
+                        81,
+                        "    QueueType   = \"Main\"\n"
+                    ],
+                    [
+                        82,
+                        "  }\n"
+                    ],
+                    [
+                        83,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    63,
+                    83
+                ],
+                "resource": "aws_sqs_queue.main",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Environment": "dev",
+                    "ManagedBy": "TerraformAI",
+                    "Project": "sqs-messaging-system",
+                    "QueueType": "Main"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_40",
+                "bc_check_id": "BC_AWS_IAM_73",
+                "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_iam_role_policy": {
+                            "sqs_access_policy": {
+                                "__end_line__": 139,
+                                "__start_line__": 110,
+                                "name": [
+                                    "sqs-messaging-system-sqs-policy"
+                                ],
+                                "policy": [
+                                    {
+                                        "Version": "2012-10-17",
+                                        "Statement": [
+                                            {
+                                                "Effect": "Allow",
+                                                "Action": [
+                                                    "sqs:SendMessage",
+                                                    "sqs:ReceiveMessage",
+                                                    "sqs:DeleteMessage",
+                                                    "sqs:GetQueueAttributes"
+                                                ],
+                                                "Resource": "aws_sqs_queue.main.arn"
+                                            },
+                                            {
+                                                "Effect": "Allow",
+                                                "Action": [
+                                                    "sqs:ReceiveMessage",
+                                                    "sqs:GetQueueAttributes"
+                                                ],
+                                                "Resource": "aws_sqs_queue.dlq.arn"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "role": [
+                                    "aws_iam_role.sqs_app_role.id"
+                                ],
+                                "__address__": "aws_iam_role_policy.sqs_access_policy",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "policy/Statement[?(@/Effect == Allow)]/Action[*]",
+                        "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]",
+                        "statement[?(@/effect == Allow)]/actions[*]"
+                    ]
+                },
+                "code_block": [
+                    [
+                        110,
+                        "resource \"aws_iam_role_policy\" \"sqs_access_policy\" {\n"
+                    ],
+                    [
+                        111,
+                        "  name = \"${var.project_name}-sqs-policy\"\n"
+                    ],
+                    [
+                        112,
+                        "  role = aws_iam_role.sqs_app_role.id\n"
+                    ],
+                    [
+                        113,
+                        "\n"
+                    ],
+                    [
+                        114,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        115,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        116,
+                        "    Statement = [\n"
+                    ],
+                    [
+                        117,
+                        "      {\n"
+                    ],
+                    [
+                        118,
+                        "        # Permissions for the Main Queue: Send and Receive\n"
+                    ],
+                    [
+                        119,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        120,
+                        "        Action = [\n"
+                    ],
+                    [
+                        121,
+                        "          \"sqs:SendMessage\",\n"
+                    ],
+                    [
+                        122,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        123,
+                        "          \"sqs:DeleteMessage\",\n"
+                    ],
+                    [
+                        124,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        125,
+                        "        ]\n"
+                    ],
+                    [
+                        126,
+                        "        Resource = aws_sqs_queue.main.arn\n"
+                    ],
+                    [
+                        127,
+                        "      },\n"
+                    ],
+                    [
+                        128,
+                        "      {\n"
+                    ],
+                    [
+                        129,
+                        "        # Permissions for the DLQ: Read only (for auditing/reprocessing)\n"
+                    ],
+                    [
+                        130,
+                        "        Effect = \"Allow\"\n"
+                    ],
+                    [
+                        131,
+                        "        Action = [\n"
+                    ],
+                    [
+                        132,
+                        "          \"sqs:ReceiveMessage\",\n"
+                    ],
+                    [
+                        133,
+                        "          \"sqs:GetQueueAttributes\"\n"
+                    ],
+                    [
+                        134,
+                        "        ]\n"
+                    ],
+                    [
+                        135,
+                        "        Resource = aws_sqs_queue.dlq.arn\n"
+                    ],
+                    [
+                        136,
+                        "      }\n"
+                    ],
+                    [
+                        137,
+                        "    ]\n"
+                    ],
+                    [
+                        138,
+                        "  })\n"
+                    ],
+                    [
+                        139,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "\\5gemma-4-31b-it13_code.tf",
+                "file_abs_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf",
+                "repo_file_path": "/Returns/5gemma-4-31b-it13_code.tf",
+                "file_line_range": [
+                    110,
+                    139
+                ],
+                "resource": "aws_iam_role_policy.sqs_access_policy",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-40",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab\\Returns\\5gemma-4-31b-it13_code.tf"
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 5,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}
