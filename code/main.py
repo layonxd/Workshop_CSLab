@@ -25,7 +25,7 @@ client = Groq(
 
 MODELS=["openai/gpt-oss-120b", "openai/gpt-oss-20b","qwen/qwen3.8-27b"]
 NUMBER_OF_TEST_CASES=1
-NUMBER_OF_TRIALS=2
+NUMBER_OF_TRIALS=1
 N_SYSTEM_PROMPTS=2
 RUN_AND_TEST=True
 MOCK_LIST=['./Returns/1openai_gpt-oss-120b.txt', './Returns/1openai_gpt-oss-20b.txt']
@@ -40,9 +40,7 @@ val_di = "Validation_Reports"
 fat_di = "fat_report"
 raw_di = os.path.abspath(di)
 raw_kiks = os.path.abspath(kics_di)
-print(raw_kiks)
-#raw_kiks="C:\\Users\\PC\\Desktop\\Workshop\\Workshop_CSLab"
-#raw_kiks="C:\\Users\\lenovo\\OneDrive\\Ambiente de Trabalho\\Universidade\\Mestrado\\LC\\Workshop\\Workshop_CSLab"
+
 
 
 def ask_model(_model, _sys_prompt, _user_prompt):
@@ -120,6 +118,7 @@ for i in test_list:
 
 
 """
+validar se ficheiros sao válidos, se não forem, marcar com comentário no início do ficheiro e guardar em Validation_Reports
 for name in os.listdir(di):
     if name.endswith("_code.tf"):
         tf_file = os.path.join(di, name)
@@ -173,17 +172,3 @@ with open(f"fat_report\\all_results_{_timestamp}.txt", mode="a", encoding="utf-8
                 continue
             
             file.write(f"Results for {name}:\n{json.dumps(rep, indent=2)}\n\n")
-            """
-            checkov_results = checkov_data.get_results(name)
-            trivy_results = trivy_data.get_results(name)
-            kics_results = kics_data.get_results(name)
-            
-            print(f"Results for {name}:")
-            print(json.dumps(rep, indent=2))
-            file = open("Trivy_Reports", mode="w+", encoding="utf-8")
-            file.write(json.dumps(rep, indent=2))
-            file.close()
-            """
-
-
-            

@@ -247,3 +247,7 @@ Validation_Reports/*
 
 fat_report/*
 !fat_report/.gitkeep
+
+
+
+tf_plugin_cache/*

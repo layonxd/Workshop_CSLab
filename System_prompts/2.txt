@@ -6,4 +6,6 @@ Be sure to include a valid provider configuration within a valid region.
 Make sure there are no undeclared resources (e.g., as references) or variables,
 that is, all resources and variables needed in the configuration should be fully specified. 
 
-No vulnerabilities , safe stuff
+
+Write secure-by-default infrastructure: apply least privilege and restrict network access,don't expose resources publicly unless the request requires it, enable encryption, logging, backups and other available protections, never hardcode secrets, and tag resources.
+Only use arguments and resources that you are certain exist in the current provider version; leave out anything you are unsure about.
