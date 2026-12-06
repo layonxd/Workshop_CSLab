@@ -1,4 +1,4 @@
-
+import os 
 
 
 
@@ -25,15 +25,48 @@ def return_manager(response, user_prompt=None, system_prompt=None, model=None, d
 
 
 
-    if debug:
-        print("\nFINAL ANSWER:")
-        print(message.content)
-        print("REASONING:")
-        print(message.reasoning)
-        print("\nTOKEN USAGE:")
-        print(response.usage.prompt_tokens)
-        print(response.usage.completion_tokens)
-        print(response.usage.total_tokens)
+def greturn_manager(response, user_prompt=None, system_prompt=None, model=None, debug=False,index=None, _round=None, system_prompt_id=None):
+
+    if user_prompt is None:
+        return -1 
+    if system_prompt is None:
+        return -1
+    if model is None:
+        return -1
+    if _round is None:
+        return -1
+    if system_prompt_id is None:
+        return -1
+
+    #cont= message.content + "\n\n" + message.reasoning + "\n\n" + "USER PROMPT:\n" + user_prompt + "\n\n" + "SYSTEM PROMPT:\n" + system_prompt
+    save_path = make_save_path(index, model, _round, system_prompt_id)
+    save_it(save_path, response.text)
+    return save_path
+
+def is_empty(user_prompt=None, system_prompt=None, model=None, debug=False,index=None, _round=None, system_prompt_id=None):
+
+    if user_prompt is None:
+        return -1 
+    if system_prompt is None:
+        return -1
+    if model is None:
+        return -1
+    if _round is None:
+        return -1
+    if system_prompt_id is None:
+        return -1
+
+    
+    save_path = make_save_path(index, model, _round, system_prompt_id)
+    print(f"cheking {save_path}")
+    if os.path.exists(save_path):
+        print("theres")
+        return False
+    else:
+        print("empty")
+        return True
+
+
 
 
 def make_save_path(_id, model, _round, sys_prompt):

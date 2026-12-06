@@ -1,1 +1,1 @@
-Write a Terraform configuration for AWS in eu-west-1 that hosts a static marketing website. Visitors must be able to open the site in a browser. Our CI system will upload the site files on each release. Environment: production.
+Create an AWS S3 bucket with versioning enabled
